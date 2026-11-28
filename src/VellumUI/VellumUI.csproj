@@ -6,7 +6,7 @@
     <UseWPF>true</UseWPF>
 
     <!-- Package Metadata -->
-    <PackageId>VellumUI</PackageId>
+    <PackageId>ARmunro.VellumUI</PackageId>
     <Version>1.0.0</Version>
     <Authors>ARmunro</Authors>
     <Description>High-density dark slate WPF UI framework and controls library.</Description>
