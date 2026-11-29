@@ -16,22 +16,22 @@
     <converters:NullToVisibilityConverter x:Key="NullToVisConverter" />
 
     <!-- ================================================================= -->
-    <!-- ZEN UI TOP MENU & LEFT MENU STYLES                                -->
+    <!-- VELLUM UI TOP MENU & LEFT MENU STYLES                                -->
     <!-- ================================================================= -->
 
     <!-- TopMenuItem Style -->
-    <Style x:Key="Zen.Style.TopMenuItem" TargetType="{x:Type controls:ZenTopMenuItem}">
+    <Style x:Key="Vellum.Style.TopMenuItem" TargetType="{x:Type controls:VellumTopMenuItem}">
         <Setter Property="Background" Value="Transparent" />
-        <Setter Property="Foreground" Value="{StaticResource Zen.Brush.Foreground.Secondary}" />
+        <Setter Property="Foreground" Value="{StaticResource Vellum.Brush.Foreground.Secondary}" />
         <Setter Property="Padding" Value="8,4" />
         <Setter Property="Height" Value="32" />
-        <Setter Property="FontFamily" Value="{StaticResource Zen.Font.Family}" />
-        <Setter Property="FontSize" Value="{StaticResource Zen.Font.Size.Body}" />
+        <Setter Property="FontFamily" Value="{StaticResource Vellum.Font.Family}" />
+        <Setter Property="FontSize" Value="{StaticResource Vellum.Font.Size.Body}" />
         <Setter Property="Cursor" Value="Hand" />
         <Setter Property="SnapsToDevicePixels" Value="True" />
         <Setter Property="Template">
             <Setter.Value>
-                <ControlTemplate TargetType="{x:Type controls:ZenTopMenuItem}">
+                <ControlTemplate TargetType="{x:Type controls:VellumTopMenuItem}">
                     <Grid x:Name="root">
                         <Border x:Name="border"
                                 Background="{TemplateBinding Background}"
@@ -65,7 +65,7 @@
 
                                 <!-- Dropdown Chevron if has items -->
                                 <Path x:Name="arrow"
-                                      Data="{StaticResource Zen.Icon.Geometry.ChevronDown}"
+                                      Data="{StaticResource Vellum.Icon.Geometry.ChevronDown}"
                                       Fill="{TemplateBinding Foreground}"
                                       Width="8"
                                       Height="8"
@@ -84,10 +84,10 @@
                                Focusable="False"
                                PopupAnimation="Fade">
                             <Border x:Name="SubMenuBorder"
-                                    Background="{StaticResource Zen.Brush.Background.Popup}"
-                                    BorderBrush="{StaticResource Zen.Brush.Border.Default}"
-                                    BorderThickness="{StaticResource Zen.Thickness.Border}"
-                                    CornerRadius="{StaticResource Zen.CornerRadius.Default}"
+                                    Background="{StaticResource Vellum.Brush.Background.Popup}"
+                                    BorderBrush="{StaticResource Vellum.Brush.Border.Default}"
+                                    BorderThickness="{StaticResource Vellum.Thickness.Border}"
+                                    CornerRadius="{StaticResource Vellum.CornerRadius.Default}"
                                     Padding="2"
                                     Margin="0,2,0,4"
                                     SnapsToDevicePixels="True">
@@ -102,21 +102,21 @@
                             <Setter TargetName="arrow" Property="Visibility" Value="Visible" />
                         </Trigger>
                         <Trigger Property="IsHighlighted" Value="True">
-                            <Setter TargetName="border" Property="Background" Value="{StaticResource Zen.Brush.Background.SurfaceHover}" />
-                            <Setter Property="Foreground" Value="{StaticResource Zen.Brush.Foreground.Primary}" />
+                            <Setter TargetName="border" Property="Background" Value="{StaticResource Vellum.Brush.Background.SurfaceHover}" />
+                            <Setter Property="Foreground" Value="{StaticResource Vellum.Brush.Foreground.Primary}" />
                         </Trigger>
                         <Trigger Property="IsSubmenuOpen" Value="True">
-                            <Setter TargetName="border" Property="Background" Value="{StaticResource Zen.Brush.Background.SurfaceHover}" />
-                            <Setter Property="Foreground" Value="{StaticResource Zen.Brush.Foreground.VibrantCyan}" />
-                            <Setter TargetName="border" Property="BorderBrush" Value="{StaticResource Zen.Brush.Primary}" />
+                            <Setter TargetName="border" Property="Background" Value="{StaticResource Vellum.Brush.Background.SurfaceHover}" />
+                            <Setter Property="Foreground" Value="{StaticResource Vellum.Brush.Foreground.VibrantCyan}" />
+                            <Setter TargetName="border" Property="BorderBrush" Value="{StaticResource Vellum.Brush.Primary}" />
                         </Trigger>
                         <Trigger Property="IsActive" Value="True">
-                            <Setter TargetName="border" Property="BorderBrush" Value="{StaticResource Zen.Brush.Primary}" />
-                            <Setter Property="Foreground" Value="{StaticResource Zen.Brush.Foreground.VibrantCyan}" />
-                            <Setter Property="FontWeight" Value="{StaticResource Zen.Font.Weight.Medium}" />
+                            <Setter TargetName="border" Property="BorderBrush" Value="{StaticResource Vellum.Brush.Primary}" />
+                            <Setter Property="Foreground" Value="{StaticResource Vellum.Brush.Foreground.VibrantCyan}" />
+                            <Setter Property="FontWeight" Value="{StaticResource Vellum.Font.Weight.Medium}" />
                         </Trigger>
                         <Trigger Property="IsEnabled" Value="False">
-                            <Setter Property="Foreground" Value="{StaticResource Zen.Brush.Foreground.Disabled}" />
+                            <Setter Property="Foreground" Value="{StaticResource Vellum.Brush.Foreground.Disabled}" />
                         </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
@@ -124,19 +124,19 @@
         </Setter>
     </Style>
 
-    <Style TargetType="{x:Type controls:ZenTopMenuItem}" BasedOn="{StaticResource Zen.Style.TopMenuItem}" />
+    <Style TargetType="{x:Type controls:VellumTopMenuItem}" BasedOn="{StaticResource Vellum.Style.TopMenuItem}" />
 
     <!-- TopMenu Bar Style -->
-    <Style x:Key="Zen.Style.TopMenu" TargetType="{x:Type controls:ZenTopMenu}">
-        <Setter Property="Background" Value="{StaticResource Zen.Brush.Background.Header}" />
-        <Setter Property="BorderBrush" Value="{StaticResource Zen.Brush.Border.Subtle}" />
+    <Style x:Key="Vellum.Style.TopMenu" TargetType="{x:Type controls:VellumTopMenu}">
+        <Setter Property="Background" Value="{StaticResource Vellum.Brush.Background.Header}" />
+        <Setter Property="BorderBrush" Value="{StaticResource Vellum.Brush.Border.Subtle}" />
         <Setter Property="BorderThickness" Value="0,0,0,1" />
-        <Setter Property="Height" Value="{StaticResource Zen.Height.Header}" />
-        <Setter Property="Padding" Value="{StaticResource Zen.Padding.Header}" />
+        <Setter Property="Height" Value="{StaticResource Vellum.Height.Header}" />
+        <Setter Property="Padding" Value="{StaticResource Vellum.Padding.Header}" />
         <Setter Property="SnapsToDevicePixels" Value="True" />
         <Setter Property="Template">
             <Setter.Value>
-                <ControlTemplate TargetType="{x:Type controls:ZenTopMenu}">
+                <ControlTemplate TargetType="{x:Type controls:VellumTopMenu}">
                     <Border Background="{TemplateBinding Background}"
                             BorderBrush="{TemplateBinding BorderBrush}"
                             BorderThickness="{TemplateBinding BorderThickness}"
@@ -179,20 +179,20 @@
         </Setter>
     </Style>
 
-    <Style TargetType="{x:Type controls:ZenTopMenu}" BasedOn="{StaticResource Zen.Style.TopMenu}" />
+    <Style TargetType="{x:Type controls:VellumTopMenu}" BasedOn="{StaticResource Vellum.Style.TopMenu}" />
 
     <!-- ================================================================= -->
     <!-- STANDARD MENU & MENUITEM TEMPLATES & STYLES                       -->
     <!-- ================================================================= -->
 
     <!-- TopLevelHeader Template (e.g. File, Edit on Menu bar) -->
-    <ControlTemplate x:Key="Zen.Template.MenuItem.TopLevelHeader" TargetType="{x:Type MenuItem}">
+    <ControlTemplate x:Key="Vellum.Template.MenuItem.TopLevelHeader" TargetType="{x:Type MenuItem}">
         <Grid SnapsToDevicePixels="True">
             <Border x:Name="border"
                     Background="{TemplateBinding Background}"
                     Padding="{TemplateBinding Padding}"
                     Margin="1,0"
-                    CornerRadius="{StaticResource Zen.CornerRadius.Default}"
+                    CornerRadius="{StaticResource Vellum.CornerRadius.Default}"
                     SnapsToDevicePixels="True">
                 <ContentPresenter ContentSource="Header" RecognizesAccessKey="True" VerticalAlignment="Center" />
             </Border>
@@ -202,10 +202,10 @@
                    Placement="Bottom"
                    Focusable="False"
                    PopupAnimation="Fade">
-                <Border Background="{StaticResource Zen.Brush.Background.Popup}"
-                        BorderBrush="{StaticResource Zen.Brush.Border.Default}"
-                        BorderThickness="{StaticResource Zen.Thickness.Border}"
-                        CornerRadius="{StaticResource Zen.CornerRadius.Default}"
+                <Border Background="{StaticResource Vellum.Brush.Background.Popup}"
+                        BorderBrush="{StaticResource Vellum.Brush.Border.Default}"
+                        BorderThickness="{StaticResource Vellum.Thickness.Border}"
+                        CornerRadius="{StaticResource Vellum.CornerRadius.Default}"
                         Padding="2"
                         Margin="0,2,0,4"
                         SnapsToDevicePixels="True">
@@ -217,46 +217,46 @@
         </Grid>
         <ControlTemplate.Triggers>
             <Trigger Property="IsHighlighted" Value="True">
-                <Setter TargetName="border" Property="Background" Value="{StaticResource Zen.Brush.Background.SurfaceHover}" />
-                <Setter Property="Foreground" Value="{StaticResource Zen.Brush.Foreground.Primary}" />
+                <Setter TargetName="border" Property="Background" Value="{StaticResource Vellum.Brush.Background.SurfaceHover}" />
+                <Setter Property="Foreground" Value="{StaticResource Vellum.Brush.Foreground.Primary}" />
             </Trigger>
             <Trigger Property="IsSubmenuOpen" Value="True">
-                <Setter TargetName="border" Property="Background" Value="{StaticResource Zen.Brush.Background.SurfaceHover}" />
-                <Setter Property="Foreground" Value="{StaticResource Zen.Brush.Foreground.VibrantCyan}" />
+                <Setter TargetName="border" Property="Background" Value="{StaticResource Vellum.Brush.Background.SurfaceHover}" />
+                <Setter Property="Foreground" Value="{StaticResource Vellum.Brush.Foreground.VibrantCyan}" />
             </Trigger>
             <Trigger Property="IsEnabled" Value="False">
-                <Setter Property="Foreground" Value="{StaticResource Zen.Brush.Foreground.Disabled}" />
+                <Setter Property="Foreground" Value="{StaticResource Vellum.Brush.Foreground.Disabled}" />
             </Trigger>
         </ControlTemplate.Triggers>
     </ControlTemplate>
 
     <!-- TopLevelItem Template -->
-    <ControlTemplate x:Key="Zen.Template.MenuItem.TopLevelItem" TargetType="{x:Type MenuItem}">
+    <ControlTemplate x:Key="Vellum.Template.MenuItem.TopLevelItem" TargetType="{x:Type MenuItem}">
         <Border x:Name="border"
                 Background="{TemplateBinding Background}"
                 Padding="{TemplateBinding Padding}"
                 Margin="1,0"
-                CornerRadius="{StaticResource Zen.CornerRadius.Default}"
+                CornerRadius="{StaticResource Vellum.CornerRadius.Default}"
                 SnapsToDevicePixels="True">
             <ContentPresenter ContentSource="Header" RecognizesAccessKey="True" VerticalAlignment="Center" />
         </Border>
         <ControlTemplate.Triggers>
             <Trigger Property="IsHighlighted" Value="True">
-                <Setter TargetName="border" Property="Background" Value="{StaticResource Zen.Brush.Background.SurfaceHover}" />
-                <Setter Property="Foreground" Value="{StaticResource Zen.Brush.Foreground.Primary}" />
+                <Setter TargetName="border" Property="Background" Value="{StaticResource Vellum.Brush.Background.SurfaceHover}" />
+                <Setter Property="Foreground" Value="{StaticResource Vellum.Brush.Foreground.Primary}" />
             </Trigger>
             <Trigger Property="IsEnabled" Value="False">
-                <Setter Property="Foreground" Value="{StaticResource Zen.Brush.Foreground.Disabled}" />
+                <Setter Property="Foreground" Value="{StaticResource Vellum.Brush.Foreground.Disabled}" />
             </Trigger>
         </ControlTemplate.Triggers>
     </ControlTemplate>
 
     <!-- SubmenuHeader Template -->
-    <ControlTemplate x:Key="Zen.Template.MenuItem.SubmenuHeader" TargetType="{x:Type MenuItem}">
+    <ControlTemplate x:Key="Vellum.Template.MenuItem.SubmenuHeader" TargetType="{x:Type MenuItem}">
         <Border x:Name="border"
                 Background="{TemplateBinding Background}"
                 Padding="{TemplateBinding Padding}"
-                CornerRadius="{StaticResource Zen.CornerRadius.Default}"
+                CornerRadius="{StaticResource Vellum.CornerRadius.Default}"
                 SnapsToDevicePixels="True">
             <Grid>
                 <Grid.ColumnDefinitions>
@@ -283,15 +283,15 @@
                 <TextBlock x:Name="InputGesture"
                            Grid.Column="2"
                            Text="{TemplateBinding InputGestureText}"
-                           Foreground="{StaticResource Zen.Brush.Foreground.Muted}"
-                           FontSize="{StaticResource Zen.Font.Size.Caption}"
+                           Foreground="{StaticResource Vellum.Brush.Foreground.Muted}"
+                           FontSize="{StaticResource Vellum.Font.Size.Caption}"
                            Margin="12,0,4,0"
                            VerticalAlignment="Center" />
 
                 <Path x:Name="RightArrow"
                       Grid.Column="3"
-                      Data="{StaticResource Zen.Icon.Geometry.ChevronRight}"
-                      Fill="{StaticResource Zen.Brush.Foreground.Secondary}"
+                      Data="{StaticResource Vellum.Icon.Geometry.ChevronRight}"
+                      Fill="{StaticResource Vellum.Brush.Foreground.Secondary}"
                       Width="8"
                       Height="8"
                       Stretch="Uniform"
@@ -304,10 +304,10 @@
                        Placement="Right"
                        Focusable="False"
                        PopupAnimation="Fade">
-                    <Border Background="{StaticResource Zen.Brush.Background.Popup}"
-                            BorderBrush="{StaticResource Zen.Brush.Border.Default}"
-                            BorderThickness="{StaticResource Zen.Thickness.Border}"
-                            CornerRadius="{StaticResource Zen.CornerRadius.Default}"
+                    <Border Background="{StaticResource Vellum.Brush.Background.Popup}"
+                            BorderBrush="{StaticResource Vellum.Brush.Border.Default}"
+                            BorderThickness="{StaticResource Vellum.Thickness.Border}"
+                            CornerRadius="{StaticResource Vellum.CornerRadius.Default}"
                             Padding="2"
                             Margin="2,0,0,0"
                             SnapsToDevicePixels="True">
@@ -320,22 +320,22 @@
         </Border>
         <ControlTemplate.Triggers>
             <Trigger Property="IsHighlighted" Value="True">
-                <Setter TargetName="border" Property="Background" Value="{StaticResource Zen.Brush.Background.SurfaceHover}" />
-                <Setter Property="Foreground" Value="{StaticResource Zen.Brush.Foreground.VibrantCyan}" />
-                <Setter TargetName="RightArrow" Property="Fill" Value="{StaticResource Zen.Brush.Foreground.VibrantCyan}" />
+                <Setter TargetName="border" Property="Background" Value="{StaticResource Vellum.Brush.Background.SurfaceHover}" />
+                <Setter Property="Foreground" Value="{StaticResource Vellum.Brush.Foreground.VibrantCyan}" />
+                <Setter TargetName="RightArrow" Property="Fill" Value="{StaticResource Vellum.Brush.Foreground.VibrantCyan}" />
             </Trigger>
             <Trigger Property="IsEnabled" Value="False">
-                <Setter Property="Foreground" Value="{StaticResource Zen.Brush.Foreground.Disabled}" />
+                <Setter Property="Foreground" Value="{StaticResource Vellum.Brush.Foreground.Disabled}" />
             </Trigger>
         </ControlTemplate.Triggers>
     </ControlTemplate>
 
     <!-- SubmenuItem Template -->
-    <ControlTemplate x:Key="Zen.Template.MenuItem.SubmenuItem" TargetType="{x:Type MenuItem}">
+    <ControlTemplate x:Key="Vellum.Template.MenuItem.SubmenuItem" TargetType="{x:Type MenuItem}">
         <Border x:Name="border"
                 Background="{TemplateBinding Background}"
                 Padding="{TemplateBinding Padding}"
-                CornerRadius="{StaticResource Zen.CornerRadius.Default}"
+                CornerRadius="{StaticResource Vellum.CornerRadius.Default}"
                 SnapsToDevicePixels="True">
             <Grid>
                 <Grid.ColumnDefinitions>
@@ -361,64 +361,64 @@
                 <TextBlock x:Name="InputGesture"
                            Grid.Column="2"
                            Text="{TemplateBinding InputGestureText}"
-                           Foreground="{StaticResource Zen.Brush.Foreground.Muted}"
-                           FontSize="{StaticResource Zen.Font.Size.Caption}"
+                           Foreground="{StaticResource Vellum.Brush.Foreground.Muted}"
+                           FontSize="{StaticResource Vellum.Font.Size.Caption}"
                            Margin="12,0,4,0"
                            VerticalAlignment="Center" />
             </Grid>
         </Border>
         <ControlTemplate.Triggers>
             <Trigger Property="IsHighlighted" Value="True">
-                <Setter TargetName="border" Property="Background" Value="{StaticResource Zen.Brush.Background.SurfaceHover}" />
-                <Setter Property="Foreground" Value="{StaticResource Zen.Brush.Foreground.VibrantCyan}" />
+                <Setter TargetName="border" Property="Background" Value="{StaticResource Vellum.Brush.Background.SurfaceHover}" />
+                <Setter Property="Foreground" Value="{StaticResource Vellum.Brush.Foreground.VibrantCyan}" />
             </Trigger>
             <Trigger Property="IsEnabled" Value="False">
-                <Setter Property="Foreground" Value="{StaticResource Zen.Brush.Foreground.Disabled}" />
+                <Setter Property="Foreground" Value="{StaticResource Vellum.Brush.Foreground.Disabled}" />
             </Trigger>
         </ControlTemplate.Triggers>
     </ControlTemplate>
 
     <!-- Standard MenuItem Style -->
-    <Style x:Key="Zen.Style.MenuItem" TargetType="{x:Type MenuItem}">
+    <Style x:Key="Vellum.Style.MenuItem" TargetType="{x:Type MenuItem}">
         <Setter Property="Background" Value="Transparent" />
-        <Setter Property="Foreground" Value="{StaticResource Zen.Brush.Foreground.Primary}" />
-        <Setter Property="Padding" Value="{StaticResource Zen.Padding.MenuItem}" />
-        <Setter Property="MinHeight" Value="{StaticResource Zen.Height.MenuItem}" />
-        <Setter Property="FontFamily" Value="{StaticResource Zen.Font.Family}" />
-        <Setter Property="FontSize" Value="{StaticResource Zen.Font.Size.Body}" />
+        <Setter Property="Foreground" Value="{StaticResource Vellum.Brush.Foreground.Primary}" />
+        <Setter Property="Padding" Value="{StaticResource Vellum.Padding.MenuItem}" />
+        <Setter Property="MinHeight" Value="{StaticResource Vellum.Height.MenuItem}" />
+        <Setter Property="FontFamily" Value="{StaticResource Vellum.Font.Family}" />
+        <Setter Property="FontSize" Value="{StaticResource Vellum.Font.Size.Body}" />
         <Setter Property="Cursor" Value="Hand" />
         <Setter Property="SnapsToDevicePixels" Value="True" />
-        <Setter Property="Template" Value="{StaticResource Zen.Template.MenuItem.SubmenuItem}" />
+        <Setter Property="Template" Value="{StaticResource Vellum.Template.MenuItem.SubmenuItem}" />
         <Style.Triggers>
             <Trigger Property="Role" Value="TopLevelHeader">
-                <Setter Property="Template" Value="{StaticResource Zen.Template.MenuItem.TopLevelHeader}" />
+                <Setter Property="Template" Value="{StaticResource Vellum.Template.MenuItem.TopLevelHeader}" />
                 <Setter Property="Padding" Value="8,4" />
                 <Setter Property="MinHeight" Value="24" />
-                <Setter Property="Foreground" Value="{StaticResource Zen.Brush.Foreground.Secondary}" />
+                <Setter Property="Foreground" Value="{StaticResource Vellum.Brush.Foreground.Secondary}" />
             </Trigger>
             <Trigger Property="Role" Value="TopLevelItem">
-                <Setter Property="Template" Value="{StaticResource Zen.Template.MenuItem.TopLevelItem}" />
+                <Setter Property="Template" Value="{StaticResource Vellum.Template.MenuItem.TopLevelItem}" />
                 <Setter Property="Padding" Value="8,4" />
                 <Setter Property="MinHeight" Value="24" />
-                <Setter Property="Foreground" Value="{StaticResource Zen.Brush.Foreground.Secondary}" />
+                <Setter Property="Foreground" Value="{StaticResource Vellum.Brush.Foreground.Secondary}" />
             </Trigger>
             <Trigger Property="Role" Value="SubmenuHeader">
-                <Setter Property="Template" Value="{StaticResource Zen.Template.MenuItem.SubmenuHeader}" />
+                <Setter Property="Template" Value="{StaticResource Vellum.Template.MenuItem.SubmenuHeader}" />
             </Trigger>
             <Trigger Property="Role" Value="SubmenuItem">
-                <Setter Property="Template" Value="{StaticResource Zen.Template.MenuItem.SubmenuItem}" />
+                <Setter Property="Template" Value="{StaticResource Vellum.Template.MenuItem.SubmenuItem}" />
             </Trigger>
         </Style.Triggers>
     </Style>
 
-    <Style TargetType="{x:Type MenuItem}" BasedOn="{StaticResource Zen.Style.MenuItem}" />
+    <Style TargetType="{x:Type MenuItem}" BasedOn="{StaticResource Vellum.Style.MenuItem}" />
 
     <!-- Standard Menu Style -->
-    <Style x:Key="Zen.Style.Menu" TargetType="{x:Type Menu}">
+    <Style x:Key="Vellum.Style.Menu" TargetType="{x:Type Menu}">
         <Setter Property="Background" Value="Transparent" />
-        <Setter Property="FontFamily" Value="{StaticResource Zen.Font.Family}" />
-        <Setter Property="FontSize" Value="{StaticResource Zen.Font.Size.Body}" />
-        <Setter Property="Foreground" Value="{StaticResource Zen.Brush.Foreground.Secondary}" />
+        <Setter Property="FontFamily" Value="{StaticResource Vellum.Font.Family}" />
+        <Setter Property="FontSize" Value="{StaticResource Vellum.Font.Size.Body}" />
+        <Setter Property="Foreground" Value="{StaticResource Vellum.Brush.Foreground.Secondary}" />
         <Setter Property="SnapsToDevicePixels" Value="True" />
         <Setter Property="Template">
             <Setter.Value>
@@ -435,13 +435,13 @@
         </Setter>
     </Style>
 
-    <Style TargetType="{x:Type Menu}" BasedOn="{StaticResource Zen.Style.Menu}" />
+    <Style TargetType="{x:Type Menu}" BasedOn="{StaticResource Vellum.Style.Menu}" />
 
     <!-- Standard ContextMenu -->
-    <Style x:Key="Zen.Style.ContextMenu" TargetType="{x:Type ContextMenu}">
-        <Setter Property="Background" Value="{StaticResource Zen.Brush.Background.Popup}" />
-        <Setter Property="BorderBrush" Value="{StaticResource Zen.Brush.Border.Default}" />
-        <Setter Property="BorderThickness" Value="{StaticResource Zen.Thickness.Border}" />
+    <Style x:Key="Vellum.Style.ContextMenu" TargetType="{x:Type ContextMenu}">
+        <Setter Property="Background" Value="{StaticResource Vellum.Brush.Background.Popup}" />
+        <Setter Property="BorderBrush" Value="{StaticResource Vellum.Brush.Border.Default}" />
+        <Setter Property="BorderThickness" Value="{StaticResource Vellum.Thickness.Border}" />
         <Setter Property="Padding" Value="2" />
         <Setter Property="Grid.IsSharedSizeScope" Value="True" />
         <Setter Property="SnapsToDevicePixels" Value="True" />
@@ -451,7 +451,7 @@
                     <Border Background="{TemplateBinding Background}"
                             BorderBrush="{TemplateBinding BorderBrush}"
                             BorderThickness="{TemplateBinding BorderThickness}"
-                            CornerRadius="{StaticResource Zen.CornerRadius.Default}"
+                            CornerRadius="{StaticResource Vellum.CornerRadius.Default}"
                             Padding="{TemplateBinding Padding}"
                             SnapsToDevicePixels="True">
                         <StackPanel IsItemsHost="True" KeyboardNavigation.DirectionalNavigation="Cycle" />
@@ -461,27 +461,27 @@
         </Setter>
     </Style>
 
-    <Style TargetType="{x:Type ContextMenu}" BasedOn="{StaticResource Zen.Style.ContextMenu}" />
+    <Style TargetType="{x:Type ContextMenu}" BasedOn="{StaticResource Vellum.Style.ContextMenu}" />
 
     <!-- ================================================================= -->
     <!-- LEFT MENU / SIDEBAR NAVIGATION STYLES                             -->
     <!-- ================================================================= -->
 
-    <!-- ZenNavItem Style -->
-    <Style x:Key="Zen.Style.NavItem" TargetType="{x:Type controls:ZenNavItem}">
+    <!-- VellumNavItem Style -->
+    <Style x:Key="Vellum.Style.NavItem" TargetType="{x:Type controls:VellumNavItem}">
         <Setter Property="Background" Value="Transparent" />
-        <Setter Property="Foreground" Value="{StaticResource Zen.Brush.Foreground.Secondary}" />
+        <Setter Property="Foreground" Value="{StaticResource Vellum.Brush.Foreground.Secondary}" />
         <Setter Property="BorderBrush" Value="Transparent" />
         <Setter Property="BorderThickness" Value="0" />
         <Setter Property="Padding" Value="8,5" />
         <Setter Property="MinHeight" Value="28" />
-        <Setter Property="FontFamily" Value="{StaticResource Zen.Font.Family}" />
-        <Setter Property="FontSize" Value="{StaticResource Zen.Font.Size.Body}" />
+        <Setter Property="FontFamily" Value="{StaticResource Vellum.Font.Family}" />
+        <Setter Property="FontSize" Value="{StaticResource Vellum.Font.Size.Body}" />
         <Setter Property="Cursor" Value="Hand" />
         <Setter Property="SnapsToDevicePixels" Value="True" />
         <Setter Property="Template">
             <Setter.Value>
-                <ControlTemplate TargetType="{x:Type controls:ZenNavItem}">
+                <ControlTemplate TargetType="{x:Type controls:VellumNavItem}">
                     <Grid Margin="6,1">
                         <Grid.RowDefinitions>
                             <RowDefinition Height="Auto" />
@@ -495,7 +495,7 @@
                                 BorderBrush="{TemplateBinding BorderBrush}"
                                 BorderThickness="{TemplateBinding BorderThickness}"
                                 Padding="{TemplateBinding Padding}"
-                                CornerRadius="{StaticResource Zen.CornerRadius.Default}"
+                                CornerRadius="{StaticResource Vellum.CornerRadius.Default}"
                                 SnapsToDevicePixels="True">
                             <Grid>
                                 <Grid.ColumnDefinitions>
@@ -511,7 +511,7 @@
                                         Grid.Column="0"
                                         Width="3"
                                         Height="14"
-                                        Background="{StaticResource Zen.Brush.Primary}"
+                                        Background="{StaticResource Vellum.Brush.Primary}"
                                         CornerRadius="1.5"
                                         Margin="-4,0,5,0"
                                         VerticalAlignment="Center"
@@ -523,7 +523,7 @@
                                       Data="{TemplateBinding Icon}"
                                       Width="14"
                                       Height="14"
-                                      Fill="{StaticResource Zen.Brush.Foreground.Muted}"
+                                      Fill="{StaticResource Vellum.Brush.Foreground.Muted}"
                                       Stretch="Uniform"
                                       Margin="0,0,8,0"
                                       VerticalAlignment="Center"
@@ -537,19 +537,19 @@
                                                   VerticalAlignment="Center" />
 
                                 <!-- Badge -->
-                                <controls:ZenBadge x:Name="badge"
-                                                   Grid.Column="3"
-                                                   Content="{TemplateBinding Badge}"
-                                                   Variant="{TemplateBinding BadgeVariant}"
-                                                   Margin="6,0,0,0"
-                                                   VerticalAlignment="Center"
-                                                   Visibility="{Binding Badge, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource NullToVisConverter}}" />
+                                <controls:VellumBadge x:Name="badge"
+                                                      Grid.Column="3"
+                                                      Content="{TemplateBinding Badge}"
+                                                      Variant="{TemplateBinding BadgeVariant}"
+                                                      Margin="6,0,0,0"
+                                                      VerticalAlignment="Center"
+                                                      Visibility="{Binding Badge, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource NullToVisConverter}}" />
 
                                 <!-- Submenu Expander Chevron -->
                                 <Path x:Name="expanderArrow"
                                       Grid.Column="4"
-                                      Data="{StaticResource Zen.Icon.Geometry.ChevronRight}"
-                                      Fill="{StaticResource Zen.Brush.Foreground.Muted}"
+                                      Data="{StaticResource Vellum.Icon.Geometry.ChevronRight}"
+                                      Fill="{StaticResource Vellum.Brush.Foreground.Muted}"
                                       Width="8"
                                       Height="8"
                                       Stretch="Uniform"
@@ -573,24 +573,24 @@
                         </Trigger>
                         <Trigger Property="IsExpanded" Value="True">
                             <Setter TargetName="subItemsHost" Property="Visibility" Value="Visible" />
-                            <Setter TargetName="expanderArrow" Property="Data" Value="{StaticResource Zen.Icon.Geometry.ChevronDown}" />
+                            <Setter TargetName="expanderArrow" Property="Data" Value="{StaticResource Vellum.Icon.Geometry.ChevronDown}" />
                         </Trigger>
                         <Trigger Property="IsMouseOver" Value="True">
-                            <Setter TargetName="border" Property="Background" Value="{StaticResource Zen.Brush.Background.SurfaceHover}" />
-                            <Setter Property="Foreground" Value="{StaticResource Zen.Brush.Foreground.Primary}" />
-                            <Setter TargetName="icon" Property="Fill" Value="{StaticResource Zen.Brush.Foreground.Primary}" />
+                            <Setter TargetName="border" Property="Background" Value="{StaticResource Vellum.Brush.Background.SurfaceHover}" />
+                            <Setter Property="Foreground" Value="{StaticResource Vellum.Brush.Foreground.Primary}" />
+                            <Setter TargetName="icon" Property="Fill" Value="{StaticResource Vellum.Brush.Foreground.Primary}" />
                         </Trigger>
                         <Trigger Property="IsSelected" Value="True">
-                            <Setter TargetName="border" Property="Background" Value="{StaticResource Zen.Brush.Primary.Muted}" />
+                            <Setter TargetName="border" Property="Background" Value="{StaticResource Vellum.Brush.Primary.Muted}" />
                             <Setter TargetName="activeIndicator" Property="Visibility" Value="Visible" />
-                            <Setter Property="Foreground" Value="{StaticResource Zen.Brush.Foreground.Primary}" />
-                            <Setter Property="FontWeight" Value="{StaticResource Zen.Font.Weight.Medium}" />
-                            <Setter TargetName="icon" Property="Fill" Value="{StaticResource Zen.Brush.Foreground.VibrantCyan}" />
+                            <Setter Property="Foreground" Value="{StaticResource Vellum.Brush.Foreground.Primary}" />
+                            <Setter Property="FontWeight" Value="{StaticResource Vellum.Font.Weight.Medium}" />
+                            <Setter TargetName="icon" Property="Fill" Value="{StaticResource Vellum.Brush.Foreground.VibrantCyan}" />
                         </Trigger>
                         <Trigger Property="IsEnabled" Value="False">
-                            <Setter Property="Foreground" Value="{StaticResource Zen.Brush.Foreground.Disabled}" />
+                            <Setter Property="Foreground" Value="{StaticResource Vellum.Brush.Foreground.Disabled}" />
                         </Trigger>
-                        <DataTrigger Binding="{Binding IsCompact, RelativeSource={RelativeSource AncestorType={x:Type controls:ZenLeftNav}}}" Value="True">
+                        <DataTrigger Binding="{Binding IsCompact, RelativeSource={RelativeSource AncestorType={x:Type controls:VellumLeftNav}}}" Value="True">
                             <Setter TargetName="header" Property="Visibility" Value="Collapsed" />
                             <Setter TargetName="badge" Property="Visibility" Value="Collapsed" />
                             <Setter TargetName="expanderArrow" Property="Visibility" Value="Collapsed" />
@@ -614,25 +614,25 @@
         </Setter>
     </Style>
 
-    <Style TargetType="{x:Type controls:ZenNavItem}" BasedOn="{StaticResource Zen.Style.NavItem}" />
+    <Style TargetType="{x:Type controls:VellumNavItem}" BasedOn="{StaticResource Vellum.Style.NavItem}" />
 
-    <!-- ZenNavSection (Section Separator Header) -->
-    <Style x:Key="Zen.Style.NavSection" TargetType="{x:Type controls:ZenNavSection}">
-        <Setter Property="Foreground" Value="{StaticResource Zen.Brush.Foreground.VibrantCyan}" />
-        <Setter Property="FontFamily" Value="{StaticResource Zen.Font.Family}" />
+    <!-- VellumNavSection (Section Separator Header) -->
+    <Style x:Key="Vellum.Style.NavSection" TargetType="{x:Type controls:VellumNavSection}">
+        <Setter Property="Foreground" Value="{StaticResource Vellum.Brush.Foreground.VibrantCyan}" />
+        <Setter Property="FontFamily" Value="{StaticResource Vellum.Font.Family}" />
         <Setter Property="FontSize" Value="10" />
-        <Setter Property="FontWeight" Value="{StaticResource Zen.Font.Weight.Bold}" />
+        <Setter Property="FontWeight" Value="{StaticResource Vellum.Font.Weight.Bold}" />
         <Setter Property="Padding" Value="0" />
         <Setter Property="Margin" Value="0,14,0,4" />
         <Setter Property="Focusable" Value="False" />
         <Setter Property="Template">
             <Setter.Value>
-                <ControlTemplate TargetType="{x:Type controls:ZenNavSection}">
+                <ControlTemplate TargetType="{x:Type controls:VellumNavSection}">
                     <StackPanel x:Name="rootPanel" Margin="{TemplateBinding Margin}">
                         <!-- Full-width Section Divider Line -->
                         <Rectangle x:Name="dividerLine"
                                    Height="1"
-                                   Fill="{StaticResource Zen.Brush.Border.Divider}"
+                                   Fill="{StaticResource Vellum.Brush.Border.Divider}"
                                    Margin="6,0,6,8"
                                    Opacity="0.8" />
 
@@ -648,7 +648,7 @@
                                     Width="4"
                                     Height="4"
                                     CornerRadius="2"
-                                    Background="{StaticResource Zen.Brush.Foreground.VibrantCyan}"
+                                    Background="{StaticResource Vellum.Brush.Foreground.VibrantCyan}"
                                     Margin="0,0,6,0"
                                     VerticalAlignment="Center" />
 
@@ -660,7 +660,7 @@
                         </Grid>
                     </StackPanel>
                     <ControlTemplate.Triggers>
-                        <DataTrigger Binding="{Binding IsCompact, RelativeSource={RelativeSource AncestorType={x:Type controls:ZenLeftNav}}}" Value="True">
+                        <DataTrigger Binding="{Binding IsCompact, RelativeSource={RelativeSource AncestorType={x:Type controls:VellumLeftNav}}}" Value="True">
                             <Setter TargetName="headerRow" Property="Visibility" Value="Collapsed" />
                             <Setter TargetName="dividerLine" Property="Margin" Value="6,4,6,4" />
                             <Setter TargetName="rootPanel" Property="Margin" Value="0,4,0,4" />
@@ -678,18 +678,18 @@
         </Setter>
     </Style>
 
-    <Style TargetType="{x:Type controls:ZenNavSection}" BasedOn="{StaticResource Zen.Style.NavSection}" />
+    <Style TargetType="{x:Type controls:VellumNavSection}" BasedOn="{StaticResource Vellum.Style.NavSection}" />
 
-    <!-- ZenLeftNav Style -->
-    <Style x:Key="Zen.Style.LeftNav" TargetType="{x:Type controls:ZenLeftNav}">
-        <Setter Property="Background" Value="{StaticResource Zen.Brush.Background.Sidebar}" />
-        <Setter Property="BorderBrush" Value="{StaticResource Zen.Brush.Border.Subtle}" />
+    <!-- VellumLeftNav Style -->
+    <Style x:Key="Vellum.Style.LeftNav" TargetType="{x:Type controls:VellumLeftNav}">
+        <Setter Property="Background" Value="{StaticResource Vellum.Brush.Background.Sidebar}" />
+        <Setter Property="BorderBrush" Value="{StaticResource Vellum.Brush.Border.Subtle}" />
         <Setter Property="BorderThickness" Value="0,0,1,0" />
-        <Setter Property="Width" Value="{StaticResource Zen.Width.Sidebar.Expanded}" />
+        <Setter Property="Width" Value="{StaticResource Vellum.Width.Sidebar.Expanded}" />
         <Setter Property="SnapsToDevicePixels" Value="True" />
         <Setter Property="Template">
             <Setter.Value>
-                <ControlTemplate TargetType="{x:Type controls:ZenLeftNav}">
+                <ControlTemplate TargetType="{x:Type controls:VellumLeftNav}">
                     <Border x:Name="navBorder"
                             Background="{TemplateBinding Background}"
                             BorderBrush="{TemplateBinding BorderBrush}"
@@ -732,6 +732,6 @@
         </Setter>
     </Style>
 
-    <Style TargetType="{x:Type controls:ZenLeftNav}" BasedOn="{StaticResource Zen.Style.LeftNav}" />
+    <Style TargetType="{x:Type controls:VellumLeftNav}" BasedOn="{StaticResource Vellum.Style.LeftNav}" />
 
 </ResourceDictionary>

@@ -4,7 +4,7 @@ using System.Windows.Media;
 
 namespace VellumUI.Controls
 {
-    public enum ZenBadgeVariant
+    public enum VellumBadgeVariant
     {
         Primary,
         Secondary,
@@ -16,19 +16,19 @@ namespace VellumUI.Controls
         Outline
     }
 
-    public class ZenBadge : ContentControl
+    public class VellumBadge : ContentControl
     {
-        static ZenBadge()
+        static VellumBadge()
         {
-            DefaultStyleKeyProperty.OverrideMetadata(typeof(ZenBadge), new FrameworkPropertyMetadata(typeof(ZenBadge)));
+            DefaultStyleKeyProperty.OverrideMetadata(typeof(VellumBadge), new FrameworkPropertyMetadata(typeof(VellumBadge)));
         }
 
         public static readonly DependencyProperty VariantProperty =
-            DependencyProperty.Register(nameof(Variant), typeof(ZenBadgeVariant), typeof(ZenBadge), new PropertyMetadata(ZenBadgeVariant.Primary));
+            DependencyProperty.Register(nameof(Variant), typeof(VellumBadgeVariant), typeof(VellumBadge), new PropertyMetadata(VellumBadgeVariant.Primary));
 
-        public ZenBadgeVariant Variant
+        public VellumBadgeVariant Variant
         {
-            get => (ZenBadgeVariant)GetValue(VariantProperty);
+            get => (VellumBadgeVariant)GetValue(VariantProperty);
             set => SetValue(VariantProperty, value);
         }
 
@@ -36,7 +36,7 @@ namespace VellumUI.Controls
             DependencyProperty.Register(
                 nameof(CornerRadius),
                 typeof(CornerRadius),
-                typeof(ZenBadge),
+                typeof(VellumBadge),
                 new FrameworkPropertyMetadata(new CornerRadius(2), FrameworkPropertyMetadataOptions.AffectsMeasure | FrameworkPropertyMetadataOptions.AffectsRender));
 
         public CornerRadius CornerRadius

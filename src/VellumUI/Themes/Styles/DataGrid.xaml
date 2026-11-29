@@ -9,13 +9,13 @@
     </ResourceDictionary.MergedDictionaries>
 
     <!-- ================================================================= -->
-    <!-- ZEN UI DATAGRID STYLES (High Density / Minimal Padding)           -->
+    <!-- VELLUM UI DATAGRID STYLES (High Density / Minimal Padding)           -->
     <!-- ================================================================= -->
 
     <!-- DataGrid Select All Button (Top-Left Corner Header) -->
     <Style x:Key="{ComponentResourceKey ResourceId=DataGridSelectAllButtonStyle, TypeInTargetAssembly={x:Type DataGrid}}" TargetType="{x:Type Button}">
-        <Setter Property="Background" Value="{StaticResource Zen.Brush.Background.Header}" />
-        <Setter Property="BorderBrush" Value="{StaticResource Zen.Brush.Border.Subtle}" />
+        <Setter Property="Background" Value="{StaticResource Vellum.Brush.Background.Header}" />
+        <Setter Property="BorderBrush" Value="{StaticResource Vellum.Brush.Border.Subtle}" />
         <Setter Property="BorderThickness" Value="0,0,1,1" />
         <Setter Property="Padding" Value="0" />
         <Setter Property="SnapsToDevicePixels" Value="True" />
@@ -30,15 +30,15 @@
                               VerticalAlignment="Bottom"
                               Margin="0,0,2,2"
                               Data="M 0 4 L 4 4 L 4 0 Z"
-                              Fill="{StaticResource Zen.Brush.Foreground.Muted}"
+                              Fill="{StaticResource Vellum.Brush.Foreground.Muted}"
                               Opacity="0.5" />
                     </Border>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="True">
-                            <Setter Property="Background" Value="{StaticResource Zen.Brush.Background.SurfaceHover}" />
+                            <Setter Property="Background" Value="{StaticResource Vellum.Brush.Background.SurfaceHover}" />
                         </Trigger>
                         <Trigger Property="IsPressed" Value="True">
-                            <Setter Property="Background" Value="{StaticResource Zen.Brush.Background.SurfacePressed}" />
+                            <Setter Property="Background" Value="{StaticResource Vellum.Brush.Background.SurfacePressed}" />
                         </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
@@ -47,16 +47,16 @@
     </Style>
 
     <!-- DataGrid Column Header -->
-    <Style x:Key="Zen.Style.DataGridColumnHeader" TargetType="{x:Type DataGridColumnHeader}">
-        <Setter Property="Background" Value="{StaticResource Zen.Brush.Background.Header}" />
-        <Setter Property="Foreground" Value="{StaticResource Zen.Brush.Foreground.Secondary}" />
-        <Setter Property="BorderBrush" Value="{StaticResource Zen.Brush.Border.Subtle}" />
+    <Style x:Key="Vellum.Style.DataGridColumnHeader" TargetType="{x:Type DataGridColumnHeader}">
+        <Setter Property="Background" Value="{StaticResource Vellum.Brush.Background.Header}" />
+        <Setter Property="Foreground" Value="{StaticResource Vellum.Brush.Foreground.Secondary}" />
+        <Setter Property="BorderBrush" Value="{StaticResource Vellum.Brush.Border.Subtle}" />
         <Setter Property="BorderThickness" Value="0,0,1,1" />
-        <Setter Property="Padding" Value="{StaticResource Zen.Padding.TableCell}" />
-        <Setter Property="MinHeight" Value="{StaticResource Zen.Height.TableRow}" />
-        <Setter Property="FontFamily" Value="{StaticResource Zen.Font.Family}" />
-        <Setter Property="FontSize" Value="{StaticResource Zen.Font.Size.Caption}" />
-        <Setter Property="FontWeight" Value="{StaticResource Zen.Font.Weight.Medium}" />
+        <Setter Property="Padding" Value="{StaticResource Vellum.Padding.TableCell}" />
+        <Setter Property="MinHeight" Value="{StaticResource Vellum.Height.TableRow}" />
+        <Setter Property="FontFamily" Value="{StaticResource Vellum.Font.Family}" />
+        <Setter Property="FontSize" Value="{StaticResource Vellum.Font.Size.Caption}" />
+        <Setter Property="FontWeight" Value="{StaticResource Vellum.Font.Weight.Medium}" />
         <Setter Property="HorizontalContentAlignment" Value="Left" />
         <Setter Property="VerticalContentAlignment" Value="Center" />
         <Setter Property="SnapsToDevicePixels" Value="True" />
@@ -80,8 +80,8 @@
                                               RecognizesAccessKey="True" />
                             <Path x:Name="SortArrow"
                                   Grid.Column="1"
-                                  Data="{StaticResource Zen.Icon.Geometry.ChevronDown}"
-                                  Fill="{StaticResource Zen.Brush.Foreground.VibrantCyan}"
+                                  Data="{StaticResource Vellum.Icon.Geometry.ChevronDown}"
+                                  Fill="{StaticResource Vellum.Brush.Foreground.VibrantCyan}"
                                   Width="8"
                                   Height="8"
                                   Stretch="Uniform"
@@ -92,15 +92,15 @@
                     <ControlTemplate.Triggers>
                         <Trigger Property="SortDirection" Value="Ascending">
                             <Setter TargetName="SortArrow" Property="Visibility" Value="Visible" />
-                            <Setter TargetName="SortArrow" Property="Data" Value="{StaticResource Zen.Icon.Geometry.ChevronUp}" />
+                            <Setter TargetName="SortArrow" Property="Data" Value="{StaticResource Vellum.Icon.Geometry.ChevronUp}" />
                         </Trigger>
                         <Trigger Property="SortDirection" Value="Descending">
                             <Setter TargetName="SortArrow" Property="Visibility" Value="Visible" />
-                            <Setter TargetName="SortArrow" Property="Data" Value="{StaticResource Zen.Icon.Geometry.ChevronDown}" />
+                            <Setter TargetName="SortArrow" Property="Data" Value="{StaticResource Vellum.Icon.Geometry.ChevronDown}" />
                         </Trigger>
                         <Trigger Property="IsMouseOver" Value="True">
-                            <Setter Property="Foreground" Value="{StaticResource Zen.Brush.Foreground.VibrantCyan}" />
-                            <Setter Property="Background" Value="{StaticResource Zen.Brush.Background.SurfaceHover}" />
+                            <Setter Property="Foreground" Value="{StaticResource Vellum.Brush.Foreground.VibrantCyan}" />
+                            <Setter Property="Background" Value="{StaticResource Vellum.Brush.Background.SurfaceHover}" />
                         </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
@@ -109,15 +109,15 @@
     </Style>
 
     <!-- DataGrid Cell -->
-    <Style x:Key="Zen.Style.DataGridCell" TargetType="{x:Type DataGridCell}">
+    <Style x:Key="Vellum.Style.DataGridCell" TargetType="{x:Type DataGridCell}">
         <Setter Property="Background" Value="Transparent" />
-        <Setter Property="Foreground" Value="{StaticResource Zen.Brush.Foreground.Primary}" />
+        <Setter Property="Foreground" Value="{StaticResource Vellum.Brush.Foreground.Primary}" />
         <Setter Property="BorderBrush" Value="Transparent" />
         <Setter Property="BorderThickness" Value="0" />
-        <Setter Property="Padding" Value="{StaticResource Zen.Padding.TableCell}" />
-        <Setter Property="MinHeight" Value="{StaticResource Zen.Height.TableRow}" />
-        <Setter Property="FontFamily" Value="{StaticResource Zen.Font.Family}" />
-        <Setter Property="FontSize" Value="{StaticResource Zen.Font.Size.Body}" />
+        <Setter Property="Padding" Value="{StaticResource Vellum.Padding.TableCell}" />
+        <Setter Property="MinHeight" Value="{StaticResource Vellum.Height.TableRow}" />
+        <Setter Property="FontFamily" Value="{StaticResource Vellum.Font.Family}" />
+        <Setter Property="FontSize" Value="{StaticResource Vellum.Font.Size.Body}" />
         <Setter Property="VerticalContentAlignment" Value="Center" />
         <Setter Property="SnapsToDevicePixels" Value="True" />
         <Setter Property="Template">
@@ -134,8 +134,8 @@
                     </Border>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsSelected" Value="True">
-                            <Setter Property="Background" Value="{StaticResource Zen.Brush.Primary.Muted}" />
-                            <Setter Property="Foreground" Value="{StaticResource Zen.Brush.Foreground.VibrantCyan}" />
+                            <Setter Property="Background" Value="{StaticResource Vellum.Brush.Primary.Muted}" />
+                            <Setter Property="Foreground" Value="{StaticResource Vellum.Brush.Foreground.VibrantCyan}" />
                         </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
@@ -144,16 +144,16 @@
     </Style>
 
     <!-- DataGrid Row Header -->
-    <Style x:Key="Zen.Style.DataGridRowHeader" TargetType="{x:Type DataGridRowHeader}">
-        <Setter Property="Background" Value="{StaticResource Zen.Brush.Background.Header}" />
-        <Setter Property="Foreground" Value="{StaticResource Zen.Brush.Foreground.Secondary}" />
-        <Setter Property="BorderBrush" Value="{StaticResource Zen.Brush.Border.Subtle}" />
+    <Style x:Key="Vellum.Style.DataGridRowHeader" TargetType="{x:Type DataGridRowHeader}">
+        <Setter Property="Background" Value="{StaticResource Vellum.Brush.Background.Header}" />
+        <Setter Property="Foreground" Value="{StaticResource Vellum.Brush.Foreground.Secondary}" />
+        <Setter Property="BorderBrush" Value="{StaticResource Vellum.Brush.Border.Subtle}" />
         <Setter Property="BorderThickness" Value="0,0,1,1" />
         <Setter Property="Width" Value="20" />
-        <Setter Property="MinHeight" Value="{StaticResource Zen.Height.TableRow}" />
-        <Setter Property="FontFamily" Value="{StaticResource Zen.Font.Family}" />
-        <Setter Property="FontSize" Value="{StaticResource Zen.Font.Size.Micro}" />
-        <Setter Property="FontWeight" Value="{StaticResource Zen.Font.Weight.Medium}" />
+        <Setter Property="MinHeight" Value="{StaticResource Vellum.Height.TableRow}" />
+        <Setter Property="FontFamily" Value="{StaticResource Vellum.Font.Family}" />
+        <Setter Property="FontSize" Value="{StaticResource Vellum.Font.Size.Micro}" />
+        <Setter Property="FontWeight" Value="{StaticResource Vellum.Font.Weight.Medium}" />
         <Setter Property="HorizontalContentAlignment" Value="Center" />
         <Setter Property="VerticalContentAlignment" Value="Center" />
         <Setter Property="SnapsToDevicePixels" Value="True" />
@@ -175,7 +175,7 @@
                             <!-- Current / Selected Row Arrow Pointer -->
                             <Path x:Name="RowIndicator"
                                   Data="M 0 0 L 4 3 L 0 6 Z"
-                                  Fill="{StaticResource Zen.Brush.Foreground.VibrantCyan}"
+                                  Fill="{StaticResource Vellum.Brush.Foreground.VibrantCyan}"
                                   HorizontalAlignment="Center"
                                   VerticalAlignment="Center"
                                   Stretch="Uniform"
@@ -201,12 +201,12 @@
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsRowSelected" Value="True">
                             <Setter TargetName="RowIndicator" Property="Visibility" Value="Visible" />
-                            <Setter Property="Background" Value="{StaticResource Zen.Brush.Primary.Muted}" />
-                            <Setter Property="Foreground" Value="{StaticResource Zen.Brush.Foreground.VibrantCyan}" />
+                            <Setter Property="Background" Value="{StaticResource Vellum.Brush.Primary.Muted}" />
+                            <Setter Property="Foreground" Value="{StaticResource Vellum.Brush.Foreground.VibrantCyan}" />
                         </Trigger>
                         <Trigger Property="IsMouseOver" Value="True">
-                            <Setter Property="Background" Value="{StaticResource Zen.Brush.Background.SurfaceHover}" />
-                            <Setter Property="Foreground" Value="{StaticResource Zen.Brush.Foreground.VibrantCyan}" />
+                            <Setter Property="Background" Value="{StaticResource Vellum.Brush.Background.SurfaceHover}" />
+                            <Setter Property="Foreground" Value="{StaticResource Vellum.Brush.Foreground.VibrantCyan}" />
                         </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
@@ -215,12 +215,12 @@
     </Style>
 
     <!-- DataGrid Row -->
-    <Style x:Key="Zen.Style.DataGridRow" TargetType="{x:Type DataGridRow}">
+    <Style x:Key="Vellum.Style.DataGridRow" TargetType="{x:Type DataGridRow}">
         <Setter Property="Background" Value="Transparent" />
-        <Setter Property="Foreground" Value="{StaticResource Zen.Brush.Foreground.Primary}" />
-        <Setter Property="BorderBrush" Value="{StaticResource Zen.Brush.Border.Subtle}" />
+        <Setter Property="Foreground" Value="{StaticResource Vellum.Brush.Foreground.Primary}" />
+        <Setter Property="BorderBrush" Value="{StaticResource Vellum.Brush.Border.Subtle}" />
         <Setter Property="BorderThickness" Value="0,0,0,1" />
-        <Setter Property="MinHeight" Value="{StaticResource Zen.Height.TableRow}" />
+        <Setter Property="MinHeight" Value="{StaticResource Vellum.Height.TableRow}" />
         <Setter Property="SnapsToDevicePixels" Value="True" />
         <Setter Property="Template">
             <Setter.Value>
@@ -243,7 +243,7 @@
                                                     SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
                             <DataGridDetailsPresenter Grid.Column="1"
                                                       Grid.Row="1"
-                                                      SelectiveScrollingGrid.SelectiveScrollingOrientation="{Binding AreRowDetailsFrozen, ConverterParameter={x:Static SelectiveScrollingOrientation.Vertical}, Converter={x:Static DataGrid.RowDetailsScrollingConverter}, RelativeSource={RelativeSource AncestorType={x:Type DataGrid}}}"
+                                                      SelectiveScrollingGrid.SelectiveScrollingOrientation="{Binding AreRowDetailsFrovellum, ConverterParameter={x:Static SelectiveScrollingOrientation.Vertical}, Converter={x:Static DataGrid.RowDetailsScrollingConverter}, RelativeSource={RelativeSource AncestorType={x:Type DataGrid}}}"
                                                       Visibility="{TemplateBinding DetailsVisibility}" />
                             <DataGridRowHeader Grid.Row="0"
                                                Grid.RowSpan="2"
@@ -254,11 +254,11 @@
                     </Border>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="True">
-                            <Setter Property="Background" Value="{StaticResource Zen.Brush.Background.SurfaceHover}" />
+                            <Setter Property="Background" Value="{StaticResource Vellum.Brush.Background.SurfaceHover}" />
                         </Trigger>
                         <Trigger Property="IsSelected" Value="True">
-                            <Setter Property="Background" Value="{StaticResource Zen.Brush.Primary.Muted}" />
-                            <Setter Property="Foreground" Value="{StaticResource Zen.Brush.Foreground.VibrantCyan}" />
+                            <Setter Property="Background" Value="{StaticResource Vellum.Brush.Primary.Muted}" />
+                            <Setter Property="Foreground" Value="{StaticResource Vellum.Brush.Foreground.VibrantCyan}" />
                         </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
@@ -267,25 +267,25 @@
     </Style>
 
     <!-- Base DataGrid Style -->
-    <Style x:Key="Zen.Style.DataGrid" TargetType="{x:Type DataGrid}">
-        <Setter Property="Background" Value="{StaticResource Zen.Brush.Background.Canvas}" />
-        <Setter Property="Foreground" Value="{StaticResource Zen.Brush.Foreground.Primary}" />
-        <Setter Property="BorderBrush" Value="{StaticResource Zen.Brush.Border.Default}" />
-        <Setter Property="BorderThickness" Value="{StaticResource Zen.Thickness.Border}" />
+    <Style x:Key="Vellum.Style.DataGrid" TargetType="{x:Type DataGrid}">
+        <Setter Property="Background" Value="{StaticResource Vellum.Brush.Background.Canvas}" />
+        <Setter Property="Foreground" Value="{StaticResource Vellum.Brush.Foreground.Primary}" />
+        <Setter Property="BorderBrush" Value="{StaticResource Vellum.Brush.Border.Default}" />
+        <Setter Property="BorderThickness" Value="{StaticResource Vellum.Thickness.Border}" />
         <Setter Property="GridLinesVisibility" Value="Horizontal" />
-        <Setter Property="HorizontalGridLinesBrush" Value="{StaticResource Zen.Brush.Border.Subtle}" />
-        <Setter Property="VerticalGridLinesBrush" Value="{StaticResource Zen.Brush.Border.Subtle}" />
-        <Setter Property="RowBackground" Value="{DynamicResource Zen.Brush.Background.SurfaceAlt}" />
-        <Setter Property="AlternatingRowBackground" Value="{DynamicResource Zen.Brush.Background.Surface}" />
-        <Setter Property="ColumnHeaderStyle" Value="{StaticResource Zen.Style.DataGridColumnHeader}" />
-        <Setter Property="RowHeaderStyle" Value="{StaticResource Zen.Style.DataGridRowHeader}" />
-        <Setter Property="CellStyle" Value="{StaticResource Zen.Style.DataGridCell}" />
-        <Setter Property="RowStyle" Value="{StaticResource Zen.Style.DataGridRow}" />
+        <Setter Property="HorizontalGridLinesBrush" Value="{StaticResource Vellum.Brush.Border.Subtle}" />
+        <Setter Property="VerticalGridLinesBrush" Value="{StaticResource Vellum.Brush.Border.Subtle}" />
+        <Setter Property="RowBackground" Value="{DynamicResource Vellum.Brush.Background.SurfaceAlt}" />
+        <Setter Property="AlternatingRowBackground" Value="{DynamicResource Vellum.Brush.Background.Surface}" />
+        <Setter Property="ColumnHeaderStyle" Value="{StaticResource Vellum.Style.DataGridColumnHeader}" />
+        <Setter Property="RowHeaderStyle" Value="{StaticResource Vellum.Style.DataGridRowHeader}" />
+        <Setter Property="CellStyle" Value="{StaticResource Vellum.Style.DataGridCell}" />
+        <Setter Property="RowStyle" Value="{StaticResource Vellum.Style.DataGridRow}" />
         <Setter Property="RowHeaderWidth" Value="20" />
         <Setter Property="AutoGenerateColumns" Value="False" />
         <Setter Property="CanUserAddRows" Value="False" />
         <Setter Property="CanUserResizeRows" Value="False" />
-        <Setter Property="RowHeight" Value="{StaticResource Zen.Height.TableRow}" />
+        <Setter Property="RowHeight" Value="{StaticResource Vellum.Height.TableRow}" />
         <Setter Property="SelectionMode" Value="Extended" />
         <Setter Property="SelectionUnit" Value="FullRow" />
         <Setter Property="SnapsToDevicePixels" Value="True" />
@@ -295,7 +295,7 @@
                     <Border Background="{TemplateBinding Background}"
                             BorderBrush="{TemplateBinding BorderBrush}"
                             BorderThickness="{TemplateBinding BorderThickness}"
-                            CornerRadius="{StaticResource Zen.CornerRadius.Default}"
+                            CornerRadius="{StaticResource Vellum.CornerRadius.Default}"
                             SnapsToDevicePixels="True">
                         <ScrollViewer x:Name="DG_ScrollViewer" Focusable="False">
                             <ScrollViewer.Template>
@@ -361,10 +361,10 @@
         </Setter>
     </Style>
 
-    <Style TargetType="{x:Type DataGridColumnHeader}" BasedOn="{StaticResource Zen.Style.DataGridColumnHeader}" />
-    <Style TargetType="{x:Type DataGridRowHeader}" BasedOn="{StaticResource Zen.Style.DataGridRowHeader}" />
-    <Style TargetType="{x:Type DataGridCell}" BasedOn="{StaticResource Zen.Style.DataGridCell}" />
-    <Style TargetType="{x:Type DataGridRow}" BasedOn="{StaticResource Zen.Style.DataGridRow}" />
-    <Style TargetType="{x:Type DataGrid}" BasedOn="{StaticResource Zen.Style.DataGrid}" />
+    <Style TargetType="{x:Type DataGridColumnHeader}" BasedOn="{StaticResource Vellum.Style.DataGridColumnHeader}" />
+    <Style TargetType="{x:Type DataGridRowHeader}" BasedOn="{StaticResource Vellum.Style.DataGridRowHeader}" />
+    <Style TargetType="{x:Type DataGridCell}" BasedOn="{StaticResource Vellum.Style.DataGridCell}" />
+    <Style TargetType="{x:Type DataGridRow}" BasedOn="{StaticResource Vellum.Style.DataGridRow}" />
+    <Style TargetType="{x:Type DataGrid}" BasedOn="{StaticResource Vellum.Style.DataGrid}" />
 
 </ResourceDictionary>

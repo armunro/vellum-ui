@@ -9,19 +9,19 @@
         <ResourceDictionary Source="pack://application:,,,/VellumUI;component/Themes/Icons.xaml" />
     </ResourceDictionary.MergedDictionaries>
 
-    <!-- ZenCallout Style -->
-    <Style x:Key="Zen.Style.Callout" TargetType="{x:Type controls:ZenCallout}">
-        <Setter Property="Background" Value="{StaticResource Zen.Brush.Primary.Muted}" />
-        <Setter Property="BorderBrush" Value="{StaticResource Zen.Brush.Primary}" />
+    <!-- VellumCallout Style -->
+    <Style x:Key="Vellum.Style.Callout" TargetType="{x:Type controls:VellumCallout}">
+        <Setter Property="Background" Value="{StaticResource Vellum.Brush.Primary.Muted}" />
+        <Setter Property="BorderBrush" Value="{StaticResource Vellum.Brush.Primary}" />
         <Setter Property="BorderThickness" Value="1" />
-        <Setter Property="Foreground" Value="{StaticResource Zen.Brush.Foreground.Primary}" />
-        <Setter Property="FontFamily" Value="{StaticResource Zen.Font.Family}" />
-        <Setter Property="CornerRadius" Value="{StaticResource Zen.CornerRadius.Default}" />
+        <Setter Property="Foreground" Value="{StaticResource Vellum.Brush.Foreground.Primary}" />
+        <Setter Property="FontFamily" Value="{StaticResource Vellum.Font.Family}" />
+        <Setter Property="CornerRadius" Value="{StaticResource Vellum.CornerRadius.Default}" />
         <Setter Property="Padding" Value="12,10,12,10" />
         <Setter Property="SnapsToDevicePixels" Value="True" />
         <Setter Property="Template">
             <Setter.Value>
-                <ControlTemplate TargetType="{x:Type controls:ZenCallout}">
+                <ControlTemplate TargetType="{x:Type controls:VellumCallout}">
                     <Border x:Name="calloutBorder"
                             Background="{TemplateBinding Background}"
                             BorderBrush="{TemplateBinding BorderBrush}"
@@ -39,8 +39,8 @@
                             <!-- Severity Icon -->
                             <Path x:Name="severityIcon"
                                   Grid.Column="0"
-                                  Data="{StaticResource Zen.Icon.Geometry.Info}"
-                                  Fill="{StaticResource Zen.Brush.Primary}"
+                                  Data="{StaticResource Vellum.Icon.Geometry.Info}"
+                                  Fill="{StaticResource Vellum.Brush.Primary}"
                                   Stretch="Uniform"
                                   Width="14"
                                   Height="14"
@@ -51,15 +51,15 @@
                             <StackPanel Grid.Column="1" VerticalAlignment="Center">
                                 <TextBlock x:Name="titleText"
                                            Text="{TemplateBinding Title}"
-                                           FontFamily="{StaticResource Zen.Font.Family}"
-                                           FontSize="{StaticResource Zen.Font.Size.Body}"
+                                           FontFamily="{StaticResource Vellum.Font.Family}"
+                                           FontSize="{StaticResource Vellum.Font.Size.Body}"
                                            FontWeight="SemiBold"
                                            Foreground="{TemplateBinding Foreground}"
                                            Margin="0,0,0,2" />
 
                                 <ContentPresenter Content="{TemplateBinding Content}"
                                                   ContentTemplate="{TemplateBinding ContentTemplate}"
-                                                  TextBlock.FontSize="{StaticResource Zen.Font.Size.Caption}" />
+                                                  TextBlock.FontSize="{StaticResource Vellum.Font.Size.Caption}" />
                             </StackPanel>
 
                             <!-- Optional Action Button -->
@@ -86,8 +86,8 @@
                                     <ControlTemplate TargetType="{x:Type Button}">
                                         <Border x:Name="btnBorder" Background="Transparent" CornerRadius="2">
                                             <Path x:Name="closePath"
-                                                  Data="{StaticResource Zen.Icon.Geometry.Close}"
-                                                  Fill="{StaticResource Zen.Brush.Foreground.Muted}"
+                                                  Data="{StaticResource Vellum.Icon.Geometry.Close}"
+                                                  Fill="{StaticResource Vellum.Brush.Foreground.Muted}"
                                                   Stretch="Uniform"
                                                   Width="8"
                                                   Height="8"
@@ -96,8 +96,8 @@
                                         </Border>
                                         <ControlTemplate.Triggers>
                                             <Trigger Property="IsMouseOver" Value="True">
-                                                <Setter TargetName="btnBorder" Property="Background" Value="{StaticResource Zen.Brush.Background.SurfaceHover}" />
-                                                <Setter TargetName="closePath" Property="Fill" Value="{StaticResource Zen.Brush.Foreground.Primary}" />
+                                                <Setter TargetName="btnBorder" Property="Background" Value="{StaticResource Vellum.Brush.Background.SurfaceHover}" />
+                                                <Setter TargetName="closePath" Property="Fill" Value="{StaticResource Vellum.Brush.Foreground.Primary}" />
                                             </Trigger>
                                         </ControlTemplate.Triggers>
                                     </ControlTemplate>
@@ -124,31 +124,31 @@
                         </Trigger>
                         <!-- Severity: Info -->
                         <Trigger Property="Severity" Value="Info">
-                            <Setter TargetName="calloutBorder" Property="Background" Value="{StaticResource Zen.Brush.Primary.Muted}" />
-                            <Setter TargetName="calloutBorder" Property="BorderBrush" Value="{StaticResource Zen.Brush.Primary}" />
-                            <Setter TargetName="severityIcon" Property="Data" Value="{StaticResource Zen.Icon.Geometry.Info}" />
-                            <Setter TargetName="severityIcon" Property="Fill" Value="{StaticResource Zen.Brush.Primary}" />
+                            <Setter TargetName="calloutBorder" Property="Background" Value="{StaticResource Vellum.Brush.Primary.Muted}" />
+                            <Setter TargetName="calloutBorder" Property="BorderBrush" Value="{StaticResource Vellum.Brush.Primary}" />
+                            <Setter TargetName="severityIcon" Property="Data" Value="{StaticResource Vellum.Icon.Geometry.Info}" />
+                            <Setter TargetName="severityIcon" Property="Fill" Value="{StaticResource Vellum.Brush.Primary}" />
                         </Trigger>
                         <!-- Severity: Success -->
                         <Trigger Property="Severity" Value="Success">
-                            <Setter TargetName="calloutBorder" Property="Background" Value="{StaticResource Zen.Brush.Success.Muted}" />
-                            <Setter TargetName="calloutBorder" Property="BorderBrush" Value="{StaticResource Zen.Brush.Success}" />
-                            <Setter TargetName="severityIcon" Property="Data" Value="{StaticResource Zen.Icon.Geometry.Check}" />
-                            <Setter TargetName="severityIcon" Property="Fill" Value="{StaticResource Zen.Brush.Success}" />
+                            <Setter TargetName="calloutBorder" Property="Background" Value="{StaticResource Vellum.Brush.Success.Muted}" />
+                            <Setter TargetName="calloutBorder" Property="BorderBrush" Value="{StaticResource Vellum.Brush.Success}" />
+                            <Setter TargetName="severityIcon" Property="Data" Value="{StaticResource Vellum.Icon.Geometry.Check}" />
+                            <Setter TargetName="severityIcon" Property="Fill" Value="{StaticResource Vellum.Brush.Success}" />
                         </Trigger>
                         <!-- Severity: Warning -->
                         <Trigger Property="Severity" Value="Warning">
-                            <Setter TargetName="calloutBorder" Property="Background" Value="{StaticResource Zen.Brush.Warning.Muted}" />
-                            <Setter TargetName="calloutBorder" Property="BorderBrush" Value="{StaticResource Zen.Brush.Warning}" />
-                            <Setter TargetName="severityIcon" Property="Data" Value="{StaticResource Zen.Icon.Geometry.Warning}" />
-                            <Setter TargetName="severityIcon" Property="Fill" Value="{StaticResource Zen.Brush.Warning}" />
+                            <Setter TargetName="calloutBorder" Property="Background" Value="{StaticResource Vellum.Brush.Warning.Muted}" />
+                            <Setter TargetName="calloutBorder" Property="BorderBrush" Value="{StaticResource Vellum.Brush.Warning}" />
+                            <Setter TargetName="severityIcon" Property="Data" Value="{StaticResource Vellum.Icon.Geometry.Warning}" />
+                            <Setter TargetName="severityIcon" Property="Fill" Value="{StaticResource Vellum.Brush.Warning}" />
                         </Trigger>
                         <!-- Severity: Error -->
                         <Trigger Property="Severity" Value="Error">
-                            <Setter TargetName="calloutBorder" Property="Background" Value="{StaticResource Zen.Brush.Danger.Muted}" />
-                            <Setter TargetName="calloutBorder" Property="BorderBrush" Value="{StaticResource Zen.Brush.Danger}" />
-                            <Setter TargetName="severityIcon" Property="Data" Value="{StaticResource Zen.Icon.Geometry.Close}" />
-                            <Setter TargetName="severityIcon" Property="Fill" Value="{StaticResource Zen.Brush.Danger}" />
+                            <Setter TargetName="calloutBorder" Property="Background" Value="{StaticResource Vellum.Brush.Danger.Muted}" />
+                            <Setter TargetName="calloutBorder" Property="BorderBrush" Value="{StaticResource Vellum.Brush.Danger}" />
+                            <Setter TargetName="severityIcon" Property="Data" Value="{StaticResource Vellum.Icon.Geometry.Close}" />
+                            <Setter TargetName="severityIcon" Property="Fill" Value="{StaticResource Vellum.Brush.Danger}" />
                         </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
@@ -156,6 +156,6 @@
         </Setter>
     </Style>
 
-    <Style TargetType="{x:Type controls:ZenCallout}" BasedOn="{StaticResource Zen.Style.Callout}" />
+    <Style TargetType="{x:Type controls:VellumCallout}" BasedOn="{StaticResource Vellum.Style.Callout}" />
 
 </ResourceDictionary>

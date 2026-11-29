@@ -13,8 +13,8 @@
     <!-- TAB BUTTON STYLES (Close & Add)                                   -->
     <!-- ================================================================= -->
 
-    <!-- Close Button Style for ZenTabPage -->
-    <Style x:Key="Zen.Style.TabPage.CloseButton" TargetType="{x:Type Button}">
+    <!-- Close Button Style for VellumTabPage -->
+    <Style x:Key="Vellum.Style.TabPage.CloseButton" TargetType="{x:Type Button}">
         <Setter Property="Background" Value="Transparent" />
         <Setter Property="BorderThickness" Value="0" />
         <Setter Property="Padding" Value="0" />
@@ -30,8 +30,8 @@
                             Background="Transparent"
                             CornerRadius="2">
                         <Path x:Name="path"
-                              Data="{StaticResource Zen.Icon.Geometry.Close}"
-                              Fill="{StaticResource Zen.Brush.Foreground.Muted}"
+                              Data="{StaticResource Vellum.Icon.Geometry.Close}"
+                              Fill="{StaticResource Vellum.Brush.Foreground.Muted}"
                               Stretch="Uniform"
                               Width="7"
                               Height="7"
@@ -40,12 +40,12 @@
                     </Border>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="True">
-                            <Setter TargetName="border" Property="Background" Value="{StaticResource Zen.Brush.Background.SurfaceHover}" />
-                            <Setter TargetName="path" Property="Fill" Value="{StaticResource Zen.Brush.Foreground.Primary}" />
+                            <Setter TargetName="border" Property="Background" Value="{StaticResource Vellum.Brush.Background.SurfaceHover}" />
+                            <Setter TargetName="path" Property="Fill" Value="{StaticResource Vellum.Brush.Foreground.Primary}" />
                         </Trigger>
                         <Trigger Property="IsPressed" Value="True">
-                            <Setter TargetName="border" Property="Background" Value="{StaticResource Zen.Brush.Background.SurfacePressed}" />
-                            <Setter TargetName="path" Property="Fill" Value="{StaticResource Zen.Brush.Primary}" />
+                            <Setter TargetName="border" Property="Background" Value="{StaticResource Vellum.Brush.Background.SurfacePressed}" />
+                            <Setter TargetName="path" Property="Fill" Value="{StaticResource Vellum.Brush.Primary}" />
                         </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
@@ -53,8 +53,8 @@
         </Setter>
     </Style>
 
-    <!-- Add Tab Button Style for ZenTabControl -->
-    <Style x:Key="Zen.Style.TabControl.AddButton" TargetType="{x:Type Button}">
+    <!-- Add Tab Button Style for VellumTabControl -->
+    <Style x:Key="Vellum.Style.TabControl.AddButton" TargetType="{x:Type Button}">
         <Setter Property="Background" Value="Transparent" />
         <Setter Property="BorderThickness" Value="0" />
         <Setter Property="Padding" Value="0" />
@@ -70,8 +70,8 @@
                             Background="Transparent"
                             CornerRadius="2">
                         <Path x:Name="path"
-                              Data="{StaticResource Zen.Icon.Geometry.Plus}"
-                              Fill="{StaticResource Zen.Brush.Foreground.Muted}"
+                              Data="{StaticResource Vellum.Icon.Geometry.Plus}"
+                              Fill="{StaticResource Vellum.Brush.Foreground.Muted}"
                               Stretch="Uniform"
                               Width="10"
                               Height="10"
@@ -80,12 +80,12 @@
                     </Border>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="True">
-                            <Setter TargetName="border" Property="Background" Value="{StaticResource Zen.Brush.Background.SurfaceHover}" />
-                            <Setter TargetName="path" Property="Fill" Value="{StaticResource Zen.Brush.Foreground.Primary}" />
+                            <Setter TargetName="border" Property="Background" Value="{StaticResource Vellum.Brush.Background.SurfaceHover}" />
+                            <Setter TargetName="path" Property="Fill" Value="{StaticResource Vellum.Brush.Foreground.Primary}" />
                         </Trigger>
                         <Trigger Property="IsPressed" Value="True">
-                            <Setter TargetName="border" Property="Background" Value="{StaticResource Zen.Brush.Background.SurfacePressed}" />
-                            <Setter TargetName="path" Property="Fill" Value="{StaticResource Zen.Brush.Primary}" />
+                            <Setter TargetName="border" Property="Background" Value="{StaticResource Vellum.Brush.Background.SurfacePressed}" />
+                            <Setter TargetName="path" Property="Fill" Value="{StaticResource Vellum.Brush.Primary}" />
                         </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
@@ -98,16 +98,16 @@
     <!-- ================================================================= -->
 
     <!-- Standard TabItem Style -->
-    <Style x:Key="Zen.Style.TabItem" TargetType="{x:Type TabItem}">
+    <Style x:Key="Vellum.Style.TabItem" TargetType="{x:Type TabItem}">
         <Setter Property="Background" Value="Transparent" />
-        <Setter Property="Foreground" Value="{StaticResource Zen.Brush.Foreground.Secondary}" />
+        <Setter Property="Foreground" Value="{StaticResource Vellum.Brush.Foreground.Secondary}" />
         <Setter Property="BorderBrush" Value="Transparent" />
-        <Setter Property="BorderThickness" Value="{StaticResource Zen.Thickness.None}" />
-        <Setter Property="Padding" Value="{StaticResource Zen.Padding.TabItem}" />
-        <Setter Property="Height" Value="{StaticResource Zen.Height.TabItem}" />
-        <Setter Property="FontFamily" Value="{StaticResource Zen.Font.Family}" />
-        <Setter Property="FontSize" Value="{StaticResource Zen.Font.Size.Body}" />
-        <Setter Property="FontWeight" Value="{StaticResource Zen.Font.Weight.Regular}" />
+        <Setter Property="BorderThickness" Value="{StaticResource Vellum.Thickness.None}" />
+        <Setter Property="Padding" Value="{StaticResource Vellum.Padding.TabItem}" />
+        <Setter Property="Height" Value="{StaticResource Vellum.Height.TabItem}" />
+        <Setter Property="FontFamily" Value="{StaticResource Vellum.Font.Family}" />
+        <Setter Property="FontSize" Value="{StaticResource Vellum.Font.Size.Body}" />
+        <Setter Property="FontWeight" Value="{StaticResource Vellum.Font.Weight.Regular}" />
         <Setter Property="Cursor" Value="Hand" />
         <Setter Property="SnapsToDevicePixels" Value="True" />
         <Setter Property="Template">
@@ -129,17 +129,17 @@
                     </Border>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="True">
-                            <Setter TargetName="border" Property="Background" Value="{StaticResource Zen.Brush.Background.SurfaceHover}" />
-                            <Setter Property="Foreground" Value="{StaticResource Zen.Brush.Foreground.Primary}" />
+                            <Setter TargetName="border" Property="Background" Value="{StaticResource Vellum.Brush.Background.SurfaceHover}" />
+                            <Setter Property="Foreground" Value="{StaticResource Vellum.Brush.Foreground.Primary}" />
                         </Trigger>
                         <Trigger Property="IsSelected" Value="True">
-                            <Setter TargetName="border" Property="BorderBrush" Value="{StaticResource Zen.Brush.Primary}" />
-                            <Setter TargetName="border" Property="Background" Value="{StaticResource Zen.Brush.Background.SurfaceAlt}" />
-                            <Setter Property="Foreground" Value="{StaticResource Zen.Brush.Foreground.VibrantCyan}" />
-                            <Setter Property="FontWeight" Value="{StaticResource Zen.Font.Weight.Medium}" />
+                            <Setter TargetName="border" Property="BorderBrush" Value="{StaticResource Vellum.Brush.Primary}" />
+                            <Setter TargetName="border" Property="Background" Value="{StaticResource Vellum.Brush.Background.SurfaceAlt}" />
+                            <Setter Property="Foreground" Value="{StaticResource Vellum.Brush.Foreground.VibrantCyan}" />
+                            <Setter Property="FontWeight" Value="{StaticResource Vellum.Font.Weight.Medium}" />
                         </Trigger>
                         <Trigger Property="IsEnabled" Value="False">
-                            <Setter Property="Foreground" Value="{StaticResource Zen.Brush.Foreground.Disabled}" />
+                            <Setter Property="Foreground" Value="{StaticResource Vellum.Brush.Foreground.Disabled}" />
                             <Setter Property="Cursor" Value="Arrow" />
                         </Trigger>
                     </ControlTemplate.Triggers>
@@ -148,12 +148,12 @@
         </Setter>
     </Style>
 
-    <Style TargetType="{x:Type TabItem}" BasedOn="{StaticResource Zen.Style.TabItem}" />
+    <Style TargetType="{x:Type TabItem}" BasedOn="{StaticResource Vellum.Style.TabItem}" />
 
     <!-- Standard TabControl Style -->
-    <Style x:Key="Zen.Style.TabControl" TargetType="{x:Type TabControl}">
+    <Style x:Key="Vellum.Style.TabControl" TargetType="{x:Type TabControl}">
         <Setter Property="Background" Value="Transparent" />
-        <Setter Property="BorderBrush" Value="{StaticResource Zen.Brush.Border.Subtle}" />
+        <Setter Property="BorderBrush" Value="{StaticResource Vellum.Brush.Border.Subtle}" />
         <Setter Property="BorderThickness" Value="0,1,0,0" />
         <Setter Property="Padding" Value="0,4,0,0" />
         <Setter Property="SnapsToDevicePixels" Value="True" />
@@ -168,7 +168,7 @@
 
                         <!-- Tab Header Strip -->
                         <Border Grid.Row="0"
-                                Background="{StaticResource Zen.Brush.Background.Canvas}"
+                                Background="{StaticResource Vellum.Brush.Background.Canvas}"
                                 BorderBrush="{TemplateBinding BorderBrush}"
                                 BorderThickness="0,0,0,1"
                                 Padding="2,0,2,0">
@@ -192,29 +192,29 @@
         </Setter>
     </Style>
 
-    <Style TargetType="{x:Type TabControl}" BasedOn="{StaticResource Zen.Style.TabControl}" />
+    <Style TargetType="{x:Type TabControl}" BasedOn="{StaticResource Vellum.Style.TabControl}" />
 
     <!-- ================================================================= -->
-    <!-- ZEN TAB PAGE & ZEN TAB ITEM STYLES                                -->
+    <!-- VELLUM TAB PAGE & VELLUM TAB ITEM STYLES                                -->
     <!-- ================================================================= -->
 
-    <!-- Default ZenTabPage Style (Underline) -->
-    <Style x:Key="Zen.Style.TabPage" TargetType="{x:Type controls:ZenTabPage}">
+    <!-- Default VellumTabPage Style (Underline) -->
+    <Style x:Key="Vellum.Style.TabPage" TargetType="{x:Type controls:VellumTabPage}">
         <Setter Property="Background" Value="Transparent" />
-        <Setter Property="Foreground" Value="{StaticResource Zen.Brush.Foreground.Secondary}" />
+        <Setter Property="Foreground" Value="{StaticResource Vellum.Brush.Foreground.Secondary}" />
         <Setter Property="BorderBrush" Value="Transparent" />
         <Setter Property="BorderThickness" Value="0,0,0,2" />
-        <Setter Property="Padding" Value="{StaticResource Zen.Padding.TabItem}" />
-        <Setter Property="Height" Value="{StaticResource Zen.Height.TabItem}" />
-        <Setter Property="FontFamily" Value="{StaticResource Zen.Font.Family}" />
-        <Setter Property="FontSize" Value="{StaticResource Zen.Font.Size.Body}" />
-        <Setter Property="FontWeight" Value="{StaticResource Zen.Font.Weight.Regular}" />
-        <Setter Property="CornerRadius" Value="{StaticResource Zen.CornerRadius.Default}" />
+        <Setter Property="Padding" Value="{StaticResource Vellum.Padding.TabItem}" />
+        <Setter Property="Height" Value="{StaticResource Vellum.Height.TabItem}" />
+        <Setter Property="FontFamily" Value="{StaticResource Vellum.Font.Family}" />
+        <Setter Property="FontSize" Value="{StaticResource Vellum.Font.Size.Body}" />
+        <Setter Property="FontWeight" Value="{StaticResource Vellum.Font.Weight.Regular}" />
+        <Setter Property="CornerRadius" Value="{StaticResource Vellum.CornerRadius.Default}" />
         <Setter Property="Cursor" Value="Hand" />
         <Setter Property="SnapsToDevicePixels" Value="True" />
         <Setter Property="Template">
             <Setter.Value>
-                <ControlTemplate TargetType="{x:Type controls:ZenTabPage}">
+                <ControlTemplate TargetType="{x:Type controls:VellumTabPage}">
                     <Border x:Name="border"
                             Background="{TemplateBinding Background}"
                             BorderBrush="{TemplateBinding BorderBrush}"
@@ -244,8 +244,8 @@
 
                             <!-- Optional Badge -->
                             <Border x:Name="badgeBorder"
-                                    Background="{StaticResource Zen.Brush.Background.SurfaceHover}"
-                                    BorderBrush="{StaticResource Zen.Brush.Border.Subtle}"
+                                    Background="{StaticResource Vellum.Brush.Background.SurfaceHover}"
+                                    BorderBrush="{StaticResource Vellum.Brush.Border.Subtle}"
                                     BorderThickness="1"
                                     CornerRadius="2"
                                     Padding="4,0"
@@ -254,7 +254,7 @@
                                     VerticalAlignment="Center">
                                 <TextBlock Text="{TemplateBinding BadgeText}"
                                            Foreground="{TemplateBinding Foreground}"
-                                           FontSize="{StaticResource Zen.Font.Size.Micro}"
+                                           FontSize="{StaticResource Vellum.Font.Size.Micro}"
                                            FontWeight="Medium"
                                            VerticalAlignment="Center"
                                            HorizontalAlignment="Center" />
@@ -262,7 +262,7 @@
 
                             <!-- Optional Close Button -->
                             <Button x:Name="closeButton"
-                                    Style="{StaticResource Zen.Style.TabPage.CloseButton}"
+                                    Style="{StaticResource Vellum.Style.TabPage.CloseButton}"
                                     Command="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=InternalCloseCommand}"
                                     Visibility="Collapsed"
                                     VerticalAlignment="Center" />
@@ -286,21 +286,21 @@
                         </Trigger>
                         <!-- Mouse Over -->
                         <Trigger Property="IsMouseOver" Value="True">
-                            <Setter TargetName="border" Property="Background" Value="{StaticResource Zen.Brush.Background.SurfaceHover}" />
-                            <Setter Property="Foreground" Value="{StaticResource Zen.Brush.Foreground.Primary}" />
+                            <Setter TargetName="border" Property="Background" Value="{StaticResource Vellum.Brush.Background.SurfaceHover}" />
+                            <Setter Property="Foreground" Value="{StaticResource Vellum.Brush.Foreground.Primary}" />
                         </Trigger>
                         <!-- Selected -->
                         <Trigger Property="IsSelected" Value="True">
-                            <Setter TargetName="border" Property="BorderBrush" Value="{StaticResource Zen.Brush.Primary}" />
-                            <Setter TargetName="border" Property="Background" Value="{StaticResource Zen.Brush.Background.SurfaceAlt}" />
-                            <Setter Property="Foreground" Value="{StaticResource Zen.Brush.Foreground.VibrantCyan}" />
-                            <Setter Property="FontWeight" Value="{StaticResource Zen.Font.Weight.Medium}" />
-                            <Setter TargetName="badgeBorder" Property="Background" Value="{StaticResource Zen.Brush.Primary.Muted}" />
-                            <Setter TargetName="badgeBorder" Property="BorderBrush" Value="{StaticResource Zen.Brush.Primary}" />
+                            <Setter TargetName="border" Property="BorderBrush" Value="{StaticResource Vellum.Brush.Primary}" />
+                            <Setter TargetName="border" Property="Background" Value="{StaticResource Vellum.Brush.Background.SurfaceAlt}" />
+                            <Setter Property="Foreground" Value="{StaticResource Vellum.Brush.Foreground.VibrantCyan}" />
+                            <Setter Property="FontWeight" Value="{StaticResource Vellum.Font.Weight.Medium}" />
+                            <Setter TargetName="badgeBorder" Property="Background" Value="{StaticResource Vellum.Brush.Primary.Muted}" />
+                            <Setter TargetName="badgeBorder" Property="BorderBrush" Value="{StaticResource Vellum.Brush.Primary}" />
                         </Trigger>
                         <!-- Disabled -->
                         <Trigger Property="IsEnabled" Value="False">
-                            <Setter Property="Foreground" Value="{StaticResource Zen.Brush.Foreground.Disabled}" />
+                            <Setter Property="Foreground" Value="{StaticResource Vellum.Brush.Foreground.Disabled}" />
                             <Setter Property="Cursor" Value="Arrow" />
                         </Trigger>
                     </ControlTemplate.Triggers>
@@ -310,15 +310,15 @@
     </Style>
 
     <!-- Pill TabPage Style -->
-    <Style x:Key="Zen.Style.TabPage.Pill" TargetType="{x:Type controls:ZenTabPage}" BasedOn="{StaticResource Zen.Style.TabPage}">
+    <Style x:Key="Vellum.Style.TabPage.Pill" TargetType="{x:Type controls:VellumTabPage}" BasedOn="{StaticResource Vellum.Style.TabPage}">
         <Setter Property="BorderThickness" Value="1" />
         <Setter Property="BorderBrush" Value="Transparent" />
         <Setter Property="Padding" Value="10,4" />
         <Setter Property="Margin" Value="2,2,2,2" />
-        <Setter Property="CornerRadius" Value="{StaticResource Zen.CornerRadius.Default}" />
+        <Setter Property="CornerRadius" Value="{StaticResource Vellum.CornerRadius.Default}" />
         <Setter Property="Template">
             <Setter.Value>
-                <ControlTemplate TargetType="{x:Type controls:ZenTabPage}">
+                <ControlTemplate TargetType="{x:Type controls:VellumTabPage}">
                     <Border x:Name="border"
                             Background="{TemplateBinding Background}"
                             BorderBrush="{TemplateBinding BorderBrush}"
@@ -345,8 +345,8 @@
                                               RecognizesAccessKey="True" />
 
                             <Border x:Name="badgeBorder"
-                                    Background="{StaticResource Zen.Brush.Background.SurfaceHover}"
-                                    BorderBrush="{StaticResource Zen.Brush.Border.Subtle}"
+                                    Background="{StaticResource Vellum.Brush.Background.SurfaceHover}"
+                                    BorderBrush="{StaticResource Vellum.Brush.Border.Subtle}"
                                     BorderThickness="1"
                                     CornerRadius="2"
                                     Padding="4,0"
@@ -355,14 +355,14 @@
                                     VerticalAlignment="Center">
                                 <TextBlock Text="{TemplateBinding BadgeText}"
                                            Foreground="{TemplateBinding Foreground}"
-                                           FontSize="{StaticResource Zen.Font.Size.Micro}"
+                                           FontSize="{StaticResource Vellum.Font.Size.Micro}"
                                            FontWeight="Medium"
                                            VerticalAlignment="Center"
                                            HorizontalAlignment="Center" />
                             </Border>
 
                             <Button x:Name="closeButton"
-                                    Style="{StaticResource Zen.Style.TabPage.CloseButton}"
+                                    Style="{StaticResource Vellum.Style.TabPage.CloseButton}"
                                     Command="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=InternalCloseCommand}"
                                     Visibility="Collapsed"
                                     VerticalAlignment="Center" />
@@ -382,17 +382,17 @@
                             <Setter TargetName="closeButton" Property="Visibility" Value="Visible" />
                         </Trigger>
                         <Trigger Property="IsMouseOver" Value="True">
-                            <Setter TargetName="border" Property="Background" Value="{StaticResource Zen.Brush.Background.SurfaceHover}" />
-                            <Setter Property="Foreground" Value="{StaticResource Zen.Brush.Foreground.Primary}" />
+                            <Setter TargetName="border" Property="Background" Value="{StaticResource Vellum.Brush.Background.SurfaceHover}" />
+                            <Setter Property="Foreground" Value="{StaticResource Vellum.Brush.Foreground.Primary}" />
                         </Trigger>
                         <Trigger Property="IsSelected" Value="True">
-                            <Setter TargetName="border" Property="Background" Value="{StaticResource Zen.Brush.Primary.Muted}" />
-                            <Setter TargetName="border" Property="BorderBrush" Value="{StaticResource Zen.Brush.Primary}" />
-                            <Setter Property="Foreground" Value="{StaticResource Zen.Brush.Foreground.VibrantCyan}" />
-                            <Setter Property="FontWeight" Value="{StaticResource Zen.Font.Weight.Medium}" />
+                            <Setter TargetName="border" Property="Background" Value="{StaticResource Vellum.Brush.Primary.Muted}" />
+                            <Setter TargetName="border" Property="BorderBrush" Value="{StaticResource Vellum.Brush.Primary}" />
+                            <Setter Property="Foreground" Value="{StaticResource Vellum.Brush.Foreground.VibrantCyan}" />
+                            <Setter Property="FontWeight" Value="{StaticResource Vellum.Font.Weight.Medium}" />
                         </Trigger>
                         <Trigger Property="IsEnabled" Value="False">
-                            <Setter Property="Foreground" Value="{StaticResource Zen.Brush.Foreground.Disabled}" />
+                            <Setter Property="Foreground" Value="{StaticResource Vellum.Brush.Foreground.Disabled}" />
                             <Setter Property="Cursor" Value="Arrow" />
                         </Trigger>
                     </ControlTemplate.Triggers>
@@ -402,14 +402,14 @@
     </Style>
 
     <!-- Card TabPage Style -->
-    <Style x:Key="Zen.Style.TabPage.Card" TargetType="{x:Type controls:ZenTabPage}" BasedOn="{StaticResource Zen.Style.TabPage}">
+    <Style x:Key="Vellum.Style.TabPage.Card" TargetType="{x:Type controls:VellumTabPage}" BasedOn="{StaticResource Vellum.Style.TabPage}">
         <Setter Property="BorderThickness" Value="1,1,1,0" />
         <Setter Property="BorderBrush" Value="Transparent" />
         <Setter Property="Margin" Value="0,0,2,-1" />
         <Setter Property="CornerRadius" Value="2,2,0,0" />
         <Setter Property="Template">
             <Setter.Value>
-                <ControlTemplate TargetType="{x:Type controls:ZenTabPage}">
+                <ControlTemplate TargetType="{x:Type controls:VellumTabPage}">
                     <Border x:Name="border"
                             Background="{TemplateBinding Background}"
                             BorderBrush="{TemplateBinding BorderBrush}"
@@ -436,8 +436,8 @@
                                               RecognizesAccessKey="True" />
 
                             <Border x:Name="badgeBorder"
-                                    Background="{StaticResource Zen.Brush.Background.SurfaceHover}"
-                                    BorderBrush="{StaticResource Zen.Brush.Border.Subtle}"
+                                    Background="{StaticResource Vellum.Brush.Background.SurfaceHover}"
+                                    BorderBrush="{StaticResource Vellum.Brush.Border.Subtle}"
                                     BorderThickness="1"
                                     CornerRadius="2"
                                     Padding="4,0"
@@ -446,14 +446,14 @@
                                     VerticalAlignment="Center">
                                 <TextBlock Text="{TemplateBinding BadgeText}"
                                            Foreground="{TemplateBinding Foreground}"
-                                           FontSize="{StaticResource Zen.Font.Size.Micro}"
+                                           FontSize="{StaticResource Vellum.Font.Size.Micro}"
                                            FontWeight="Medium"
                                            VerticalAlignment="Center"
                                            HorizontalAlignment="Center" />
                             </Border>
 
                             <Button x:Name="closeButton"
-                                    Style="{StaticResource Zen.Style.TabPage.CloseButton}"
+                                    Style="{StaticResource Vellum.Style.TabPage.CloseButton}"
                                     Command="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=InternalCloseCommand}"
                                     Visibility="Collapsed"
                                     VerticalAlignment="Center" />
@@ -473,17 +473,17 @@
                             <Setter TargetName="closeButton" Property="Visibility" Value="Visible" />
                         </Trigger>
                         <Trigger Property="IsMouseOver" Value="True">
-                            <Setter TargetName="border" Property="Background" Value="{StaticResource Zen.Brush.Background.SurfaceHover}" />
-                            <Setter Property="Foreground" Value="{StaticResource Zen.Brush.Foreground.Primary}" />
+                            <Setter TargetName="border" Property="Background" Value="{StaticResource Vellum.Brush.Background.SurfaceHover}" />
+                            <Setter Property="Foreground" Value="{StaticResource Vellum.Brush.Foreground.Primary}" />
                         </Trigger>
                         <Trigger Property="IsSelected" Value="True">
-                            <Setter TargetName="border" Property="Background" Value="{StaticResource Zen.Brush.Background.Surface}" />
-                            <Setter TargetName="border" Property="BorderBrush" Value="{StaticResource Zen.Brush.Border.Default}" />
-                            <Setter Property="Foreground" Value="{StaticResource Zen.Brush.Foreground.Primary}" />
-                            <Setter Property="FontWeight" Value="{StaticResource Zen.Font.Weight.Medium}" />
+                            <Setter TargetName="border" Property="Background" Value="{StaticResource Vellum.Brush.Background.Surface}" />
+                            <Setter TargetName="border" Property="BorderBrush" Value="{StaticResource Vellum.Brush.Border.Default}" />
+                            <Setter Property="Foreground" Value="{StaticResource Vellum.Brush.Foreground.Primary}" />
+                            <Setter Property="FontWeight" Value="{StaticResource Vellum.Font.Weight.Medium}" />
                         </Trigger>
                         <Trigger Property="IsEnabled" Value="False">
-                            <Setter Property="Foreground" Value="{StaticResource Zen.Brush.Foreground.Disabled}" />
+                            <Setter Property="Foreground" Value="{StaticResource Vellum.Brush.Foreground.Disabled}" />
                             <Setter Property="Cursor" Value="Arrow" />
                         </Trigger>
                     </ControlTemplate.Triggers>
@@ -492,25 +492,25 @@
         </Setter>
     </Style>
 
-    <Style TargetType="{x:Type controls:ZenTabPage}" BasedOn="{StaticResource Zen.Style.TabPage}" />
-    <Style TargetType="{x:Type controls:ZenTabItem}" BasedOn="{StaticResource Zen.Style.TabPage}" />
+    <Style TargetType="{x:Type controls:VellumTabPage}" BasedOn="{StaticResource Vellum.Style.TabPage}" />
+    <Style TargetType="{x:Type controls:VellumTabItem}" BasedOn="{StaticResource Vellum.Style.TabPage}" />
 
     <!-- ================================================================= -->
-    <!-- ZEN TAB CONTROL STYLES                                            -->
+    <!-- VELLUM TAB CONTROL STYLES                                            -->
     <!-- ================================================================= -->
 
-    <!-- Default ZenTabControl Style -->
-    <Style x:Key="Zen.Style.ZenTabControl" TargetType="{x:Type controls:ZenTabControl}">
+    <!-- Default VellumTabControl Style -->
+    <Style x:Key="Vellum.Style.VellumTabControl" TargetType="{x:Type controls:VellumTabControl}">
         <Setter Property="Background" Value="Transparent" />
-        <Setter Property="BorderBrush" Value="{StaticResource Zen.Brush.Border.Subtle}" />
+        <Setter Property="BorderBrush" Value="{StaticResource Vellum.Brush.Border.Subtle}" />
         <Setter Property="BorderThickness" Value="0,1,0,0" />
         <Setter Property="Padding" Value="0,8,0,0" />
         <Setter Property="HeaderPadding" Value="2,0,2,0" />
-        <Setter Property="CornerRadius" Value="{StaticResource Zen.CornerRadius.Default}" />
+        <Setter Property="CornerRadius" Value="{StaticResource Vellum.CornerRadius.Default}" />
         <Setter Property="SnapsToDevicePixels" Value="True" />
         <Setter Property="Template">
             <Setter.Value>
-                <ControlTemplate TargetType="{x:Type controls:ZenTabControl}">
+                <ControlTemplate TargetType="{x:Type controls:VellumTabControl}">
                     <Grid KeyboardNavigation.TabNavigation="Local">
                         <Grid.RowDefinitions>
                             <RowDefinition Height="Auto" />
@@ -520,7 +520,7 @@
                         <!-- Tab Header Strip -->
                         <Border x:Name="headerBorder"
                                 Grid.Row="0"
-                                Background="{StaticResource Zen.Brush.Background.Canvas}"
+                                Background="{StaticResource Vellum.Brush.Background.Canvas}"
                                 BorderBrush="{TemplateBinding BorderBrush}"
                                 BorderThickness="0,0,0,1"
                                 Padding="{TemplateBinding HeaderPadding}"
@@ -529,7 +529,7 @@
                                 <!-- Optional Add Tab Button -->
                                 <Button x:Name="addTabButton"
                                         DockPanel.Dock="Right"
-                                        Style="{StaticResource Zen.Style.TabControl.AddButton}"
+                                        Style="{StaticResource Vellum.Style.TabControl.AddButton}"
                                         Command="{TemplateBinding AddTabCommand}"
                                         ToolTip="{TemplateBinding AddTabToolTip}"
                                         Visibility="Collapsed" />
@@ -563,40 +563,40 @@
 
                         <!-- Custom HeaderBackground if provided -->
                         <Trigger Property="HeaderBackground" Value="{x:Null}">
-                            <Setter TargetName="headerBorder" Property="Background" Value="{StaticResource Zen.Brush.Background.Canvas}" />
+                            <Setter TargetName="headerBorder" Property="Background" Value="{StaticResource Vellum.Brush.Background.Canvas}" />
                         </Trigger>
 
                         <!-- Pill Tab Style Trigger -->
                         <Trigger Property="TabStyle" Value="Pill">
-                            <Setter TargetName="headerBorder" Property="Background" Value="{StaticResource Zen.Brush.Background.Canvas}" />
+                            <Setter TargetName="headerBorder" Property="Background" Value="{StaticResource Vellum.Brush.Background.Canvas}" />
                             <Setter TargetName="headerBorder" Property="CornerRadius" Value="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=CornerRadius}" />
                             <Setter TargetName="headerBorder" Property="BorderThickness" Value="1" />
-                            <Setter TargetName="headerBorder" Property="BorderBrush" Value="{StaticResource Zen.Brush.Border.Subtle}" />
+                            <Setter TargetName="headerBorder" Property="BorderBrush" Value="{StaticResource Vellum.Brush.Border.Subtle}" />
                             <Setter TargetName="headerBorder" Property="Padding" Value="2" />
-                            <Setter Property="ItemContainerStyle" Value="{StaticResource Zen.Style.TabPage.Pill}" />
+                            <Setter Property="ItemContainerStyle" Value="{StaticResource Vellum.Style.TabPage.Pill}" />
                         </Trigger>
 
                         <!-- Segmented Tab Style Trigger -->
                         <Trigger Property="TabStyle" Value="Segmented">
-                            <Setter TargetName="headerBorder" Property="Background" Value="{StaticResource Zen.Brush.Background.SurfaceAlt}" />
+                            <Setter TargetName="headerBorder" Property="Background" Value="{StaticResource Vellum.Brush.Background.SurfaceAlt}" />
                             <Setter TargetName="headerBorder" Property="CornerRadius" Value="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=CornerRadius}" />
                             <Setter TargetName="headerBorder" Property="BorderThickness" Value="1" />
-                            <Setter TargetName="headerBorder" Property="BorderBrush" Value="{StaticResource Zen.Brush.Border.Subtle}" />
+                            <Setter TargetName="headerBorder" Property="BorderBrush" Value="{StaticResource Vellum.Brush.Border.Subtle}" />
                             <Setter TargetName="headerBorder" Property="Padding" Value="2" />
-                            <Setter Property="ItemContainerStyle" Value="{StaticResource Zen.Style.TabPage.Pill}" />
+                            <Setter Property="ItemContainerStyle" Value="{StaticResource Vellum.Style.TabPage.Pill}" />
                         </Trigger>
 
                         <!-- Card Tab Style Trigger -->
                         <Trigger Property="TabStyle" Value="Card">
                             <Setter TargetName="headerBorder" Property="Background" Value="Transparent" />
                             <Setter TargetName="headerBorder" Property="BorderThickness" Value="0,0,0,1" />
-                            <Setter TargetName="headerBorder" Property="BorderBrush" Value="{StaticResource Zen.Brush.Border.Default}" />
-                            <Setter TargetName="contentBorder" Property="Background" Value="{StaticResource Zen.Brush.Background.Surface}" />
+                            <Setter TargetName="headerBorder" Property="BorderBrush" Value="{StaticResource Vellum.Brush.Border.Default}" />
+                            <Setter TargetName="contentBorder" Property="Background" Value="{StaticResource Vellum.Brush.Background.Surface}" />
                             <Setter TargetName="contentBorder" Property="BorderThickness" Value="1,0,1,1" />
-                            <Setter TargetName="contentBorder" Property="BorderBrush" Value="{StaticResource Zen.Brush.Border.Default}" />
+                            <Setter TargetName="contentBorder" Property="BorderBrush" Value="{StaticResource Vellum.Brush.Border.Default}" />
                             <Setter TargetName="contentBorder" Property="CornerRadius" Value="0,0,2,2" />
                             <Setter Property="Padding" Value="12" />
-                            <Setter Property="ItemContainerStyle" Value="{StaticResource Zen.Style.TabPage.Card}" />
+                            <Setter Property="ItemContainerStyle" Value="{StaticResource Vellum.Style.TabPage.Card}" />
                         </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
@@ -605,20 +605,20 @@
     </Style>
 
     <!-- Pill TabControl Style -->
-    <Style x:Key="Zen.Style.TabControl.Pill" TargetType="{x:Type controls:ZenTabControl}" BasedOn="{StaticResource Zen.Style.ZenTabControl}">
+    <Style x:Key="Vellum.Style.TabControl.Pill" TargetType="{x:Type controls:VellumTabControl}" BasedOn="{StaticResource Vellum.Style.VellumTabControl}">
         <Setter Property="TabStyle" Value="Pill" />
     </Style>
 
     <!-- Card TabControl Style -->
-    <Style x:Key="Zen.Style.TabControl.Card" TargetType="{x:Type controls:ZenTabControl}" BasedOn="{StaticResource Zen.Style.ZenTabControl}">
+    <Style x:Key="Vellum.Style.TabControl.Card" TargetType="{x:Type controls:VellumTabControl}" BasedOn="{StaticResource Vellum.Style.VellumTabControl}">
         <Setter Property="TabStyle" Value="Card" />
     </Style>
 
     <!-- Segmented TabControl Style -->
-    <Style x:Key="Zen.Style.TabControl.Segmented" TargetType="{x:Type controls:ZenTabControl}" BasedOn="{StaticResource Zen.Style.ZenTabControl}">
+    <Style x:Key="Vellum.Style.TabControl.Segmented" TargetType="{x:Type controls:VellumTabControl}" BasedOn="{StaticResource Vellum.Style.VellumTabControl}">
         <Setter Property="TabStyle" Value="Segmented" />
     </Style>
 
-    <Style TargetType="{x:Type controls:ZenTabControl}" BasedOn="{StaticResource Zen.Style.ZenTabControl}" />
+    <Style TargetType="{x:Type controls:VellumTabControl}" BasedOn="{StaticResource Vellum.Style.VellumTabControl}" />
 
 </ResourceDictionary>

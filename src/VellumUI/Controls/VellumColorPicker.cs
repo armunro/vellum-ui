@@ -7,23 +7,23 @@ using System.Windows.Media;
 
 namespace VellumUI.Controls
 {
-    public enum ZenColorPickerMode
+    public enum VellumColorPickerMode
     {
         DropDown,
         Inline,
         PaletteOnly
     }
 
-    public class ZenColorPicker : Control
+    public class VellumColorPicker : Control
     {
-        static ZenColorPicker()
+        static VellumColorPicker()
         {
-            DefaultStyleKeyProperty.OverrideMetadata(typeof(ZenColorPicker), new FrameworkPropertyMetadata(typeof(ZenColorPicker)));
+            DefaultStyleKeyProperty.OverrideMetadata(typeof(VellumColorPicker), new FrameworkPropertyMetadata(typeof(VellumColorPicker)));
         }
 
         private bool _isUpdating;
 
-        public ZenColorPicker()
+        public VellumColorPicker()
         {
             SelectColorCommand = new RelayCommand(OnSelectColor);
             ToggleDropDownCommand = new RelayCommand(_ => IsDropDownOpen = !IsDropDownOpen);
@@ -41,7 +41,7 @@ namespace VellumUI.Controls
             DependencyProperty.Register(
                 nameof(SelectedColor),
                 typeof(Color),
-                typeof(ZenColorPicker),
+                typeof(VellumColorPicker),
                 new FrameworkPropertyMetadata(
                     Color.FromRgb(14, 165, 233), // Default Cyan #0EA5E9
                     FrameworkPropertyMetadataOptions.BindsTwoWayByDefault | FrameworkPropertyMetadataOptions.AffectsRender,
@@ -57,7 +57,7 @@ namespace VellumUI.Controls
             DependencyProperty.Register(
                 nameof(SelectedBrush),
                 typeof(SolidColorBrush),
-                typeof(ZenColorPicker),
+                typeof(VellumColorPicker),
                 new PropertyMetadata(null));
 
         public SolidColorBrush SelectedBrush
@@ -70,7 +70,7 @@ namespace VellumUI.Controls
             DependencyProperty.Register(
                 nameof(HexCode),
                 typeof(string),
-                typeof(ZenColorPicker),
+                typeof(VellumColorPicker),
                 new FrameworkPropertyMetadata("#0EA5E9", FrameworkPropertyMetadataOptions.BindsTwoWayByDefault, OnHexCodeChanged));
 
         public string HexCode
@@ -83,7 +83,7 @@ namespace VellumUI.Controls
             DependencyProperty.Register(
                 nameof(A),
                 typeof(byte),
-                typeof(ZenColorPicker),
+                typeof(VellumColorPicker),
                 new FrameworkPropertyMetadata((byte)255, FrameworkPropertyMetadataOptions.BindsTwoWayByDefault, OnRgbChanged));
 
         public byte A
@@ -96,7 +96,7 @@ namespace VellumUI.Controls
             DependencyProperty.Register(
                 nameof(R),
                 typeof(byte),
-                typeof(ZenColorPicker),
+                typeof(VellumColorPicker),
                 new FrameworkPropertyMetadata((byte)14, FrameworkPropertyMetadataOptions.BindsTwoWayByDefault, OnRgbChanged));
 
         public byte R
@@ -109,7 +109,7 @@ namespace VellumUI.Controls
             DependencyProperty.Register(
                 nameof(G),
                 typeof(byte),
-                typeof(ZenColorPicker),
+                typeof(VellumColorPicker),
                 new FrameworkPropertyMetadata((byte)165, FrameworkPropertyMetadataOptions.BindsTwoWayByDefault, OnRgbChanged));
 
         public byte G
@@ -122,7 +122,7 @@ namespace VellumUI.Controls
             DependencyProperty.Register(
                 nameof(B),
                 typeof(byte),
-                typeof(ZenColorPicker),
+                typeof(VellumColorPicker),
                 new FrameworkPropertyMetadata((byte)233, FrameworkPropertyMetadataOptions.BindsTwoWayByDefault, OnRgbChanged));
 
         public byte B
@@ -135,7 +135,7 @@ namespace VellumUI.Controls
             DependencyProperty.Register(
                 nameof(Hue),
                 typeof(double),
-                typeof(ZenColorPicker),
+                typeof(VellumColorPicker),
                 new FrameworkPropertyMetadata(198.6, FrameworkPropertyMetadataOptions.BindsTwoWayByDefault, OnHsvChanged));
 
         public double Hue
@@ -148,7 +148,7 @@ namespace VellumUI.Controls
             DependencyProperty.Register(
                 nameof(Saturation),
                 typeof(double),
-                typeof(ZenColorPicker),
+                typeof(VellumColorPicker),
                 new FrameworkPropertyMetadata(94.0, FrameworkPropertyMetadataOptions.BindsTwoWayByDefault, OnHsvChanged));
 
         public double Saturation
@@ -161,7 +161,7 @@ namespace VellumUI.Controls
             DependencyProperty.Register(
                 nameof(Brightness),
                 typeof(double),
-                typeof(ZenColorPicker),
+                typeof(VellumColorPicker),
                 new FrameworkPropertyMetadata(91.4, FrameworkPropertyMetadataOptions.BindsTwoWayByDefault, OnHsvChanged));
 
         public double Brightness
@@ -174,7 +174,7 @@ namespace VellumUI.Controls
             DependencyProperty.Register(
                 nameof(IsDropDownOpen),
                 typeof(bool),
-                typeof(ZenColorPicker),
+                typeof(VellumColorPicker),
                 new FrameworkPropertyMetadata(false, FrameworkPropertyMetadataOptions.BindsTwoWayByDefault));
 
         public bool IsDropDownOpen
@@ -186,13 +186,13 @@ namespace VellumUI.Controls
         public static readonly DependencyProperty DisplayModeProperty =
             DependencyProperty.Register(
                 nameof(DisplayMode),
-                typeof(ZenColorPickerMode),
-                typeof(ZenColorPicker),
-                new PropertyMetadata(ZenColorPickerMode.DropDown));
+                typeof(VellumColorPickerMode),
+                typeof(VellumColorPicker),
+                new PropertyMetadata(VellumColorPickerMode.DropDown));
 
-        public ZenColorPickerMode DisplayMode
+        public VellumColorPickerMode DisplayMode
         {
-            get => (ZenColorPickerMode)GetValue(DisplayModeProperty);
+            get => (VellumColorPickerMode)GetValue(DisplayModeProperty);
             set => SetValue(DisplayModeProperty, value);
         }
 
@@ -200,7 +200,7 @@ namespace VellumUI.Controls
             DependencyProperty.Register(
                 nameof(ShowAlpha),
                 typeof(bool),
-                typeof(ZenColorPicker),
+                typeof(VellumColorPicker),
                 new PropertyMetadata(true));
 
         public bool ShowAlpha
@@ -213,7 +213,7 @@ namespace VellumUI.Controls
             DependencyProperty.Register(
                 nameof(ShowSliders),
                 typeof(bool),
-                typeof(ZenColorPicker),
+                typeof(VellumColorPicker),
                 new PropertyMetadata(true));
 
         public bool ShowSliders
@@ -226,7 +226,7 @@ namespace VellumUI.Controls
             DependencyProperty.Register(
                 nameof(ShowHex),
                 typeof(bool),
-                typeof(ZenColorPicker),
+                typeof(VellumColorPicker),
                 new PropertyMetadata(true));
 
         public bool ShowHex
@@ -239,7 +239,7 @@ namespace VellumUI.Controls
             DependencyProperty.Register(
                 nameof(ShowPalette),
                 typeof(bool),
-                typeof(ZenColorPicker),
+                typeof(VellumColorPicker),
                 new PropertyMetadata(true));
 
         public bool ShowPalette
@@ -252,7 +252,7 @@ namespace VellumUI.Controls
             DependencyProperty.Register(
                 nameof(ShowPreview),
                 typeof(bool),
-                typeof(ZenColorPicker),
+                typeof(VellumColorPicker),
                 new PropertyMetadata(true));
 
         public bool ShowPreview
@@ -265,7 +265,7 @@ namespace VellumUI.Controls
             DependencyProperty.Register(
                 nameof(CornerRadius),
                 typeof(CornerRadius),
-                typeof(ZenColorPicker),
+                typeof(VellumColorPicker),
                 new FrameworkPropertyMetadata(new CornerRadius(2), FrameworkPropertyMetadataOptions.AffectsMeasure | FrameworkPropertyMetadataOptions.AffectsRender));
 
         public CornerRadius CornerRadius
@@ -278,7 +278,7 @@ namespace VellumUI.Controls
             DependencyProperty.Register(
                 nameof(PaletteColors),
                 typeof(ObservableCollection<Color>),
-                typeof(ZenColorPicker),
+                typeof(VellumColorPicker),
                 new PropertyMetadata(null));
 
         public ObservableCollection<Color> PaletteColors
@@ -292,7 +292,7 @@ namespace VellumUI.Controls
                 nameof(SelectedColorChanged),
                 RoutingStrategy.Bubble,
                 typeof(RoutedPropertyChangedEventHandler<Color>),
-                typeof(ZenColorPicker));
+                typeof(VellumColorPicker));
 
         public event RoutedPropertyChangedEventHandler<Color> SelectedColorChanged
         {
@@ -302,7 +302,7 @@ namespace VellumUI.Controls
 
         private static void OnSelectedColorChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
         {
-            if (d is ZenColorPicker picker && !picker._isUpdating)
+            if (d is VellumColorPicker picker && !picker._isUpdating)
             {
                 var oldColor = (Color)e.OldValue;
                 var newColor = (Color)e.NewValue;
@@ -323,7 +323,7 @@ namespace VellumUI.Controls
 
         private static void OnRgbChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
         {
-            if (d is ZenColorPicker picker && !picker._isUpdating)
+            if (d is VellumColorPicker picker && !picker._isUpdating)
             {
                 picker._isUpdating = true;
                 try
@@ -345,7 +345,7 @@ namespace VellumUI.Controls
 
         private static void OnHsvChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
         {
-            if (d is ZenColorPicker picker && !picker._isUpdating)
+            if (d is VellumColorPicker picker && !picker._isUpdating)
             {
                 picker._isUpdating = true;
                 try
@@ -366,7 +366,7 @@ namespace VellumUI.Controls
 
         private static void OnHexCodeChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
         {
-            if (d is ZenColorPicker picker && !picker._isUpdating && e.NewValue is string hex)
+            if (d is VellumColorPicker picker && !picker._isUpdating && e.NewValue is string hex)
             {
                 if (TryParseHex(hex, out var color))
                 {

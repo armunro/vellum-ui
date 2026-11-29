@@ -9,8 +9,8 @@
         <ResourceDictionary Source="pack://application:,,,/VellumUI;component/Themes/Icons.xaml" />
     </ResourceDictionary.MergedDictionaries>
 
-    <!-- Close Button Style for ZenTag -->
-    <Style x:Key="Zen.Style.Tag.CloseButton" TargetType="{x:Type Button}">
+    <!-- Close Button Style for VellumTag -->
+    <Style x:Key="Vellum.Style.Tag.CloseButton" TargetType="{x:Type Button}">
         <Setter Property="Background" Value="Transparent" />
         <Setter Property="BorderThickness" Value="0" />
         <Setter Property="Padding" Value="0" />
@@ -26,8 +26,8 @@
                             Background="Transparent"
                             CornerRadius="2">
                         <Path x:Name="path"
-                              Data="{StaticResource Zen.Icon.Geometry.Close}"
-                              Fill="{StaticResource Zen.Brush.Foreground.Muted}"
+                              Data="{StaticResource Vellum.Icon.Geometry.Close}"
+                              Fill="{StaticResource Vellum.Brush.Foreground.Muted}"
                               Stretch="Uniform"
                               Width="8"
                               Height="8"
@@ -36,12 +36,12 @@
                     </Border>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="True">
-                            <Setter TargetName="border" Property="Background" Value="{StaticResource Zen.Brush.Background.SurfaceHover}" />
-                            <Setter TargetName="path" Property="Fill" Value="{StaticResource Zen.Brush.Foreground.Primary}" />
+                            <Setter TargetName="border" Property="Background" Value="{StaticResource Vellum.Brush.Background.SurfaceHover}" />
+                            <Setter TargetName="path" Property="Fill" Value="{StaticResource Vellum.Brush.Foreground.Primary}" />
                         </Trigger>
                         <Trigger Property="IsPressed" Value="True">
-                            <Setter TargetName="border" Property="Background" Value="{StaticResource Zen.Brush.Background.SurfacePressed}" />
-                            <Setter TargetName="path" Property="Fill" Value="{StaticResource Zen.Brush.Primary}" />
+                            <Setter TargetName="border" Property="Background" Value="{StaticResource Vellum.Brush.Background.SurfacePressed}" />
+                            <Setter TargetName="path" Property="Fill" Value="{StaticResource Vellum.Brush.Primary}" />
                         </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
@@ -49,22 +49,22 @@
         </Setter>
     </Style>
 
-    <!-- Default ZenTag Style -->
-    <Style x:Key="Zen.Style.Tag" TargetType="{x:Type controls:ZenTag}">
-        <Setter Property="Background" Value="{StaticResource Zen.Brush.Background.SurfaceAlt}" />
-        <Setter Property="BorderBrush" Value="{StaticResource Zen.Brush.Border.Subtle}" />
+    <!-- Default VellumTag Style -->
+    <Style x:Key="Vellum.Style.Tag" TargetType="{x:Type controls:VellumTag}">
+        <Setter Property="Background" Value="{StaticResource Vellum.Brush.Background.SurfaceAlt}" />
+        <Setter Property="BorderBrush" Value="{StaticResource Vellum.Brush.Border.Subtle}" />
         <Setter Property="BorderThickness" Value="1" />
-        <Setter Property="Foreground" Value="{StaticResource Zen.Brush.Foreground.Secondary}" />
-        <Setter Property="FontFamily" Value="{StaticResource Zen.Font.Family}" />
-        <Setter Property="FontSize" Value="{StaticResource Zen.Font.Size.Caption}" />
+        <Setter Property="Foreground" Value="{StaticResource Vellum.Brush.Foreground.Secondary}" />
+        <Setter Property="FontFamily" Value="{StaticResource Vellum.Font.Family}" />
+        <Setter Property="FontSize" Value="{StaticResource Vellum.Font.Size.Caption}" />
         <Setter Property="FontWeight" Value="Medium" />
         <Setter Property="Height" Value="22" />
         <Setter Property="Padding" Value="6,1,6,1" />
         <Setter Property="SnapsToDevicePixels" Value="True" />
-        <Setter Property="CornerRadius" Value="{StaticResource Zen.CornerRadius.Default}" />
+        <Setter Property="CornerRadius" Value="{StaticResource Vellum.CornerRadius.Default}" />
         <Setter Property="Template">
             <Setter.Value>
-                <ControlTemplate TargetType="{x:Type controls:ZenTag}">
+                <ControlTemplate TargetType="{x:Type controls:VellumTag}">
                     <Border x:Name="border"
                             Background="{TemplateBinding Background}"
                             BorderBrush="{TemplateBinding BorderBrush}"
@@ -92,7 +92,7 @@
 
                             <!-- Optional Close / Delete Button -->
                             <Button x:Name="closeButton"
-                                    Style="{StaticResource Zen.Style.Tag.CloseButton}"
+                                    Style="{StaticResource Vellum.Style.Tag.CloseButton}"
                                     Visibility="Collapsed"
                                     VerticalAlignment="Center" />
                         </StackPanel>
@@ -115,16 +115,16 @@
                                 <Condition Property="IsMouseOver" Value="True" />
                                 <Condition Property="IsSelected" Value="False" />
                             </MultiTrigger.Conditions>
-                            <Setter TargetName="border" Property="Background" Value="{StaticResource Zen.Brush.Background.SurfaceHover}" />
-                            <Setter TargetName="border" Property="BorderBrush" Value="{StaticResource Zen.Brush.Border.Default}" />
-                            <Setter Property="Foreground" Value="{StaticResource Zen.Brush.Foreground.Primary}" />
+                            <Setter TargetName="border" Property="Background" Value="{StaticResource Vellum.Brush.Background.SurfaceHover}" />
+                            <Setter TargetName="border" Property="BorderBrush" Value="{StaticResource Vellum.Brush.Border.Default}" />
+                            <Setter Property="Foreground" Value="{StaticResource Vellum.Brush.Foreground.Primary}" />
                         </MultiTrigger>
                         <!-- Selected -->
                         <Trigger Property="IsSelected" Value="True">
-                            <Setter TargetName="border" Property="Background" Value="{StaticResource Zen.Brush.Primary.Muted}" />
-                            <Setter TargetName="border" Property="BorderBrush" Value="{StaticResource Zen.Brush.Primary}" />
-                            <Setter Property="Foreground" Value="{StaticResource Zen.Brush.Foreground.VibrantCyan}" />
-                            <Setter TargetName="iconPath" Property="Fill" Value="{StaticResource Zen.Brush.Foreground.VibrantCyan}" />
+                            <Setter TargetName="border" Property="Background" Value="{StaticResource Vellum.Brush.Primary.Muted}" />
+                            <Setter TargetName="border" Property="BorderBrush" Value="{StaticResource Vellum.Brush.Primary}" />
+                            <Setter Property="Foreground" Value="{StaticResource Vellum.Brush.Foreground.VibrantCyan}" />
+                            <Setter TargetName="iconPath" Property="Fill" Value="{StaticResource Vellum.Brush.Foreground.VibrantCyan}" />
                         </Trigger>
                         <Trigger Property="IsEnabled" Value="False">
                             <Setter Property="Opacity" Value="0.5" />
@@ -135,6 +135,6 @@
         </Setter>
     </Style>
 
-    <Style TargetType="{x:Type controls:ZenTag}" BasedOn="{StaticResource Zen.Style.Tag}" />
+    <Style TargetType="{x:Type controls:VellumTag}" BasedOn="{StaticResource Vellum.Style.Tag}" />
 
 </ResourceDictionary>

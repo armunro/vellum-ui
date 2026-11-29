@@ -5,31 +5,31 @@ using System.Windows.Media;
 
 namespace VellumUI.Controls
 {
-    public enum ZenProgressStyle
+    public enum VellumProgressStyle
     {
         Slim,
         BarGraph
     }
 
-    public class ZenProgressBar : ProgressBar
+    public class VellumProgressBar : ProgressBar
     {
-        static ZenProgressBar()
+        static VellumProgressBar()
         {
-            DefaultStyleKeyProperty.OverrideMetadata(typeof(ZenProgressBar), new FrameworkPropertyMetadata(typeof(ZenProgressBar)));
+            DefaultStyleKeyProperty.OverrideMetadata(typeof(VellumProgressBar), new FrameworkPropertyMetadata(typeof(VellumProgressBar)));
         }
 
         public static readonly DependencyProperty ProgressStyleProperty =
-            DependencyProperty.Register(nameof(ProgressStyle), typeof(ZenProgressStyle), typeof(ZenProgressBar),
-                new PropertyMetadata(ZenProgressStyle.Slim));
+            DependencyProperty.Register(nameof(ProgressStyle), typeof(VellumProgressStyle), typeof(VellumProgressBar),
+                new PropertyMetadata(VellumProgressStyle.Slim));
 
-        public ZenProgressStyle ProgressStyle
+        public VellumProgressStyle ProgressStyle
         {
-            get => (ZenProgressStyle)GetValue(ProgressStyleProperty);
+            get => (VellumProgressStyle)GetValue(ProgressStyleProperty);
             set => SetValue(ProgressStyleProperty, value);
         }
 
         public static readonly DependencyProperty SegmentCountProperty =
-            DependencyProperty.Register(nameof(SegmentCount), typeof(int), typeof(ZenProgressBar),
+            DependencyProperty.Register(nameof(SegmentCount), typeof(int), typeof(VellumProgressBar),
                 new PropertyMetadata(10));
 
         public int SegmentCount
@@ -39,7 +39,7 @@ namespace VellumUI.Controls
         }
 
         public static readonly DependencyProperty SegmentSpacingProperty =
-            DependencyProperty.Register(nameof(SegmentSpacing), typeof(double), typeof(ZenProgressBar),
+            DependencyProperty.Register(nameof(SegmentSpacing), typeof(double), typeof(VellumProgressBar),
                 new PropertyMetadata(2.0));
 
         public double SegmentSpacing

@@ -9,18 +9,18 @@
     </ResourceDictionary.MergedDictionaries>
 
     <!-- ================================================================= -->
-    <!-- ZEN UI CHECKBOX & RADIOBUTTON STYLES                             -->
+    <!-- VELLUM UI CHECKBOX & RADIOBUTTON STYLES                             -->
     <!-- ================================================================= -->
 
     <!-- CheckBox Style -->
-    <Style x:Key="Zen.Style.CheckBox" TargetType="{x:Type CheckBox}">
-        <Setter Property="Foreground" Value="{StaticResource Zen.Brush.Foreground.Primary}" />
-        <Setter Property="Background" Value="{StaticResource Zen.Brush.Background.Input}" />
-        <Setter Property="BorderBrush" Value="{StaticResource Zen.Brush.Border.Default}" />
-        <Setter Property="BorderThickness" Value="{StaticResource Zen.Thickness.Border}" />
+    <Style x:Key="Vellum.Style.CheckBox" TargetType="{x:Type CheckBox}">
+        <Setter Property="Foreground" Value="{StaticResource Vellum.Brush.Foreground.Primary}" />
+        <Setter Property="Background" Value="{StaticResource Vellum.Brush.Background.Input}" />
+        <Setter Property="BorderBrush" Value="{StaticResource Vellum.Brush.Border.Default}" />
+        <Setter Property="BorderThickness" Value="{StaticResource Vellum.Thickness.Border}" />
         <Setter Property="Padding" Value="6,0,0,0" />
-        <Setter Property="FontFamily" Value="{StaticResource Zen.Font.Family}" />
-        <Setter Property="FontSize" Value="{StaticResource Zen.Font.Size.Body}" />
+        <Setter Property="FontFamily" Value="{StaticResource Vellum.Font.Family}" />
+        <Setter Property="FontSize" Value="{StaticResource Vellum.Font.Size.Body}" />
         <Setter Property="HorizontalContentAlignment" Value="Left" />
         <Setter Property="VerticalContentAlignment" Value="Center" />
         <Setter Property="Cursor" Value="Hand" />
@@ -42,11 +42,11 @@
                                 Background="{TemplateBinding Background}"
                                 BorderBrush="{TemplateBinding BorderBrush}"
                                 BorderThickness="{TemplateBinding BorderThickness}"
-                                CornerRadius="{StaticResource Zen.CornerRadius.Default}"
+                                CornerRadius="{StaticResource Vellum.CornerRadius.Default}"
                                 VerticalAlignment="Center">
                             <Path x:Name="checkMark"
-                                  Data="{StaticResource Zen.Icon.Geometry.Check}"
-                                  Fill="{StaticResource Zen.Brush.Primary.Foreground}"
+                                  Data="{StaticResource Vellum.Icon.Geometry.Check}"
+                                  Fill="{StaticResource Vellum.Brush.Primary.Foreground}"
                                   Width="10"
                                   Height="10"
                                   Stretch="Uniform"
@@ -62,23 +62,23 @@
                     </Grid>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsChecked" Value="True">
-                            <Setter TargetName="box" Property="Background" Value="{StaticResource Zen.Brush.Primary}" />
-                            <Setter TargetName="box" Property="BorderBrush" Value="{StaticResource Zen.Brush.Primary.Hover}" />
+                            <Setter TargetName="box" Property="Background" Value="{StaticResource Vellum.Brush.Primary}" />
+                            <Setter TargetName="box" Property="BorderBrush" Value="{StaticResource Vellum.Brush.Primary.Hover}" />
                             <Setter TargetName="checkMark" Property="Visibility" Value="Visible" />
                         </Trigger>
                         <Trigger Property="IsChecked" Value="{x:Null}">
-                            <Setter TargetName="box" Property="Background" Value="{StaticResource Zen.Brush.Primary.Muted}" />
-                            <Setter TargetName="box" Property="BorderBrush" Value="{StaticResource Zen.Brush.Primary}" />
-                            <Setter TargetName="checkMark" Property="Data" Value="{StaticResource Zen.Icon.Geometry.Minus}" />
+                            <Setter TargetName="box" Property="Background" Value="{StaticResource Vellum.Brush.Primary.Muted}" />
+                            <Setter TargetName="box" Property="BorderBrush" Value="{StaticResource Vellum.Brush.Primary}" />
+                            <Setter TargetName="checkMark" Property="Data" Value="{StaticResource Vellum.Icon.Geometry.Minus}" />
                             <Setter TargetName="checkMark" Property="Visibility" Value="Visible" />
                         </Trigger>
                         <Trigger Property="IsMouseOver" Value="True">
-                            <Setter TargetName="box" Property="BorderBrush" Value="{StaticResource Zen.Brush.Primary.Hover}" />
+                            <Setter TargetName="box" Property="BorderBrush" Value="{StaticResource Vellum.Brush.Primary.Hover}" />
                         </Trigger>
                         <Trigger Property="IsEnabled" Value="False">
-                            <Setter TargetName="box" Property="Background" Value="{StaticResource Zen.Brush.Background.Canvas}" />
-                            <Setter TargetName="box" Property="BorderBrush" Value="{StaticResource Zen.Brush.Border.Subtle}" />
-                            <Setter Property="Foreground" Value="{StaticResource Zen.Brush.Foreground.Disabled}" />
+                            <Setter TargetName="box" Property="Background" Value="{StaticResource Vellum.Brush.Background.Canvas}" />
+                            <Setter TargetName="box" Property="BorderBrush" Value="{StaticResource Vellum.Brush.Border.Subtle}" />
+                            <Setter Property="Foreground" Value="{StaticResource Vellum.Brush.Foreground.Disabled}" />
                             <Setter Property="Cursor" Value="Arrow" />
                         </Trigger>
                     </ControlTemplate.Triggers>
@@ -87,17 +87,17 @@
         </Setter>
     </Style>
 
-    <Style TargetType="{x:Type CheckBox}" BasedOn="{StaticResource Zen.Style.CheckBox}" />
+    <Style TargetType="{x:Type CheckBox}" BasedOn="{StaticResource Vellum.Style.CheckBox}" />
 
     <!-- RadioButton Style -->
-    <Style x:Key="Zen.Style.RadioButton" TargetType="{x:Type RadioButton}">
-        <Setter Property="Foreground" Value="{StaticResource Zen.Brush.Foreground.Primary}" />
-        <Setter Property="Background" Value="{StaticResource Zen.Brush.Background.Input}" />
-        <Setter Property="BorderBrush" Value="{StaticResource Zen.Brush.Border.Default}" />
-        <Setter Property="BorderThickness" Value="{StaticResource Zen.Thickness.Border}" />
+    <Style x:Key="Vellum.Style.RadioButton" TargetType="{x:Type RadioButton}">
+        <Setter Property="Foreground" Value="{StaticResource Vellum.Brush.Foreground.Primary}" />
+        <Setter Property="Background" Value="{StaticResource Vellum.Brush.Background.Input}" />
+        <Setter Property="BorderBrush" Value="{StaticResource Vellum.Brush.Border.Default}" />
+        <Setter Property="BorderThickness" Value="{StaticResource Vellum.Thickness.Border}" />
         <Setter Property="Padding" Value="6,0,0,0" />
-        <Setter Property="FontFamily" Value="{StaticResource Zen.Font.Family}" />
-        <Setter Property="FontSize" Value="{StaticResource Zen.Font.Size.Body}" />
+        <Setter Property="FontFamily" Value="{StaticResource Vellum.Font.Family}" />
+        <Setter Property="FontSize" Value="{StaticResource Vellum.Font.Size.Body}" />
         <Setter Property="HorizontalContentAlignment" Value="Left" />
         <Setter Property="VerticalContentAlignment" Value="Center" />
         <Setter Property="Cursor" Value="Hand" />
@@ -125,7 +125,7 @@
                             <Ellipse x:Name="dot"
                                      Width="8"
                                      Height="8"
-                                     Fill="{StaticResource Zen.Brush.Primary.Foreground}"
+                                     Fill="{StaticResource Vellum.Brush.Primary.Foreground}"
                                      Visibility="Collapsed" />
                         </Border>
 
@@ -138,17 +138,17 @@
                     </Grid>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsChecked" Value="True">
-                            <Setter TargetName="outer" Property="Background" Value="{StaticResource Zen.Brush.Primary}" />
-                            <Setter TargetName="outer" Property="BorderBrush" Value="{StaticResource Zen.Brush.Primary.Hover}" />
+                            <Setter TargetName="outer" Property="Background" Value="{StaticResource Vellum.Brush.Primary}" />
+                            <Setter TargetName="outer" Property="BorderBrush" Value="{StaticResource Vellum.Brush.Primary.Hover}" />
                             <Setter TargetName="dot" Property="Visibility" Value="Visible" />
                         </Trigger>
                         <Trigger Property="IsMouseOver" Value="True">
-                            <Setter TargetName="outer" Property="BorderBrush" Value="{StaticResource Zen.Brush.Primary.Hover}" />
+                            <Setter TargetName="outer" Property="BorderBrush" Value="{StaticResource Vellum.Brush.Primary.Hover}" />
                         </Trigger>
                         <Trigger Property="IsEnabled" Value="False">
-                            <Setter TargetName="outer" Property="Background" Value="{StaticResource Zen.Brush.Background.Canvas}" />
-                            <Setter TargetName="outer" Property="BorderBrush" Value="{StaticResource Zen.Brush.Border.Subtle}" />
-                            <Setter Property="Foreground" Value="{StaticResource Zen.Brush.Foreground.Disabled}" />
+                            <Setter TargetName="outer" Property="Background" Value="{StaticResource Vellum.Brush.Background.Canvas}" />
+                            <Setter TargetName="outer" Property="BorderBrush" Value="{StaticResource Vellum.Brush.Border.Subtle}" />
+                            <Setter Property="Foreground" Value="{StaticResource Vellum.Brush.Foreground.Disabled}" />
                             <Setter Property="Cursor" Value="Arrow" />
                         </Trigger>
                     </ControlTemplate.Triggers>
@@ -157,6 +157,6 @@
         </Setter>
     </Style>
 
-    <Style TargetType="{x:Type RadioButton}" BasedOn="{StaticResource Zen.Style.RadioButton}" />
+    <Style TargetType="{x:Type RadioButton}" BasedOn="{StaticResource Vellum.Style.RadioButton}" />
 
 </ResourceDictionary>

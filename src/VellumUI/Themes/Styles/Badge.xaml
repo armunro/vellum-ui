@@ -9,25 +9,25 @@
     </ResourceDictionary.MergedDictionaries>
 
     <!-- ================================================================= -->
-    <!-- ZEN UI BADGE STYLES                                               -->
+    <!-- VELLUM UI BADGE STYLES                                               -->
     <!-- ================================================================= -->
 
-    <Style x:Key="Zen.Style.Badge" TargetType="{x:Type controls:ZenBadge}">
-        <Setter Property="Background" Value="{StaticResource Zen.Brush.Primary.Muted}" />
-        <Setter Property="Foreground" Value="{StaticResource Zen.Brush.Foreground.VibrantCyan}" />
-        <Setter Property="BorderBrush" Value="{StaticResource Zen.Brush.Primary}" />
+    <Style x:Key="Vellum.Style.Badge" TargetType="{x:Type controls:VellumBadge}">
+        <Setter Property="Background" Value="{StaticResource Vellum.Brush.Primary.Muted}" />
+        <Setter Property="Foreground" Value="{StaticResource Vellum.Brush.Foreground.VibrantCyan}" />
+        <Setter Property="BorderBrush" Value="{StaticResource Vellum.Brush.Primary}" />
         <Setter Property="BorderThickness" Value="1" />
-        <Setter Property="CornerRadius" Value="{StaticResource Zen.CornerRadius.Default}" />
+        <Setter Property="CornerRadius" Value="{StaticResource Vellum.CornerRadius.Default}" />
         <Setter Property="Padding" Value="4,1" />
-        <Setter Property="FontFamily" Value="{StaticResource Zen.Font.Family}" />
-        <Setter Property="FontSize" Value="{StaticResource Zen.Font.Size.Micro}" />
-        <Setter Property="FontWeight" Value="{StaticResource Zen.Font.Weight.Medium}" />
+        <Setter Property="FontFamily" Value="{StaticResource Vellum.Font.Family}" />
+        <Setter Property="FontSize" Value="{StaticResource Vellum.Font.Size.Micro}" />
+        <Setter Property="FontWeight" Value="{StaticResource Vellum.Font.Weight.Medium}" />
         <Setter Property="HorizontalAlignment" Value="Center" />
         <Setter Property="VerticalAlignment" Value="Center" />
         <Setter Property="SnapsToDevicePixels" Value="True" />
         <Setter Property="Template">
             <Setter.Value>
-                <ControlTemplate TargetType="{x:Type controls:ZenBadge}">
+                <ControlTemplate TargetType="{x:Type controls:VellumBadge}">
                     <Border Background="{TemplateBinding Background}"
                             BorderBrush="{TemplateBinding BorderBrush}"
                             BorderThickness="{TemplateBinding BorderThickness}"
@@ -45,49 +45,49 @@
         <Style.Triggers>
             <!-- Secondary -->
             <Trigger Property="Variant" Value="Secondary">
-                <Setter Property="Background" Value="{StaticResource Zen.Brush.Secondary.Muted}" />
-                <Setter Property="BorderBrush" Value="{StaticResource Zen.Brush.Secondary}" />
-                <Setter Property="Foreground" Value="{StaticResource Zen.Brush.Foreground.VibrantPurple}" />
+                <Setter Property="Background" Value="{StaticResource Vellum.Brush.Secondary.Muted}" />
+                <Setter Property="BorderBrush" Value="{StaticResource Vellum.Brush.Secondary}" />
+                <Setter Property="Foreground" Value="{StaticResource Vellum.Brush.Foreground.VibrantPurple}" />
             </Trigger>
             <!-- Success -->
             <Trigger Property="Variant" Value="Success">
-                <Setter Property="Background" Value="{StaticResource Zen.Brush.Success.Muted}" />
-                <Setter Property="BorderBrush" Value="{StaticResource Zen.Brush.Success}" />
-                <Setter Property="Foreground" Value="{StaticResource Zen.Brush.Foreground.VibrantGreen}" />
+                <Setter Property="Background" Value="{StaticResource Vellum.Brush.Success.Muted}" />
+                <Setter Property="BorderBrush" Value="{StaticResource Vellum.Brush.Success}" />
+                <Setter Property="Foreground" Value="{StaticResource Vellum.Brush.Foreground.VibrantGreen}" />
             </Trigger>
             <!-- Warning -->
             <Trigger Property="Variant" Value="Warning">
-                <Setter Property="Background" Value="{StaticResource Zen.Brush.Warning.Muted}" />
-                <Setter Property="BorderBrush" Value="{StaticResource Zen.Brush.Warning}" />
-                <Setter Property="Foreground" Value="{StaticResource Zen.Brush.Foreground.VibrantYellow}" />
+                <Setter Property="Background" Value="{StaticResource Vellum.Brush.Warning.Muted}" />
+                <Setter Property="BorderBrush" Value="{StaticResource Vellum.Brush.Warning}" />
+                <Setter Property="Foreground" Value="{StaticResource Vellum.Brush.Foreground.VibrantYellow}" />
             </Trigger>
             <!-- Danger -->
             <Trigger Property="Variant" Value="Danger">
-                <Setter Property="Background" Value="{StaticResource Zen.Brush.Danger.Muted}" />
-                <Setter Property="BorderBrush" Value="{StaticResource Zen.Brush.Danger}" />
-                <Setter Property="Foreground" Value="{StaticResource Zen.Brush.Foreground.VibrantRose}" />
+                <Setter Property="Background" Value="{StaticResource Vellum.Brush.Danger.Muted}" />
+                <Setter Property="BorderBrush" Value="{StaticResource Vellum.Brush.Danger}" />
+                <Setter Property="Foreground" Value="{StaticResource Vellum.Brush.Foreground.VibrantRose}" />
             </Trigger>
             <!-- Info -->
             <Trigger Property="Variant" Value="Info">
-                <Setter Property="Background" Value="{StaticResource Zen.Brush.Info.Muted}" />
-                <Setter Property="BorderBrush" Value="{StaticResource Zen.Brush.Info}" />
-                <Setter Property="Foreground" Value="{StaticResource Zen.Brush.Foreground.VibrantCyan}" />
+                <Setter Property="Background" Value="{StaticResource Vellum.Brush.Info.Muted}" />
+                <Setter Property="BorderBrush" Value="{StaticResource Vellum.Brush.Info}" />
+                <Setter Property="Foreground" Value="{StaticResource Vellum.Brush.Foreground.VibrantCyan}" />
             </Trigger>
             <!-- Muted -->
             <Trigger Property="Variant" Value="Muted">
-                <Setter Property="Background" Value="{StaticResource Zen.Brush.Background.SurfaceHover}" />
-                <Setter Property="BorderBrush" Value="{StaticResource Zen.Brush.Border.Subtle}" />
-                <Setter Property="Foreground" Value="{StaticResource Zen.Brush.Foreground.Secondary}" />
+                <Setter Property="Background" Value="{StaticResource Vellum.Brush.Background.SurfaceHover}" />
+                <Setter Property="BorderBrush" Value="{StaticResource Vellum.Brush.Border.Subtle}" />
+                <Setter Property="Foreground" Value="{StaticResource Vellum.Brush.Foreground.Secondary}" />
             </Trigger>
             <!-- Outline -->
             <Trigger Property="Variant" Value="Outline">
                 <Setter Property="Background" Value="Transparent" />
-                <Setter Property="BorderBrush" Value="{StaticResource Zen.Brush.Border.Default}" />
-                <Setter Property="Foreground" Value="{StaticResource Zen.Brush.Foreground.Primary}" />
+                <Setter Property="BorderBrush" Value="{StaticResource Vellum.Brush.Border.Default}" />
+                <Setter Property="Foreground" Value="{StaticResource Vellum.Brush.Foreground.Primary}" />
             </Trigger>
         </Style.Triggers>
     </Style>
 
-    <Style TargetType="{x:Type controls:ZenBadge}" BasedOn="{StaticResource Zen.Style.Badge}" />
+    <Style TargetType="{x:Type controls:VellumBadge}" BasedOn="{StaticResource Vellum.Style.Badge}" />
 
 </ResourceDictionary>

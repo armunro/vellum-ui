@@ -5,15 +5,15 @@ using System.Windows.Media;
 
 namespace VellumUI.Controls
 {
-    public class ZenTag : ContentControl
+    public class VellumTag : ContentControl
     {
-        static ZenTag()
+        static VellumTag()
         {
-            DefaultStyleKeyProperty.OverrideMetadata(typeof(ZenTag), new FrameworkPropertyMetadata(typeof(ZenTag)));
+            DefaultStyleKeyProperty.OverrideMetadata(typeof(VellumTag), new FrameworkPropertyMetadata(typeof(VellumTag)));
         }
 
         public static readonly DependencyProperty IconProperty =
-            DependencyProperty.Register(nameof(Icon), typeof(Geometry), typeof(ZenTag), new PropertyMetadata(null));
+            DependencyProperty.Register(nameof(Icon), typeof(Geometry), typeof(VellumTag), new PropertyMetadata(null));
 
         public Geometry Icon
         {
@@ -22,7 +22,7 @@ namespace VellumUI.Controls
         }
 
         public static readonly DependencyProperty IsRemovableProperty =
-            DependencyProperty.Register(nameof(IsRemovable), typeof(bool), typeof(ZenTag), new PropertyMetadata(false));
+            DependencyProperty.Register(nameof(IsRemovable), typeof(bool), typeof(VellumTag), new PropertyMetadata(false));
 
         public bool IsRemovable
         {
@@ -31,7 +31,7 @@ namespace VellumUI.Controls
         }
 
         public static readonly DependencyProperty IsSelectedProperty =
-            DependencyProperty.Register(nameof(IsSelected), typeof(bool), typeof(ZenTag), new PropertyMetadata(false));
+            DependencyProperty.Register(nameof(IsSelected), typeof(bool), typeof(VellumTag), new PropertyMetadata(false));
 
         public bool IsSelected
         {
@@ -40,7 +40,7 @@ namespace VellumUI.Controls
         }
 
         public static readonly DependencyProperty IsSelectableProperty =
-            DependencyProperty.Register(nameof(IsSelectable), typeof(bool), typeof(ZenTag), new PropertyMetadata(false));
+            DependencyProperty.Register(nameof(IsSelectable), typeof(bool), typeof(VellumTag), new PropertyMetadata(false));
 
         public bool IsSelectable
         {
@@ -52,7 +52,7 @@ namespace VellumUI.Controls
             DependencyProperty.Register(
                 nameof(CornerRadius),
                 typeof(CornerRadius),
-                typeof(ZenTag),
+                typeof(VellumTag),
                 new FrameworkPropertyMetadata(new CornerRadius(2), FrameworkPropertyMetadataOptions.AffectsMeasure | FrameworkPropertyMetadataOptions.AffectsRender));
 
         public CornerRadius CornerRadius
@@ -62,7 +62,7 @@ namespace VellumUI.Controls
         }
 
         public static readonly DependencyProperty CloseCommandProperty =
-            DependencyProperty.Register(nameof(CloseCommand), typeof(ICommand), typeof(ZenTag), new PropertyMetadata(null));
+            DependencyProperty.Register(nameof(CloseCommand), typeof(ICommand), typeof(VellumTag), new PropertyMetadata(null));
 
         public ICommand CloseCommand
         {
@@ -71,7 +71,7 @@ namespace VellumUI.Controls
         }
 
         public static readonly DependencyProperty CloseCommandParameterProperty =
-            DependencyProperty.Register(nameof(CloseCommandParameter), typeof(object), typeof(ZenTag), new PropertyMetadata(null));
+            DependencyProperty.Register(nameof(CloseCommandParameter), typeof(object), typeof(VellumTag), new PropertyMetadata(null));
 
         public object CloseCommandParameter
         {
@@ -80,7 +80,7 @@ namespace VellumUI.Controls
         }
 
         public static readonly RoutedEvent ClosedEvent =
-            EventManager.RegisterRoutedEvent(nameof(Closed), RoutingStrategy.Bubble, typeof(RoutedEventHandler), typeof(ZenTag));
+            EventManager.RegisterRoutedEvent(nameof(Closed), RoutingStrategy.Bubble, typeof(RoutedEventHandler), typeof(VellumTag));
 
         public event RoutedEventHandler Closed
         {

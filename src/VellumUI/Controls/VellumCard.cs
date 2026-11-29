@@ -4,18 +4,18 @@ using System.Windows.Media;
 
 namespace VellumUI.Controls
 {
-    public class ZenCard : HeaderedContentControl
+    public class VellumCard : HeaderedContentControl
     {
-        static ZenCard()
+        static VellumCard()
         {
-            DefaultStyleKeyProperty.OverrideMetadata(typeof(ZenCard), new FrameworkPropertyMetadata(typeof(ZenCard)));
+            DefaultStyleKeyProperty.OverrideMetadata(typeof(VellumCard), new FrameworkPropertyMetadata(typeof(VellumCard)));
         }
 
         public static readonly DependencyProperty CornerRadiusProperty =
             DependencyProperty.Register(
                 nameof(CornerRadius),
                 typeof(CornerRadius),
-                typeof(ZenCard),
+                typeof(VellumCard),
                 new FrameworkPropertyMetadata(new CornerRadius(2), FrameworkPropertyMetadataOptions.AffectsMeasure | FrameworkPropertyMetadataOptions.AffectsRender));
 
         public CornerRadius CornerRadius
@@ -25,7 +25,7 @@ namespace VellumUI.Controls
         }
 
         public static readonly DependencyProperty SubtitleProperty =
-            DependencyProperty.Register(nameof(Subtitle), typeof(string), typeof(ZenCard), new PropertyMetadata(null));
+            DependencyProperty.Register(nameof(Subtitle), typeof(string), typeof(VellumCard), new PropertyMetadata(null));
 
         public string? Subtitle
         {
@@ -34,7 +34,7 @@ namespace VellumUI.Controls
         }
 
         public static readonly DependencyProperty HeaderActionProperty =
-            DependencyProperty.Register(nameof(HeaderAction), typeof(object), typeof(ZenCard), new PropertyMetadata(null));
+            DependencyProperty.Register(nameof(HeaderAction), typeof(object), typeof(VellumCard), new PropertyMetadata(null));
 
         public object? HeaderAction
         {
@@ -43,7 +43,7 @@ namespace VellumUI.Controls
         }
 
         public static readonly DependencyProperty HighlightBrushProperty =
-            DependencyProperty.Register(nameof(HighlightBrush), typeof(Brush), typeof(ZenCard), new PropertyMetadata(null));
+            DependencyProperty.Register(nameof(HighlightBrush), typeof(Brush), typeof(VellumCard), new PropertyMetadata(null));
 
         public Brush? HighlightBrush
         {
@@ -52,7 +52,7 @@ namespace VellumUI.Controls
         }
 
         public static readonly DependencyProperty ShowTopAccentProperty =
-            DependencyProperty.Register(nameof(ShowTopAccent), typeof(bool), typeof(ZenCard), new PropertyMetadata(false));
+            DependencyProperty.Register(nameof(ShowTopAccent), typeof(bool), typeof(VellumCard), new PropertyMetadata(false));
 
         public bool ShowTopAccent
         {

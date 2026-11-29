@@ -8,7 +8,7 @@ using System.Windows.Media;
 
 namespace VellumUI.Controls
 {
-    public class ZenWindow : Window
+    public class VellumWindow : Window
     {
         private const int WM_GETMINMAXINFO = 0x0024;
         private const uint MONITOR_DEFAULTTONEAREST = 0x00000002;
@@ -60,13 +60,13 @@ namespace VellumUI.Controls
         [DllImport("user32.dll", SetLastError = true)]
         private static extern bool GetMonitorInfo(IntPtr hMonitor, ref MONITORINFO lpmi);
 
-        static ZenWindow()
+        static VellumWindow()
         {
-            DefaultStyleKeyProperty.OverrideMetadata(typeof(ZenWindow), new FrameworkPropertyMetadata(typeof(ZenWindow)));
+            DefaultStyleKeyProperty.OverrideMetadata(typeof(VellumWindow), new FrameworkPropertyMetadata(typeof(VellumWindow)));
         }
 
         public static readonly DependencyProperty TitleBarContentProperty =
-            DependencyProperty.Register(nameof(TitleBarContent), typeof(object), typeof(ZenWindow), new PropertyMetadata(null));
+            DependencyProperty.Register(nameof(TitleBarContent), typeof(object), typeof(VellumWindow), new PropertyMetadata(null));
 
         public object? TitleBarContent
         {
@@ -75,7 +75,7 @@ namespace VellumUI.Controls
         }
 
         public static readonly DependencyProperty TitleBarHeightProperty =
-            DependencyProperty.Register(nameof(TitleBarHeight), typeof(double), typeof(ZenWindow), new PropertyMetadata(36.0));
+            DependencyProperty.Register(nameof(TitleBarHeight), typeof(double), typeof(VellumWindow), new PropertyMetadata(36.0));
 
         public double TitleBarHeight
         {
@@ -84,7 +84,7 @@ namespace VellumUI.Controls
         }
 
         public static readonly DependencyProperty ShowTitleBarProperty =
-            DependencyProperty.Register(nameof(ShowTitleBar), typeof(bool), typeof(ZenWindow), new PropertyMetadata(true));
+            DependencyProperty.Register(nameof(ShowTitleBar), typeof(bool), typeof(VellumWindow), new PropertyMetadata(true));
 
         public bool ShowTitleBar
         {
@@ -93,7 +93,7 @@ namespace VellumUI.Controls
         }
 
         public static readonly DependencyProperty WindowIconProperty =
-            DependencyProperty.Register(nameof(WindowIcon), typeof(Geometry), typeof(ZenWindow), new PropertyMetadata(null));
+            DependencyProperty.Register(nameof(WindowIcon), typeof(Geometry), typeof(VellumWindow), new PropertyMetadata(null));
 
         public Geometry? WindowIcon
         {
@@ -101,7 +101,7 @@ namespace VellumUI.Controls
             set => SetValue(WindowIconProperty, value);
         }
 
-        public ZenWindow()
+        public VellumWindow()
         {
             CommandBindings.Add(new CommandBinding(SystemCommands.CloseWindowCommand, (s, e) => SystemCommands.CloseWindow(this)));
             CommandBindings.Add(new CommandBinding(SystemCommands.MinimizeWindowCommand, (s, e) => SystemCommands.MinimizeWindow(this)));
@@ -214,7 +214,7 @@ namespace VellumUI.Controls
                 if (FindVisualParent<Button>(dep) != null ||
                     FindVisualParent<TextBox>(dep) != null ||
                     FindVisualParent<MenuItem>(dep) != null ||
-                    FindVisualParent<ZenTopMenuItem>(dep) != null)
+                    FindVisualParent<VellumTopMenuItem>(dep) != null)
                 {
                     return;
                 }

@@ -15,7 +15,7 @@
     <converters:ColorToHexConverter x:Key="ColorToHexConverter" />
 
     <!-- Hue Spectrum Rainbow Brush -->
-    <LinearGradientBrush x:Key="Zen.Brush.ColorPicker.HueSpectrum" StartPoint="0,0.5" EndPoint="1,0.5">
+    <LinearGradientBrush x:Key="Vellum.Brush.ColorPicker.HueSpectrum" StartPoint="0,0.5" EndPoint="1,0.5">
         <GradientStop Color="#FFFF0000" Offset="0.0" />
         <GradientStop Color="#FFFFFF00" Offset="0.17" />
         <GradientStop Color="#FF00FF00" Offset="0.33" />
@@ -26,7 +26,7 @@
     </LinearGradientBrush>
 
     <!-- Swatch Button Style in ColorPicker -->
-    <Style x:Key="Zen.Style.ColorPicker.SwatchButton" TargetType="{x:Type Button}">
+    <Style x:Key="Vellum.Style.ColorPicker.SwatchButton" TargetType="{x:Type Button}">
         <Setter Property="Background" Value="Transparent" />
         <Setter Property="BorderThickness" Value="0" />
         <Setter Property="Padding" Value="0" />
@@ -40,7 +40,7 @@
                 <ControlTemplate TargetType="{x:Type Button}">
                     <Border x:Name="outerBorder"
                             Background="Transparent"
-                            BorderBrush="{StaticResource Zen.Brush.Border.Subtle}"
+                            BorderBrush="{StaticResource Vellum.Brush.Border.Subtle}"
                             BorderThickness="1"
                             CornerRadius="2"
                             Padding="1"
@@ -52,11 +52,11 @@
                     </Border>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="True">
-                            <Setter TargetName="outerBorder" Property="BorderBrush" Value="{StaticResource Zen.Brush.Border.Focus}" />
+                            <Setter TargetName="outerBorder" Property="BorderBrush" Value="{StaticResource Vellum.Brush.Border.Focus}" />
                             <Setter TargetName="outerBorder" Property="BorderThickness" Value="1.5" />
                         </Trigger>
                         <Trigger Property="IsPressed" Value="True">
-                            <Setter TargetName="outerBorder" Property="BorderBrush" Value="{StaticResource Zen.Brush.Primary.Pressed}" />
+                            <Setter TargetName="outerBorder" Property="BorderBrush" Value="{StaticResource Vellum.Brush.Primary.Pressed}" />
                         </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
@@ -65,11 +65,11 @@
     </Style>
 
     <!-- Spectrum Slider Track Template -->
-    <ControlTemplate x:Key="Zen.Template.ColorPicker.HueSlider" TargetType="{x:Type Slider}">
+    <ControlTemplate x:Key="Vellum.Template.ColorPicker.HueSlider" TargetType="{x:Type Slider}">
         <Grid VerticalAlignment="Center">
             <Border Height="10"
-                    Background="{StaticResource Zen.Brush.ColorPicker.HueSpectrum}"
-                    BorderBrush="{StaticResource Zen.Brush.Border.Subtle}"
+                    Background="{StaticResource Vellum.Brush.ColorPicker.HueSpectrum}"
+                    BorderBrush="{StaticResource Vellum.Brush.Border.Subtle}"
                     BorderThickness="1"
                     CornerRadius="2"
                     SnapsToDevicePixels="True" />
@@ -96,8 +96,8 @@
                     <Thumb Width="8" Height="14" Cursor="Hand">
                         <Thumb.Template>
                             <ControlTemplate TargetType="{x:Type Thumb}">
-                                <Border Background="{StaticResource Zen.Brush.Foreground.Primary}"
-                                        BorderBrush="{StaticResource Zen.Brush.Background.Canvas}"
+                                <Border Background="{StaticResource Vellum.Brush.Foreground.Primary}"
+                                        BorderBrush="{StaticResource Vellum.Brush.Background.Canvas}"
                                         BorderThickness="1"
                                         CornerRadius="1"
                                         SnapsToDevicePixels="True" />
@@ -110,12 +110,12 @@
     </ControlTemplate>
 
     <!-- ColorPicker DropDown ToggleButton Template -->
-    <ControlTemplate x:Key="Zen.Template.ColorPicker.ToggleButton" TargetType="{x:Type ToggleButton}">
+    <ControlTemplate x:Key="Vellum.Template.ColorPicker.ToggleButton" TargetType="{x:Type ToggleButton}">
         <Border x:Name="border"
                 Background="{TemplateBinding Background}"
                 BorderBrush="{TemplateBinding BorderBrush}"
                 BorderThickness="{TemplateBinding BorderThickness}"
-                CornerRadius="{StaticResource Zen.CornerRadius.Default}"
+                CornerRadius="{StaticResource Vellum.CornerRadius.Default}"
                 SnapsToDevicePixels="True">
             <Grid>
                 <Grid.ColumnDefinitions>
@@ -124,8 +124,8 @@
                 </Grid.ColumnDefinitions>
                 <Path x:Name="arrow"
                       Grid.Column="1"
-                      Data="{StaticResource Zen.Icon.Geometry.ChevronDown}"
-                      Fill="{StaticResource Zen.Brush.Foreground.Secondary}"
+                      Data="{StaticResource Vellum.Icon.Geometry.ChevronDown}"
+                      Fill="{StaticResource Vellum.Brush.Foreground.Secondary}"
                       Width="10"
                       Height="10"
                       Stretch="Uniform"
@@ -135,38 +135,38 @@
         </Border>
         <ControlTemplate.Triggers>
             <Trigger Property="IsMouseOver" Value="True">
-                <Setter TargetName="border" Property="Background" Value="{StaticResource Zen.Brush.Background.InputHover}" />
-                <Setter TargetName="border" Property="BorderBrush" Value="{StaticResource Zen.Brush.Border.Hover}" />
-                <Setter TargetName="arrow" Property="Fill" Value="{StaticResource Zen.Brush.Foreground.VibrantCyan}" />
+                <Setter TargetName="border" Property="Background" Value="{StaticResource Vellum.Brush.Background.InputHover}" />
+                <Setter TargetName="border" Property="BorderBrush" Value="{StaticResource Vellum.Brush.Border.Hover}" />
+                <Setter TargetName="arrow" Property="Fill" Value="{StaticResource Vellum.Brush.Foreground.VibrantCyan}" />
             </Trigger>
             <Trigger Property="IsChecked" Value="True">
-                <Setter TargetName="border" Property="BorderBrush" Value="{StaticResource Zen.Brush.Border.Focus}" />
-                <Setter TargetName="arrow" Property="Data" Value="{StaticResource Zen.Icon.Geometry.ChevronUp}" />
-                <Setter TargetName="arrow" Property="Fill" Value="{StaticResource Zen.Brush.Foreground.VibrantCyan}" />
+                <Setter TargetName="border" Property="BorderBrush" Value="{StaticResource Vellum.Brush.Border.Focus}" />
+                <Setter TargetName="arrow" Property="Data" Value="{StaticResource Vellum.Icon.Geometry.ChevronUp}" />
+                <Setter TargetName="arrow" Property="Fill" Value="{StaticResource Vellum.Brush.Foreground.VibrantCyan}" />
             </Trigger>
             <Trigger Property="IsEnabled" Value="False">
-                <Setter TargetName="border" Property="Background" Value="{StaticResource Zen.Brush.Background.Canvas}" />
-                <Setter TargetName="border" Property="BorderBrush" Value="{StaticResource Zen.Brush.Border.Subtle}" />
-                <Setter TargetName="arrow" Property="Fill" Value="{StaticResource Zen.Brush.Foreground.Disabled}" />
+                <Setter TargetName="border" Property="Background" Value="{StaticResource Vellum.Brush.Background.Canvas}" />
+                <Setter TargetName="border" Property="BorderBrush" Value="{StaticResource Vellum.Brush.Border.Subtle}" />
+                <Setter TargetName="arrow" Property="Fill" Value="{StaticResource Vellum.Brush.Foreground.Disabled}" />
             </Trigger>
         </ControlTemplate.Triggers>
     </ControlTemplate>
 
-    <!-- ZenColorPicker Style -->
-    <Style x:Key="Zen.Style.ZenColorPicker" TargetType="{x:Type controls:ZenColorPicker}">
-        <Setter Property="Background" Value="{StaticResource Zen.Brush.Background.Input}" />
-        <Setter Property="Foreground" Value="{StaticResource Zen.Brush.Foreground.Primary}" />
-        <Setter Property="BorderBrush" Value="{StaticResource Zen.Brush.Border.Default}" />
-        <Setter Property="BorderThickness" Value="{StaticResource Zen.Thickness.Border}" />
-        <Setter Property="CornerRadius" Value="{StaticResource Zen.CornerRadius.Default}" />
+    <!-- VellumColorPicker Style -->
+    <Style x:Key="Vellum.Style.VellumColorPicker" TargetType="{x:Type controls:VellumColorPicker}">
+        <Setter Property="Background" Value="{StaticResource Vellum.Brush.Background.Input}" />
+        <Setter Property="Foreground" Value="{StaticResource Vellum.Brush.Foreground.Primary}" />
+        <Setter Property="BorderBrush" Value="{StaticResource Vellum.Brush.Border.Default}" />
+        <Setter Property="BorderThickness" Value="{StaticResource Vellum.Thickness.Border}" />
+        <Setter Property="CornerRadius" Value="{StaticResource Vellum.CornerRadius.Default}" />
         <Setter Property="Padding" Value="6,4" />
-        <Setter Property="Height" Value="{StaticResource Zen.Height.Control.Default}" />
-        <Setter Property="FontFamily" Value="{StaticResource Zen.Font.Family}" />
-        <Setter Property="FontSize" Value="{StaticResource Zen.Font.Size.Body}" />
+        <Setter Property="Height" Value="{StaticResource Vellum.Height.Control.Default}" />
+        <Setter Property="FontFamily" Value="{StaticResource Vellum.Font.Family}" />
+        <Setter Property="FontSize" Value="{StaticResource Vellum.Font.Size.Body}" />
         <Setter Property="SnapsToDevicePixels" Value="True" />
         <Setter Property="Template">
             <Setter.Value>
-                <ControlTemplate TargetType="{x:Type controls:ZenColorPicker}">
+                <ControlTemplate TargetType="{x:Type controls:VellumColorPicker}">
                     <Grid>
                         <!-- ============================================= -->
                         <!-- DROPDOWN MODE TRIGGER BUTTON                  -->
@@ -179,7 +179,7 @@
                                           Focusable="True"
                                           IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}"
                                           ClickMode="Press"
-                                          Template="{StaticResource Zen.Template.ColorPicker.ToggleButton}"
+                                          Template="{StaticResource Vellum.Template.ColorPicker.ToggleButton}"
                                           Cursor="Hand"
                                           SnapsToDevicePixels="True" />
 
@@ -197,7 +197,7 @@
                                         Width="18"
                                         Height="18"
                                         Background="{Binding SelectedBrush, RelativeSource={RelativeSource TemplatedParent}}"
-                                        BorderBrush="{StaticResource Zen.Brush.Border.Default}"
+                                        BorderBrush="{StaticResource Vellum.Brush.Border.Default}"
                                         BorderThickness="1"
                                         CornerRadius="2"
                                         Margin="0,0,8,0"
@@ -208,8 +208,8 @@
                                 <TextBlock Grid.Column="1"
                                            Text="{Binding HexCode, RelativeSource={RelativeSource TemplatedParent}}"
                                            Foreground="{TemplateBinding Foreground}"
-                                           FontFamily="{StaticResource Zen.Font.Family.Mono}"
-                                           FontSize="{StaticResource Zen.Font.Size.Body}"
+                                           FontFamily="{StaticResource Vellum.Font.Family.Mono}"
+                                           FontSize="{StaticResource Vellum.Font.Size.Body}"
                                            VerticalAlignment="Center"
                                            SnapsToDevicePixels="True" />
                             </Grid>
@@ -228,10 +228,10 @@
                                Focusable="False">
                             <Border x:Name="PopupContainer"
                                     Width="260"
-                                    Background="{StaticResource Zen.Brush.Background.Popup}"
-                                    BorderBrush="{StaticResource Zen.Brush.Border.Default}"
-                                    BorderThickness="{StaticResource Zen.Thickness.Border}"
-                                    CornerRadius="{StaticResource Zen.CornerRadius.Default}"
+                                    Background="{StaticResource Vellum.Brush.Background.Popup}"
+                                    BorderBrush="{StaticResource Vellum.Brush.Border.Default}"
+                                    BorderThickness="{StaticResource Vellum.Thickness.Border}"
+                                    CornerRadius="{StaticResource Vellum.CornerRadius.Default}"
                                     Padding="10"
                                     Margin="0,2,0,4"
                                     SnapsToDevicePixels="True">
@@ -247,7 +247,7 @@
                                         <Border Grid.Column="0"
                                                 Height="28"
                                                 Background="{Binding SelectedBrush, RelativeSource={RelativeSource TemplatedParent}}"
-                                                BorderBrush="{StaticResource Zen.Brush.Border.Default}"
+                                                BorderBrush="{StaticResource Vellum.Brush.Border.Default}"
                                                 BorderThickness="1"
                                                 CornerRadius="2"
                                                 SnapsToDevicePixels="True" />
@@ -255,8 +255,8 @@
                                         <!-- Hex Code Box -->
                                         <TextBox Grid.Column="1"
                                                  Text="{Binding HexCode, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, RelativeSource={RelativeSource TemplatedParent}}"
-                                                 FontFamily="{StaticResource Zen.Font.Family.Mono}"
-                                                 FontSize="{StaticResource Zen.Font.Size.Body}"
+                                                 FontFamily="{StaticResource Vellum.Font.Family.Mono}"
+                                                 FontSize="{StaticResource Vellum.Font.Size.Body}"
                                                  Margin="6,0,0,0"
                                                  Height="28"
                                                  VerticalContentAlignment="Center"
@@ -267,24 +267,24 @@
                                     <!-- Hue Slider -->
                                     <StackPanel Visibility="{Binding ShowSliders, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource BoolToVisConverter}}" Margin="0,0,0,6">
                                         <Grid Margin="0,0,0,2">
-                                            <TextBlock Text="Hue" Style="{StaticResource Zen.Style.TextBlock.Caption}" FontSize="{StaticResource Zen.Font.Size.Micro}" />
+                                            <TextBlock Text="Hue" Style="{StaticResource Vellum.Style.TextBlock.Caption}" FontSize="{StaticResource Vellum.Font.Size.Micro}" />
                                             <TextBlock Text="{Binding Hue, RelativeSource={RelativeSource TemplatedParent}, StringFormat='{}{0:F0}°'}"
-                                                       Style="{StaticResource Zen.Style.TextBlock.Secondary}"
-                                                       FontSize="{StaticResource Zen.Font.Size.Micro}"
+                                                       Style="{StaticResource Vellum.Style.TextBlock.Secondary}"
+                                                       FontSize="{StaticResource Vellum.Font.Size.Micro}"
                                                        HorizontalAlignment="Right" />
                                         </Grid>
                                         <Slider Minimum="0"
                                                 Maximum="360"
                                                 Value="{Binding Hue, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}"
-                                                Template="{StaticResource Zen.Template.ColorPicker.HueSlider}"
+                                                Template="{StaticResource Vellum.Template.ColorPicker.HueSlider}"
                                                 Margin="0,0,0,6" />
 
                                         <!-- Saturation Slider -->
                                         <Grid Margin="0,0,0,2">
-                                            <TextBlock Text="Saturation" Style="{StaticResource Zen.Style.TextBlock.Caption}" FontSize="{StaticResource Zen.Font.Size.Micro}" />
+                                            <TextBlock Text="Saturation" Style="{StaticResource Vellum.Style.TextBlock.Caption}" FontSize="{StaticResource Vellum.Font.Size.Micro}" />
                                             <TextBlock Text="{Binding Saturation, RelativeSource={RelativeSource TemplatedParent}, StringFormat='{}{0:F0}%'}"
-                                                       Style="{StaticResource Zen.Style.TextBlock.Secondary}"
-                                                       FontSize="{StaticResource Zen.Font.Size.Micro}"
+                                                       Style="{StaticResource Vellum.Style.TextBlock.Secondary}"
+                                                       FontSize="{StaticResource Vellum.Font.Size.Micro}"
                                                        HorizontalAlignment="Right" />
                                         </Grid>
                                         <Slider Minimum="0"
@@ -295,10 +295,10 @@
 
                                         <!-- Brightness Slider -->
                                         <Grid Margin="0,0,0,2">
-                                            <TextBlock Text="Brightness" Style="{StaticResource Zen.Style.TextBlock.Caption}" FontSize="{StaticResource Zen.Font.Size.Micro}" />
+                                            <TextBlock Text="Brightness" Style="{StaticResource Vellum.Style.TextBlock.Caption}" FontSize="{StaticResource Vellum.Font.Size.Micro}" />
                                             <TextBlock Text="{Binding Brightness, RelativeSource={RelativeSource TemplatedParent}, StringFormat='{}{0:F0}%'}"
-                                                       Style="{StaticResource Zen.Style.TextBlock.Secondary}"
-                                                       FontSize="{StaticResource Zen.Font.Size.Micro}"
+                                                       Style="{StaticResource Vellum.Style.TextBlock.Secondary}"
+                                                       FontSize="{StaticResource Vellum.Font.Size.Micro}"
                                                        HorizontalAlignment="Right" />
                                         </Grid>
                                         <Slider Minimum="0"
@@ -309,10 +309,10 @@
 
                                         <!-- Alpha Slider -->
                                         <Grid Margin="0,0,0,2" Visibility="{Binding ShowAlpha, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource BoolToVisConverter}}">
-                                            <TextBlock Text="Opacity / Alpha" Style="{StaticResource Zen.Style.TextBlock.Caption}" FontSize="{StaticResource Zen.Font.Size.Micro}" />
+                                            <TextBlock Text="Opacity / Alpha" Style="{StaticResource Vellum.Style.TextBlock.Caption}" FontSize="{StaticResource Vellum.Font.Size.Micro}" />
                                             <TextBlock Text="{Binding A, RelativeSource={RelativeSource TemplatedParent}}"
-                                                       Style="{StaticResource Zen.Style.TextBlock.Secondary}"
-                                                       FontSize="{StaticResource Zen.Font.Size.Micro}"
+                                                       Style="{StaticResource Vellum.Style.TextBlock.Secondary}"
+                                                       FontSize="{StaticResource Vellum.Font.Size.Micro}"
                                                        HorizontalAlignment="Right" />
                                         </Grid>
                                         <Slider Minimum="0"
@@ -326,8 +326,8 @@
                                     <!-- Palette Swatches Section -->
                                     <StackPanel Visibility="{Binding ShowPalette, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource BoolToVisConverter}}">
                                         <TextBlock Text="Palette Swatches"
-                                                   Style="{StaticResource Zen.Style.TextBlock.Caption}"
-                                                   FontSize="{StaticResource Zen.Font.Size.Micro}"
+                                                   Style="{StaticResource Vellum.Style.TextBlock.Caption}"
+                                                   FontSize="{StaticResource Vellum.Font.Size.Micro}"
                                                    Margin="0,2,0,4" />
                                         <ItemsControl ItemsSource="{Binding PaletteColors, RelativeSource={RelativeSource TemplatedParent}}">
                                             <ItemsControl.ItemsPanel>
@@ -337,8 +337,8 @@
                                             </ItemsControl.ItemsPanel>
                                             <ItemsControl.ItemTemplate>
                                                 <DataTemplate>
-                                                    <Button Style="{StaticResource Zen.Style.ColorPicker.SwatchButton}"
-                                                            Command="{Binding SelectColorCommand, RelativeSource={RelativeSource AncestorType=controls:ZenColorPicker}}"
+                                                    <Button Style="{StaticResource Vellum.Style.ColorPicker.SwatchButton}"
+                                                            Command="{Binding SelectColorCommand, RelativeSource={RelativeSource AncestorType=controls:VellumColorPicker}}"
                                                             CommandParameter="{Binding}"
                                                             ToolTip="{Binding Converter={StaticResource ColorToHexConverter}}" />
                                                 </DataTemplate>
@@ -356,7 +356,7 @@
                                 Background="{TemplateBinding Background}"
                                 BorderBrush="{TemplateBinding BorderBrush}"
                                 BorderThickness="{TemplateBinding BorderThickness}"
-                                CornerRadius="{StaticResource Zen.CornerRadius.Default}"
+                                CornerRadius="{StaticResource Vellum.CornerRadius.Default}"
                                 Padding="10"
                                 Visibility="Collapsed"
                                 SnapsToDevicePixels="True">
@@ -372,7 +372,7 @@
                                     <Border Grid.Column="0"
                                             Height="28"
                                             Background="{Binding SelectedBrush, RelativeSource={RelativeSource TemplatedParent}}"
-                                            BorderBrush="{StaticResource Zen.Brush.Border.Default}"
+                                            BorderBrush="{StaticResource Vellum.Brush.Border.Default}"
                                             BorderThickness="1"
                                             CornerRadius="2"
                                             SnapsToDevicePixels="True" />
@@ -380,8 +380,8 @@
                                     <!-- Hex Code Box -->
                                     <TextBox Grid.Column="1"
                                              Text="{Binding HexCode, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, RelativeSource={RelativeSource TemplatedParent}}"
-                                             FontFamily="{StaticResource Zen.Font.Family.Mono}"
-                                             FontSize="{StaticResource Zen.Font.Size.Body}"
+                                             FontFamily="{StaticResource Vellum.Font.Family.Mono}"
+                                             FontSize="{StaticResource Vellum.Font.Size.Body}"
                                              Margin="6,0,0,0"
                                              Height="28"
                                              VerticalContentAlignment="Center"
@@ -392,24 +392,24 @@
                                 <!-- Hue Slider -->
                                 <StackPanel Visibility="{Binding ShowSliders, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource BoolToVisConverter}}" Margin="0,0,0,6">
                                     <Grid Margin="0,0,0,2">
-                                        <TextBlock Text="Hue" Style="{StaticResource Zen.Style.TextBlock.Caption}" FontSize="{StaticResource Zen.Font.Size.Micro}" />
+                                        <TextBlock Text="Hue" Style="{StaticResource Vellum.Style.TextBlock.Caption}" FontSize="{StaticResource Vellum.Font.Size.Micro}" />
                                         <TextBlock Text="{Binding Hue, RelativeSource={RelativeSource TemplatedParent}, StringFormat='{}{0:F0}°'}"
-                                                   Style="{StaticResource Zen.Style.TextBlock.Secondary}"
-                                                   FontSize="{StaticResource Zen.Font.Size.Micro}"
+                                                   Style="{StaticResource Vellum.Style.TextBlock.Secondary}"
+                                                   FontSize="{StaticResource Vellum.Font.Size.Micro}"
                                                    HorizontalAlignment="Right" />
                                     </Grid>
                                     <Slider Minimum="0"
                                             Maximum="360"
                                             Value="{Binding Hue, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}"
-                                            Template="{StaticResource Zen.Template.ColorPicker.HueSlider}"
+                                            Template="{StaticResource Vellum.Template.ColorPicker.HueSlider}"
                                             Margin="0,0,0,6" />
 
                                     <!-- Saturation Slider -->
                                     <Grid Margin="0,0,0,2">
-                                        <TextBlock Text="Saturation" Style="{StaticResource Zen.Style.TextBlock.Caption}" FontSize="{StaticResource Zen.Font.Size.Micro}" />
+                                        <TextBlock Text="Saturation" Style="{StaticResource Vellum.Style.TextBlock.Caption}" FontSize="{StaticResource Vellum.Font.Size.Micro}" />
                                         <TextBlock Text="{Binding Saturation, RelativeSource={RelativeSource TemplatedParent}, StringFormat='{}{0:F0}%'}"
-                                                   Style="{StaticResource Zen.Style.TextBlock.Secondary}"
-                                                   FontSize="{StaticResource Zen.Font.Size.Micro}"
+                                                   Style="{StaticResource Vellum.Style.TextBlock.Secondary}"
+                                                   FontSize="{StaticResource Vellum.Font.Size.Micro}"
                                                    HorizontalAlignment="Right" />
                                     </Grid>
                                     <Slider Minimum="0"
@@ -420,10 +420,10 @@
 
                                     <!-- Brightness Slider -->
                                     <Grid Margin="0,0,0,2">
-                                        <TextBlock Text="Brightness" Style="{StaticResource Zen.Style.TextBlock.Caption}" FontSize="{StaticResource Zen.Font.Size.Micro}" />
+                                        <TextBlock Text="Brightness" Style="{StaticResource Vellum.Style.TextBlock.Caption}" FontSize="{StaticResource Vellum.Font.Size.Micro}" />
                                         <TextBlock Text="{Binding Brightness, RelativeSource={RelativeSource TemplatedParent}, StringFormat='{}{0:F0}%'}"
-                                                   Style="{StaticResource Zen.Style.TextBlock.Secondary}"
-                                                   FontSize="{StaticResource Zen.Font.Size.Micro}"
+                                                   Style="{StaticResource Vellum.Style.TextBlock.Secondary}"
+                                                   FontSize="{StaticResource Vellum.Font.Size.Micro}"
                                                    HorizontalAlignment="Right" />
                                     </Grid>
                                     <Slider Minimum="0"
@@ -434,10 +434,10 @@
 
                                     <!-- Alpha Slider -->
                                     <Grid Margin="0,0,0,2" Visibility="{Binding ShowAlpha, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource BoolToVisConverter}}">
-                                        <TextBlock Text="Opacity / Alpha" Style="{StaticResource Zen.Style.TextBlock.Caption}" FontSize="{StaticResource Zen.Font.Size.Micro}" />
+                                        <TextBlock Text="Opacity / Alpha" Style="{StaticResource Vellum.Style.TextBlock.Caption}" FontSize="{StaticResource Vellum.Font.Size.Micro}" />
                                         <TextBlock Text="{Binding A, RelativeSource={RelativeSource TemplatedParent}}"
-                                                   Style="{StaticResource Zen.Style.TextBlock.Secondary}"
-                                                   FontSize="{StaticResource Zen.Font.Size.Micro}"
+                                                   Style="{StaticResource Vellum.Style.TextBlock.Secondary}"
+                                                   FontSize="{StaticResource Vellum.Font.Size.Micro}"
                                                    HorizontalAlignment="Right" />
                                     </Grid>
                                     <Slider Minimum="0"
@@ -451,8 +451,8 @@
                                 <!-- Palette Swatches Section -->
                                 <StackPanel Visibility="{Binding ShowPalette, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource BoolToVisConverter}}">
                                     <TextBlock Text="Palette Swatches"
-                                               Style="{StaticResource Zen.Style.TextBlock.Caption}"
-                                               FontSize="{StaticResource Zen.Font.Size.Micro}"
+                                               Style="{StaticResource Vellum.Style.TextBlock.Caption}"
+                                               FontSize="{StaticResource Vellum.Font.Size.Micro}"
                                                Margin="0,2,0,4" />
                                     <ItemsControl ItemsSource="{Binding PaletteColors, RelativeSource={RelativeSource TemplatedParent}}">
                                         <ItemsControl.ItemsPanel>
@@ -462,8 +462,8 @@
                                         </ItemsControl.ItemsPanel>
                                         <ItemsControl.ItemTemplate>
                                             <DataTemplate>
-                                                <Button Style="{StaticResource Zen.Style.ColorPicker.SwatchButton}"
-                                                        Command="{Binding SelectColorCommand, RelativeSource={RelativeSource AncestorType=controls:ZenColorPicker}}"
+                                                <Button Style="{StaticResource Vellum.Style.ColorPicker.SwatchButton}"
+                                                        Command="{Binding SelectColorCommand, RelativeSource={RelativeSource AncestorType=controls:VellumColorPicker}}"
                                                         CommandParameter="{Binding}"
                                                         ToolTip="{Binding Converter={StaticResource ColorToHexConverter}}" />
                                             </DataTemplate>
@@ -480,7 +480,7 @@
                                 Background="{TemplateBinding Background}"
                                 BorderBrush="{TemplateBinding BorderBrush}"
                                 BorderThickness="{TemplateBinding BorderThickness}"
-                                CornerRadius="{StaticResource Zen.CornerRadius.Default}"
+                                CornerRadius="{StaticResource Vellum.CornerRadius.Default}"
                                 Padding="4"
                                 Visibility="Collapsed"
                                 SnapsToDevicePixels="True">
@@ -492,8 +492,8 @@
                                 </ItemsControl.ItemsPanel>
                                 <ItemsControl.ItemTemplate>
                                     <DataTemplate>
-                                        <Button Style="{StaticResource Zen.Style.ColorPicker.SwatchButton}"
-                                                Command="{Binding SelectColorCommand, RelativeSource={RelativeSource AncestorType=controls:ZenColorPicker}}"
+                                        <Button Style="{StaticResource Vellum.Style.ColorPicker.SwatchButton}"
+                                                Command="{Binding SelectColorCommand, RelativeSource={RelativeSource AncestorType=controls:VellumColorPicker}}"
                                                 CommandParameter="{Binding}"
                                                 ToolTip="{Binding Converter={StaticResource ColorToHexConverter}}" />
                                     </DataTemplate>
@@ -520,6 +520,6 @@
         </Setter>
     </Style>
 
-    <Style TargetType="{x:Type controls:ZenColorPicker}" BasedOn="{StaticResource Zen.Style.ZenColorPicker}" />
+    <Style TargetType="{x:Type controls:VellumColorPicker}" BasedOn="{StaticResource Vellum.Style.VellumColorPicker}" />
 
 </ResourceDictionary>

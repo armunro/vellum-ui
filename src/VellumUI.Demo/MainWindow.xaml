@@ -1,4 +1,4 @@
-﻿<controls:ZenWindow x:Class="VellumUI.Demo.MainWindow"
+﻿<controls:VellumWindow x:Class="VellumUI.Demo.MainWindow"
                     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                     xmlns:controls="clr-namespace:VellumUI.Controls;assembly=VellumUI"
@@ -6,22 +6,22 @@
                     xmlns:viewmodels="clr-namespace:VellumUI.Demo.ViewModels"
                     xmlns:views="clr-namespace:VellumUI.Demo.Views"
                     Title="VellumUI Studio - Demonstration App"
-                    WindowIcon="{StaticResource Zen.Icon.Geometry.Layers}"
+                    WindowIcon="{StaticResource Vellum.Icon.Geometry.Layers}"
                     Width="1180" Height="740"
                     MinWidth="920" MinHeight="600"
                     WindowStartupLocation="CenterScreen">
 
-    <controls:ZenWindow.Resources>
+    <controls:VellumWindow.Resources>
         <converters:BoolToVisibilityConverter x:Key="BoolToVisConverter" />
         <converters:BoolToVisibilityConverter x:Key="InverseBoolToVisConverter" Invert="True" />
-    </controls:ZenWindow.Resources>
+    </controls:VellumWindow.Resources>
 
-    <controls:ZenWindow.DataContext>
+    <controls:VellumWindow.DataContext>
         <viewmodels:MainViewModel />
-    </controls:ZenWindow.DataContext>
+    </controls:VellumWindow.DataContext>
 
     <!-- Custom TitleBar Content (Integrated Top Menu & Quick Actions) -->
-    <controls:ZenWindow.TitleBarContent>
+    <controls:VellumWindow.TitleBarContent>
         <Grid Margin="12,0,0,0">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="Auto" />
@@ -76,15 +76,15 @@
                         Orientation="Horizontal"
                         VerticalAlignment="Center"
                         Margin="0,0,12,0">
-                <controls:ZenSearchBox Text="{Binding SearchQuery, UpdateSourceTrigger=PropertyChanged}" Placeholder="Search VellumUI..." Width="160" Height="22" Margin="0,0,8,0" />
-                <controls:ZenBadge Content="PRO" Variant="Primary" VerticalAlignment="Center" Margin="0,0,8,0" />
-                <controls:ZenStatusIndicator Status="Online" IsPulsing="True" VerticalAlignment="Center" />
+                <controls:VellumSearchBox Text="{Binding SearchQuery, UpdateSourceTrigger=PropertyChanged}" Placeholder="Search VellumUI..." Width="160" Height="22" Margin="0,0,8,0" />
+                <controls:VellumBadge Content="PRO" Variant="Primary" VerticalAlignment="Center" Margin="0,0,8,0" />
+                <controls:VellumStatusIndicator Status="Online" IsPulsing="True" VerticalAlignment="Center" />
             </StackPanel>
         </Grid>
-    </controls:ZenWindow.TitleBarContent>
+    </controls:VellumWindow.TitleBarContent>
 
     <!-- Main Window Layout -->
-    <Grid Background="{StaticResource Zen.Brush.Background.Canvas}">
+    <Grid Background="{StaticResource Vellum.Brush.Background.Canvas}">
         <Grid.RowDefinitions>
             <RowDefinition Height="*" />
             <RowDefinition Height="Auto" />
@@ -95,13 +95,13 @@
         </Grid.ColumnDefinitions>
 
         <!-- Left Navigation Sidebar -->
-        <controls:ZenLeftNav Grid.Row="0" Grid.Column="0"
+        <controls:VellumLeftNav Grid.Row="0" Grid.Column="0"
                              IsCompact="{Binding IsSidebarCompact}"
                              CompactWidth="48" ExpandedWidth="210">
             <!-- Sidebar Header -->
-            <controls:ZenLeftNav.Header>
-                <Border Background="{StaticResource Zen.Brush.Background.Header}"
-                        BorderBrush="{StaticResource Zen.Brush.Border.Subtle}"
+            <controls:VellumLeftNav.Header>
+                <Border Background="{StaticResource Vellum.Brush.Background.Header}"
+                        BorderBrush="{StaticResource Vellum.Brush.Border.Subtle}"
                         BorderThickness="0,0,0,1"
                         Padding="8,6">
                     <Grid>
@@ -110,8 +110,8 @@
                                     Orientation="Horizontal"
                                     VerticalAlignment="Center"
                                     Visibility="{Binding IsSidebarCompact, Converter={StaticResource InverseBoolToVisConverter}}">
-                            <Path Data="{StaticResource Zen.Icon.Geometry.Layers}" Width="15" Height="15" Fill="{StaticResource Zen.Brush.Foreground.VibrantCyan}" Stretch="Uniform" Margin="0,0,6,0" />
-                            <TextBlock Text="ZEN UI" FontWeight="Bold" Foreground="{StaticResource Zen.Brush.Foreground.Primary}" VerticalAlignment="Center" />
+                            <Path Data="{StaticResource Vellum.Icon.Geometry.Layers}" Width="15" Height="15" Fill="{StaticResource Vellum.Brush.Foreground.VibrantCyan}" Stretch="Uniform" Margin="0,0,6,0" />
+                            <TextBlock Text="VELLUM UI" FontWeight="Bold" Foreground="{StaticResource Vellum.Brush.Foreground.Primary}" VerticalAlignment="Center" />
                         </StackPanel>
 
                         <!-- Collapse Toggle Button (centered when compact, right-aligned when expanded) -->
@@ -119,7 +119,7 @@
                                 Width="22" Height="22"
                                 ToolTip="Toggle Sidebar (Ctrl+B)">
                             <Button.Style>
-                                <Style TargetType="Button" BasedOn="{StaticResource Zen.Style.Button.Icon}">
+                                <Style TargetType="Button" BasedOn="{StaticResource Vellum.Style.Button.Icon}">
                                     <Setter Property="HorizontalAlignment" Value="Right" />
                                     <Style.Triggers>
                                         <DataTrigger Binding="{Binding IsSidebarCompact}" Value="True">
@@ -128,65 +128,65 @@
                                     </Style.Triggers>
                                 </Style>
                             </Button.Style>
-                            <Path Data="{StaticResource Zen.Icon.Geometry.Menu}" Width="12" Height="12" Fill="{StaticResource Zen.Brush.Foreground.Secondary}" Stretch="Uniform" />
+                            <Path Data="{StaticResource Vellum.Icon.Geometry.Menu}" Width="12" Height="12" Fill="{StaticResource Vellum.Brush.Foreground.Secondary}" Stretch="Uniform" />
                         </Button>
                     </Grid>
                 </Border>
-            </controls:ZenLeftNav.Header>
+            </controls:VellumLeftNav.Header>
 
             <!-- Nav Items -->
-            <controls:ZenNavSection Header="OVERVIEW" Margin="0,6,0,4" />
-            <controls:ZenNavItem Header="Dashboard"
-                                 Icon="{StaticResource Zen.Icon.Geometry.Dashboard}"
+            <controls:VellumNavSection Header="OVERVIEW" Margin="0,6,0,4" />
+            <controls:VellumNavItem Header="Dashboard"
+                                 Icon="{StaticResource Vellum.Icon.Geometry.Dashboard}"
                                  IsSelected="True"
                                  Command="{Binding NavigateCommand}"
                                  CommandParameter="Dashboard"
                                  Badge="Live" BadgeVariant="Success" />
 
-            <controls:ZenNavSection Header="CONTROLS &amp; INPUTS" />
-            <controls:ZenNavItem Header="Buttons &amp; Actions"
-                                 Icon="{StaticResource Zen.Icon.Geometry.Sparkles}"
+            <controls:VellumNavSection Header="CONTROLS &amp; INPUTS" />
+            <controls:VellumNavItem Header="Buttons &amp; Actions"
+                                 Icon="{StaticResource Vellum.Icon.Geometry.Sparkles}"
                                  Command="{Binding NavigateCommand}"
                                  CommandParameter="Buttons"
                                  Badge="8" BadgeVariant="Primary" />
-            <controls:ZenNavItem Header="Form Inputs"
-                                 Icon="{StaticResource Zen.Icon.Geometry.Controls}"
+            <controls:VellumNavItem Header="Form Inputs"
+                                 Icon="{StaticResource Vellum.Icon.Geometry.Controls}"
                                  Command="{Binding NavigateCommand}"
                                  CommandParameter="Inputs" />
 
-            <controls:ZenNavSection Header="DATA &amp; LAYOUT" />
-            <controls:ZenNavItem Header="Data Tables &amp; Trees"
-                                 Icon="{StaticResource Zen.Icon.Geometry.Table}"
+            <controls:VellumNavSection Header="DATA &amp; LAYOUT" />
+            <controls:VellumNavItem Header="Data Tables &amp; Trees"
+                                 Icon="{StaticResource Vellum.Icon.Geometry.Table}"
                                  Command="{Binding NavigateCommand}"
                                  CommandParameter="DataTables" />
-            <controls:ZenNavItem Header="Navigation &amp; Menus"
-                                 Icon="{StaticResource Zen.Icon.Geometry.Navigation}"
+            <controls:VellumNavItem Header="Navigation &amp; Menus"
+                                 Icon="{StaticResource Vellum.Icon.Geometry.Navigation}"
                                  Command="{Binding NavigateCommand}"
                                  CommandParameter="NavigationDemo"
                                  Badge="Top+Left" BadgeVariant="Secondary" />
-            <controls:ZenNavItem Header="Cards &amp; Containers"
-                                 Icon="{StaticResource Zen.Icon.Geometry.Folder}"
+            <controls:VellumNavItem Header="Cards &amp; Containers"
+                                 Icon="{StaticResource Vellum.Icon.Geometry.Folder}"
                                  Command="{Binding NavigateCommand}"
                                  CommandParameter="CardsContainers" />
 
-            <controls:ZenNavSection Header="SAMPLE APPLICATIONS" />
-            <controls:ZenNavItem Header="Email Client"
-                                 Icon="{StaticResource Zen.Icon.Geometry.Mail}"
+            <controls:VellumNavSection Header="SAMPLE APPLICATIONS" />
+            <controls:VellumNavItem Header="Email Client"
+                                 Icon="{StaticResource Vellum.Icon.Geometry.Mail}"
                                  Command="{Binding NavigateCommand}"
                                  CommandParameter="EmailClient"
                                  Badge="New" BadgeVariant="Primary" />
 
-            <controls:ZenNavSection Header="DESIGN SYSTEM" />
-            <controls:ZenNavItem Header="Colors &amp; Density"
-                                 Icon="{StaticResource Zen.Icon.Geometry.Palette}"
+            <controls:VellumNavSection Header="DESIGN SYSTEM" />
+            <controls:VellumNavItem Header="Colors &amp; Density"
+                                 Icon="{StaticResource Vellum.Icon.Geometry.Palette}"
                                  Command="{Binding NavigateCommand}"
                                  CommandParameter="DesignSystem"
                                  Badge="Dark" BadgeVariant="Primary" />
 
             <!-- Sidebar Footer -->
-            <controls:ZenLeftNav.Footer>
-                <Border Background="{StaticResource Zen.Brush.Background.Header}"
-                        BorderBrush="{StaticResource Zen.Brush.Border.Subtle}"
+            <controls:VellumLeftNav.Footer>
+                <Border Background="{StaticResource Vellum.Brush.Background.Header}"
+                        BorderBrush="{StaticResource Vellum.Brush.Border.Subtle}"
                         BorderThickness="0,1,0,0"
                         Padding="6,6">
                     <Grid>
@@ -195,9 +195,9 @@
                             <ColumnDefinition Width="*" />
                             <ColumnDefinition Width="Auto" />
                         </Grid.ColumnDefinitions>
-                        <controls:ZenStatusIndicator Grid.Column="0" Status="Online" IsPulsing="True" VerticalAlignment="Center" ToolTip="Online - Andrew Munro">
-                            <controls:ZenStatusIndicator.Style>
-                                <Style TargetType="{x:Type controls:ZenStatusIndicator}">
+                        <controls:VellumStatusIndicator Grid.Column="0" Status="Online" IsPulsing="True" VerticalAlignment="Center" ToolTip="Online - Andrew Munro">
+                            <controls:VellumStatusIndicator.Style>
+                                <Style TargetType="{x:Type controls:VellumStatusIndicator}">
                                     <Setter Property="Margin" Value="2,0,6,0" />
                                     <Setter Property="HorizontalAlignment" Value="Left" />
                                     <Style.Triggers>
@@ -207,24 +207,24 @@
                                         </DataTrigger>
                                     </Style.Triggers>
                                 </Style>
-                            </controls:ZenStatusIndicator.Style>
-                        </controls:ZenStatusIndicator>
+                            </controls:VellumStatusIndicator.Style>
+                        </controls:VellumStatusIndicator>
                         <StackPanel Grid.Column="1" VerticalAlignment="Center"
                                     Visibility="{Binding IsSidebarCompact, Converter={StaticResource InverseBoolToVisConverter}}">
-                            <TextBlock Text="Andrew Munro" FontSize="{StaticResource Zen.Font.Size.Caption}" FontWeight="Medium" Foreground="{StaticResource Zen.Brush.Foreground.Primary}" />
-                            <TextBlock Text="Lead Developer" FontSize="{StaticResource Zen.Font.Size.Micro}" Foreground="{StaticResource Zen.Brush.Foreground.Muted}" />
+                            <TextBlock Text="Andrew Munro" FontSize="{StaticResource Vellum.Font.Size.Caption}" FontWeight="Medium" Foreground="{StaticResource Vellum.Brush.Foreground.Primary}" />
+                            <TextBlock Text="Lead Developer" FontSize="{StaticResource Vellum.Font.Size.Micro}" Foreground="{StaticResource Vellum.Brush.Foreground.Muted}" />
                         </StackPanel>
-                        <Button Grid.Column="2" Style="{StaticResource Zen.Style.Button.Icon}" Width="20" Height="20" ToolTip="Settings"
+                        <Button Grid.Column="2" Style="{StaticResource Vellum.Style.Button.Icon}" Width="20" Height="20" ToolTip="Settings"
                                 Visibility="{Binding IsSidebarCompact, Converter={StaticResource InverseBoolToVisConverter}}">
-                            <Path Data="{StaticResource Zen.Icon.Geometry.Settings}" Width="11" Height="11" Fill="{StaticResource Zen.Brush.Foreground.Muted}" Stretch="Uniform" />
+                            <Path Data="{StaticResource Vellum.Icon.Geometry.Settings}" Width="11" Height="11" Fill="{StaticResource Vellum.Brush.Foreground.Muted}" Stretch="Uniform" />
                         </Button>
                     </Grid>
                 </Border>
-            </controls:ZenLeftNav.Footer>
-        </controls:ZenLeftNav>
+            </controls:VellumLeftNav.Footer>
+        </controls:VellumLeftNav>
 
         <!-- Main Body Area with Views Switcher -->
-        <Border Grid.Row="0" Grid.Column="1" Background="{StaticResource Zen.Brush.Background.App}" Margin="0">
+        <Border Grid.Row="0" Grid.Column="1" Background="{StaticResource Vellum.Brush.Background.App}" Margin="0">
             <Grid>
                 <!-- Dashboard View -->
                 <views:DashboardView>
@@ -342,8 +342,8 @@
 
         <!-- Bottom High-Density Status Bar -->
         <Border Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2"
-                Background="{StaticResource Zen.Brush.Background.Canvas}"
-                BorderBrush="{StaticResource Zen.Brush.Border.Subtle}"
+                Background="{StaticResource Vellum.Brush.Background.Canvas}"
+                BorderBrush="{StaticResource Vellum.Brush.Border.Subtle}"
                 BorderThickness="0,1,0,0"
                 Height="24"
                 Padding="8,0">
@@ -357,27 +357,27 @@
 
                 <!-- Status Message -->
                 <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
-                    <controls:ZenStatusIndicator Status="Online" Margin="0,0,6,0" VerticalAlignment="Center" />
-                    <TextBlock Text="{Binding StatusMessage}" Style="{StaticResource Zen.Style.TextBlock.Caption}" VerticalAlignment="Center" />
+                    <controls:VellumStatusIndicator Status="Online" Margin="0,0,6,0" VerticalAlignment="Center" />
+                    <TextBlock Text="{Binding StatusMessage}" Style="{StaticResource Vellum.Style.TextBlock.Caption}" VerticalAlignment="Center" />
                 </StackPanel>
 
                 <!-- Active Section -->
                 <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center" Margin="12,0">
-                    <TextBlock Text="View: " Style="{StaticResource Zen.Style.TextBlock.Muted}" VerticalAlignment="Center" />
-                    <TextBlock Text="{Binding SelectedSection}" Foreground="{StaticResource Zen.Brush.Foreground.VibrantCyan}" FontSize="{StaticResource Zen.Font.Size.Caption}" FontWeight="Medium" VerticalAlignment="Center" />
+                    <TextBlock Text="View: " Style="{StaticResource Vellum.Style.TextBlock.Muted}" VerticalAlignment="Center" />
+                    <TextBlock Text="{Binding SelectedSection}" Foreground="{StaticResource Vellum.Brush.Foreground.VibrantCyan}" FontSize="{StaticResource Vellum.Font.Size.Caption}" FontWeight="Medium" VerticalAlignment="Center" />
                 </StackPanel>
 
                 <!-- Density Spec Marker -->
                 <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center" Margin="12,0">
-                    <TextBlock Text="Density: " Style="{StaticResource Zen.Style.TextBlock.Muted}" VerticalAlignment="Center" />
-                    <TextBlock Text="High Density (Minimal 2px Radius / Minimal Margins)" Foreground="{StaticResource Zen.Brush.Foreground.VibrantGreen}" FontSize="{StaticResource Zen.Font.Size.Caption}" VerticalAlignment="Center" />
+                    <TextBlock Text="Density: " Style="{StaticResource Vellum.Style.TextBlock.Muted}" VerticalAlignment="Center" />
+                    <TextBlock Text="High Density (Minimal 2px Radius / Minimal Margins)" Foreground="{StaticResource Vellum.Brush.Foreground.VibrantGreen}" FontSize="{StaticResource Vellum.Font.Size.Caption}" VerticalAlignment="Center" />
                 </StackPanel>
 
                 <!-- Version / Target -->
                 <StackPanel Grid.Column="3" Orientation="Horizontal" VerticalAlignment="Center">
-                    <controls:ZenBadge Content=".NET 8.0 WPF" Variant="Muted" />
+                    <controls:VellumBadge Content=".NET 8.0 WPF" Variant="Muted" />
                 </StackPanel>
             </Grid>
         </Border>
     </Grid>
-</controls:ZenWindow>
+</controls:VellumWindow>

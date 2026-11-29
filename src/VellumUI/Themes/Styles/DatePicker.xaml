@@ -15,11 +15,11 @@
     <converters:BoolToVisibilityConverter x:Key="BoolToVisConverter" />
 
     <!-- ================================================================= -->
-    <!-- ZEN UI CALENDAR & DATEPICKER STYLES                               -->
+    <!-- VELLUM UI CALENDAR & DATEPICKER STYLES                               -->
     <!-- ================================================================= -->
 
     <!-- Calendar Navigation Header Buttons -->
-    <Style x:Key="Zen.Style.Calendar.NavButton" TargetType="{x:Type Button}">
+    <Style x:Key="Vellum.Style.Calendar.NavButton" TargetType="{x:Type Button}">
         <Setter Property="Background" Value="Transparent" />
         <Setter Property="BorderThickness" Value="0" />
         <Setter Property="Padding" Value="4" />
@@ -38,10 +38,10 @@
                     </Border>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="True">
-                            <Setter TargetName="border" Property="Background" Value="{StaticResource Zen.Brush.Background.SurfaceHover}" />
+                            <Setter TargetName="border" Property="Background" Value="{StaticResource Vellum.Brush.Background.SurfaceHover}" />
                         </Trigger>
                         <Trigger Property="IsPressed" Value="True">
-                            <Setter TargetName="border" Property="Background" Value="{StaticResource Zen.Brush.Background.SurfacePressed}" />
+                            <Setter TargetName="border" Property="Background" Value="{StaticResource Vellum.Brush.Background.SurfacePressed}" />
                         </Trigger>
                         <Trigger Property="IsEnabled" Value="False">
                             <Setter Property="Opacity" Value="0.4" />
@@ -52,15 +52,15 @@
         </Setter>
     </Style>
 
-    <Style x:Key="Zen.Style.Calendar.HeaderButton" TargetType="{x:Type Button}">
+    <Style x:Key="Vellum.Style.Calendar.HeaderButton" TargetType="{x:Type Button}">
         <Setter Property="Background" Value="Transparent" />
-        <Setter Property="Foreground" Value="{StaticResource Zen.Brush.Foreground.Primary}" />
+        <Setter Property="Foreground" Value="{StaticResource Vellum.Brush.Foreground.Primary}" />
         <Setter Property="BorderThickness" Value="0" />
         <Setter Property="Padding" Value="6,2" />
         <Setter Property="Height" Value="24" />
-        <Setter Property="FontFamily" Value="{StaticResource Zen.Font.Family}" />
-        <Setter Property="FontSize" Value="{StaticResource Zen.Font.Size.Body}" />
-        <Setter Property="FontWeight" Value="{StaticResource Zen.Font.Weight.Medium}" />
+        <Setter Property="FontFamily" Value="{StaticResource Vellum.Font.Family}" />
+        <Setter Property="FontSize" Value="{StaticResource Vellum.Font.Size.Body}" />
+        <Setter Property="FontWeight" Value="{StaticResource Vellum.Font.Weight.Medium}" />
         <Setter Property="Cursor" Value="Hand" />
         <Setter Property="Focusable" Value="False" />
         <Setter Property="Template">
@@ -75,11 +75,11 @@
                     </Border>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="True">
-                            <Setter TargetName="border" Property="Background" Value="{StaticResource Zen.Brush.Background.SurfaceHover}" />
-                            <Setter Property="Foreground" Value="{StaticResource Zen.Brush.Foreground.VibrantCyan}" />
+                            <Setter TargetName="border" Property="Background" Value="{StaticResource Vellum.Brush.Background.SurfaceHover}" />
+                            <Setter Property="Foreground" Value="{StaticResource Vellum.Brush.Foreground.VibrantCyan}" />
                         </Trigger>
                         <Trigger Property="IsPressed" Value="True">
-                            <Setter TargetName="border" Property="Background" Value="{StaticResource Zen.Brush.Background.SurfacePressed}" />
+                            <Setter TargetName="border" Property="Background" Value="{StaticResource Vellum.Brush.Background.SurfacePressed}" />
                         </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
@@ -88,15 +88,15 @@
     </Style>
 
     <!-- Calendar Day Button (1..31) -->
-    <Style x:Key="Zen.Style.CalendarDayButton" TargetType="{x:Type CalendarDayButton}">
+    <Style x:Key="Vellum.Style.CalendarDayButton" TargetType="{x:Type CalendarDayButton}">
         <Setter Property="Background" Value="Transparent" />
-        <Setter Property="Foreground" Value="{StaticResource Zen.Brush.Foreground.Primary}" />
+        <Setter Property="Foreground" Value="{StaticResource Vellum.Brush.Foreground.Primary}" />
         <Setter Property="BorderBrush" Value="Transparent" />
         <Setter Property="BorderThickness" Value="1" />
         <Setter Property="HorizontalContentAlignment" Value="Center" />
         <Setter Property="VerticalContentAlignment" Value="Center" />
-        <Setter Property="FontFamily" Value="{StaticResource Zen.Font.Family}" />
-        <Setter Property="FontSize" Value="{StaticResource Zen.Font.Size.Caption}" />
+        <Setter Property="FontFamily" Value="{StaticResource Vellum.Font.Family}" />
+        <Setter Property="FontSize" Value="{StaticResource Vellum.Font.Size.Caption}" />
         <Setter Property="MinWidth" Value="28" />
         <Setter Property="MinHeight" Value="26" />
         <Setter Property="Cursor" Value="Hand" />
@@ -119,32 +119,32 @@
                     </Border>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="True">
-                            <Setter TargetName="DayButtonBorder" Property="Background" Value="{StaticResource Zen.Brush.Background.SurfaceHover}" />
-                            <Setter Property="Foreground" Value="{StaticResource Zen.Brush.Foreground.VibrantCyan}" />
+                            <Setter TargetName="DayButtonBorder" Property="Background" Value="{StaticResource Vellum.Brush.Background.SurfaceHover}" />
+                            <Setter Property="Foreground" Value="{StaticResource Vellum.Brush.Foreground.VibrantCyan}" />
                         </Trigger>
                         <Trigger Property="IsToday" Value="True">
-                            <Setter TargetName="DayButtonBorder" Property="BorderBrush" Value="{StaticResource Zen.Brush.Primary}" />
-                            <Setter TargetName="DayButtonBorder" Property="Background" Value="{StaticResource Zen.Brush.Primary.Muted}" />
-                            <Setter Property="Foreground" Value="{StaticResource Zen.Brush.Foreground.VibrantCyan}" />
+                            <Setter TargetName="DayButtonBorder" Property="BorderBrush" Value="{StaticResource Vellum.Brush.Primary}" />
+                            <Setter TargetName="DayButtonBorder" Property="Background" Value="{StaticResource Vellum.Brush.Primary.Muted}" />
+                            <Setter Property="Foreground" Value="{StaticResource Vellum.Brush.Foreground.VibrantCyan}" />
                             <Setter Property="FontWeight" Value="SemiBold" />
                         </Trigger>
                         <Trigger Property="IsSelected" Value="True">
-                            <Setter TargetName="DayButtonBorder" Property="Background" Value="{StaticResource Zen.Brush.Primary}" />
-                            <Setter TargetName="DayButtonBorder" Property="BorderBrush" Value="{StaticResource Zen.Brush.Primary.Hover}" />
-                            <Setter Property="Foreground" Value="{StaticResource Zen.Brush.Primary.Foreground}" />
+                            <Setter TargetName="DayButtonBorder" Property="Background" Value="{StaticResource Vellum.Brush.Primary}" />
+                            <Setter TargetName="DayButtonBorder" Property="BorderBrush" Value="{StaticResource Vellum.Brush.Primary.Hover}" />
+                            <Setter Property="Foreground" Value="{StaticResource Vellum.Brush.Primary.Foreground}" />
                             <Setter Property="FontWeight" Value="SemiBold" />
                         </Trigger>
                         <Trigger Property="IsInactive" Value="True">
-                            <Setter Property="Foreground" Value="{StaticResource Zen.Brush.Foreground.Disabled}" />
+                            <Setter Property="Foreground" Value="{StaticResource Vellum.Brush.Foreground.Disabled}" />
                             <Setter Property="Opacity" Value="0.45" />
                         </Trigger>
                         <Trigger Property="IsBlackedOut" Value="True">
-                            <Setter Property="Foreground" Value="{StaticResource Zen.Brush.Foreground.Disabled}" />
+                            <Setter Property="Foreground" Value="{StaticResource Vellum.Brush.Foreground.Disabled}" />
                             <Setter Property="Opacity" Value="0.2" />
                             <Setter Property="IsEnabled" Value="False" />
                         </Trigger>
                         <Trigger Property="IsEnabled" Value="False">
-                            <Setter Property="Foreground" Value="{StaticResource Zen.Brush.Foreground.Disabled}" />
+                            <Setter Property="Foreground" Value="{StaticResource Vellum.Brush.Foreground.Disabled}" />
                         </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
@@ -152,18 +152,18 @@
         </Setter>
     </Style>
 
-    <Style TargetType="{x:Type CalendarDayButton}" BasedOn="{StaticResource Zen.Style.CalendarDayButton}" />
+    <Style TargetType="{x:Type CalendarDayButton}" BasedOn="{StaticResource Vellum.Style.CalendarDayButton}" />
 
     <!-- Calendar Month/Year Button -->
-    <Style x:Key="Zen.Style.CalendarButton" TargetType="{x:Type CalendarButton}">
+    <Style x:Key="Vellum.Style.CalendarButton" TargetType="{x:Type CalendarButton}">
         <Setter Property="Background" Value="Transparent" />
-        <Setter Property="Foreground" Value="{StaticResource Zen.Brush.Foreground.Primary}" />
+        <Setter Property="Foreground" Value="{StaticResource Vellum.Brush.Foreground.Primary}" />
         <Setter Property="BorderBrush" Value="Transparent" />
         <Setter Property="BorderThickness" Value="1" />
         <Setter Property="HorizontalContentAlignment" Value="Center" />
         <Setter Property="VerticalContentAlignment" Value="Center" />
-        <Setter Property="FontFamily" Value="{StaticResource Zen.Font.Family}" />
-        <Setter Property="FontSize" Value="{StaticResource Zen.Font.Size.Caption}" />
+        <Setter Property="FontFamily" Value="{StaticResource Vellum.Font.Family}" />
+        <Setter Property="FontSize" Value="{StaticResource Vellum.Font.Size.Caption}" />
         <Setter Property="MinWidth" Value="48" />
         <Setter Property="MinHeight" Value="36" />
         <Setter Property="Cursor" Value="Hand" />
@@ -186,21 +186,21 @@
                     </Border>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="True">
-                            <Setter TargetName="CalendarButtonBorder" Property="Background" Value="{StaticResource Zen.Brush.Background.SurfaceHover}" />
-                            <Setter Property="Foreground" Value="{StaticResource Zen.Brush.Foreground.VibrantCyan}" />
+                            <Setter TargetName="CalendarButtonBorder" Property="Background" Value="{StaticResource Vellum.Brush.Background.SurfaceHover}" />
+                            <Setter Property="Foreground" Value="{StaticResource Vellum.Brush.Foreground.VibrantCyan}" />
                         </Trigger>
                         <Trigger Property="HasSelectedDays" Value="True">
-                            <Setter TargetName="CalendarButtonBorder" Property="Background" Value="{StaticResource Zen.Brush.Primary}" />
-                            <Setter TargetName="CalendarButtonBorder" Property="BorderBrush" Value="{StaticResource Zen.Brush.Primary.Hover}" />
-                            <Setter Property="Foreground" Value="{StaticResource Zen.Brush.Primary.Foreground}" />
+                            <Setter TargetName="CalendarButtonBorder" Property="Background" Value="{StaticResource Vellum.Brush.Primary}" />
+                            <Setter TargetName="CalendarButtonBorder" Property="BorderBrush" Value="{StaticResource Vellum.Brush.Primary.Hover}" />
+                            <Setter Property="Foreground" Value="{StaticResource Vellum.Brush.Primary.Foreground}" />
                             <Setter Property="FontWeight" Value="SemiBold" />
                         </Trigger>
                         <Trigger Property="IsInactive" Value="True">
-                            <Setter Property="Foreground" Value="{StaticResource Zen.Brush.Foreground.Disabled}" />
+                            <Setter Property="Foreground" Value="{StaticResource Vellum.Brush.Foreground.Disabled}" />
                             <Setter Property="Opacity" Value="0.45" />
                         </Trigger>
                         <Trigger Property="IsEnabled" Value="False">
-                            <Setter Property="Foreground" Value="{StaticResource Zen.Brush.Foreground.Disabled}" />
+                            <Setter Property="Foreground" Value="{StaticResource Vellum.Brush.Foreground.Disabled}" />
                         </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
@@ -208,12 +208,12 @@
         </Setter>
     </Style>
 
-    <Style TargetType="{x:Type CalendarButton}" BasedOn="{StaticResource Zen.Style.CalendarButton}" />
+    <Style TargetType="{x:Type CalendarButton}" BasedOn="{StaticResource Vellum.Style.CalendarButton}" />
 
     <!-- CalendarItem Style -->
-    <Style x:Key="Zen.Style.CalendarItem" TargetType="{x:Type CalendarItem}">
-        <Setter Property="Background" Value="{StaticResource Zen.Brush.Background.Popup}" />
-        <Setter Property="BorderBrush" Value="{StaticResource Zen.Brush.Border.Subtle}" />
+    <Style x:Key="Vellum.Style.CalendarItem" TargetType="{x:Type CalendarItem}">
+        <Setter Property="Background" Value="{StaticResource Vellum.Brush.Background.Popup}" />
+        <Setter Property="BorderBrush" Value="{StaticResource Vellum.Brush.Border.Subtle}" />
         <Setter Property="BorderThickness" Value="1" />
         <Setter Property="Template">
             <Setter.Value>
@@ -221,9 +221,9 @@
                     <ControlTemplate.Resources>
                         <DataTemplate x:Key="DayTitleTemplate">
                             <TextBlock Text="{Binding}"
-                                       Foreground="{StaticResource Zen.Brush.Foreground.Muted}"
-                                       FontFamily="{StaticResource Zen.Font.Family}"
-                                       FontSize="{StaticResource Zen.Font.Size.Micro}"
+                                       Foreground="{StaticResource Vellum.Brush.Foreground.Muted}"
+                                       FontFamily="{StaticResource Vellum.Font.Family}"
+                                       FontSize="{StaticResource Vellum.Font.Size.Micro}"
                                        FontWeight="Medium"
                                        HorizontalAlignment="Center"
                                        VerticalAlignment="Center"
@@ -233,7 +233,7 @@
                     <Border BorderThickness="{TemplateBinding BorderThickness}"
                             Background="{TemplateBinding Background}"
                             BorderBrush="{TemplateBinding BorderBrush}"
-                            CornerRadius="{StaticResource Zen.CornerRadius.Default}"
+                            CornerRadius="{StaticResource Vellum.CornerRadius.Default}"
                             Padding="8"
                             SnapsToDevicePixels="True">
                         <Grid x:Name="PART_Root">
@@ -252,9 +252,9 @@
 
                                 <Button x:Name="PART_PreviousButton"
                                         Grid.Column="0"
-                                        Style="{StaticResource Zen.Style.Calendar.NavButton}">
-                                    <Path Data="{StaticResource Zen.Icon.Geometry.ChevronLeft}"
-                                          Fill="{StaticResource Zen.Brush.Foreground.Secondary}"
+                                        Style="{StaticResource Vellum.Style.Calendar.NavButton}">
+                                    <Path Data="{StaticResource Vellum.Icon.Geometry.ChevronLeft}"
+                                          Fill="{StaticResource Vellum.Brush.Foreground.Secondary}"
                                           Width="8"
                                           Height="8"
                                           Stretch="Uniform" />
@@ -263,13 +263,13 @@
                                 <Button x:Name="PART_HeaderButton"
                                         Grid.Column="1"
                                         HorizontalAlignment="Center"
-                                        Style="{StaticResource Zen.Style.Calendar.HeaderButton}" />
+                                        Style="{StaticResource Vellum.Style.Calendar.HeaderButton}" />
 
                                 <Button x:Name="PART_NextButton"
                                         Grid.Column="2"
-                                        Style="{StaticResource Zen.Style.Calendar.NavButton}">
-                                    <Path Data="{StaticResource Zen.Icon.Geometry.ChevronRight}"
-                                          Fill="{StaticResource Zen.Brush.Foreground.Secondary}"
+                                        Style="{StaticResource Vellum.Style.Calendar.NavButton}">
+                                    <Path Data="{StaticResource Vellum.Icon.Geometry.ChevronRight}"
+                                          Fill="{StaticResource Vellum.Brush.Foreground.Secondary}"
                                           Width="8"
                                           Height="8"
                                           Stretch="Uniform" />
@@ -322,17 +322,17 @@
         </Setter>
     </Style>
 
-    <Style TargetType="{x:Type CalendarItem}" BasedOn="{StaticResource Zen.Style.CalendarItem}" />
+    <Style TargetType="{x:Type CalendarItem}" BasedOn="{StaticResource Vellum.Style.CalendarItem}" />
 
     <!-- Calendar Style -->
-    <Style x:Key="Zen.Style.Calendar" TargetType="{x:Type Calendar}">
-        <Setter Property="Background" Value="{StaticResource Zen.Brush.Background.Popup}" />
-        <Setter Property="Foreground" Value="{StaticResource Zen.Brush.Foreground.Primary}" />
-        <Setter Property="BorderBrush" Value="{StaticResource Zen.Brush.Border.Default}" />
-        <Setter Property="BorderThickness" Value="{StaticResource Zen.Thickness.Border}" />
-        <Setter Property="CalendarItemStyle" Value="{StaticResource Zen.Style.CalendarItem}" />
-        <Setter Property="CalendarDayButtonStyle" Value="{StaticResource Zen.Style.CalendarDayButton}" />
-        <Setter Property="CalendarButtonStyle" Value="{StaticResource Zen.Style.CalendarButton}" />
+    <Style x:Key="Vellum.Style.Calendar" TargetType="{x:Type Calendar}">
+        <Setter Property="Background" Value="{StaticResource Vellum.Brush.Background.Popup}" />
+        <Setter Property="Foreground" Value="{StaticResource Vellum.Brush.Foreground.Primary}" />
+        <Setter Property="BorderBrush" Value="{StaticResource Vellum.Brush.Border.Default}" />
+        <Setter Property="BorderThickness" Value="{StaticResource Vellum.Thickness.Border}" />
+        <Setter Property="CalendarItemStyle" Value="{StaticResource Vellum.Style.CalendarItem}" />
+        <Setter Property="CalendarDayButtonStyle" Value="{StaticResource Vellum.Style.CalendarDayButton}" />
+        <Setter Property="CalendarButtonStyle" Value="{StaticResource Vellum.Style.CalendarButton}" />
         <Setter Property="SnapsToDevicePixels" Value="True" />
         <Setter Property="Template">
             <Setter.Value>
@@ -349,16 +349,16 @@
         </Setter>
     </Style>
 
-    <Style TargetType="{x:Type Calendar}" BasedOn="{StaticResource Zen.Style.Calendar}" />
+    <Style TargetType="{x:Type Calendar}" BasedOn="{StaticResource Vellum.Style.Calendar}" />
 
     <!-- DatePicker TextBox Style -->
-    <Style x:Key="Zen.Style.DatePickerTextBox" TargetType="{x:Type primitives:DatePickerTextBox}">
-        <Setter Property="Foreground" Value="{StaticResource Zen.Brush.Foreground.Primary}" />
+    <Style x:Key="Vellum.Style.DatePickerTextBox" TargetType="{x:Type primitives:DatePickerTextBox}">
+        <Setter Property="Foreground" Value="{StaticResource Vellum.Brush.Foreground.Primary}" />
         <Setter Property="Background" Value="Transparent" />
         <Setter Property="BorderThickness" Value="0" />
-        <Setter Property="Padding" Value="{StaticResource Zen.Padding.Input}" />
-        <Setter Property="FontFamily" Value="{StaticResource Zen.Font.Family}" />
-        <Setter Property="FontSize" Value="{StaticResource Zen.Font.Size.Body}" />
+        <Setter Property="Padding" Value="{StaticResource Vellum.Padding.Input}" />
+        <Setter Property="FontFamily" Value="{StaticResource Vellum.Font.Family}" />
+        <Setter Property="FontSize" Value="{StaticResource Vellum.Font.Size.Body}" />
         <Setter Property="VerticalContentAlignment" Value="Center" />
         <Setter Property="SnapsToDevicePixels" Value="True" />
         <Setter Property="Template">
@@ -377,7 +377,7 @@
                                         Padding="{TemplateBinding Padding}"
                                         VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
                                         HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}">
-                            <TextBlock Text="Select date..." Foreground="{StaticResource Zen.Brush.Foreground.Muted}" />
+                            <TextBlock Text="Select date..." Foreground="{StaticResource Vellum.Brush.Foreground.Muted}" />
                         </ContentControl>
                     </Grid>
                 </ControlTemplate>
@@ -385,10 +385,10 @@
         </Setter>
     </Style>
 
-    <Style TargetType="{x:Type primitives:DatePickerTextBox}" BasedOn="{StaticResource Zen.Style.DatePickerTextBox}" />
+    <Style TargetType="{x:Type primitives:DatePickerTextBox}" BasedOn="{StaticResource Vellum.Style.DatePickerTextBox}" />
 
     <!-- DatePicker Toggle/Calendar Button -->
-    <Style x:Key="Zen.Style.DatePicker.CalendarButton" TargetType="{x:Type Button}">
+    <Style x:Key="Vellum.Style.DatePicker.CalendarButton" TargetType="{x:Type Button}">
         <Setter Property="Background" Value="Transparent" />
         <Setter Property="BorderThickness" Value="0" />
         <Setter Property="Width" Value="28" />
@@ -402,8 +402,8 @@
                             CornerRadius="0,2,2,0"
                             SnapsToDevicePixels="True">
                         <Path x:Name="icon"
-                              Data="{StaticResource Zen.Icon.Geometry.Calendar}"
-                              Fill="{StaticResource Zen.Brush.Foreground.Secondary}"
+                              Data="{StaticResource Vellum.Icon.Geometry.Calendar}"
+                              Fill="{StaticResource Vellum.Brush.Foreground.Secondary}"
                               Width="12"
                               Height="12"
                               Stretch="Uniform"
@@ -412,15 +412,15 @@
                     </Border>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="True">
-                            <Setter TargetName="border" Property="Background" Value="{StaticResource Zen.Brush.Background.InputHover}" />
-                            <Setter TargetName="icon" Property="Fill" Value="{StaticResource Zen.Brush.Foreground.VibrantCyan}" />
+                            <Setter TargetName="border" Property="Background" Value="{StaticResource Vellum.Brush.Background.InputHover}" />
+                            <Setter TargetName="icon" Property="Fill" Value="{StaticResource Vellum.Brush.Foreground.VibrantCyan}" />
                         </Trigger>
                         <Trigger Property="IsPressed" Value="True">
-                            <Setter TargetName="border" Property="Background" Value="{StaticResource Zen.Brush.Background.SurfacePressed}" />
-                            <Setter TargetName="icon" Property="Fill" Value="{StaticResource Zen.Brush.Primary}" />
+                            <Setter TargetName="border" Property="Background" Value="{StaticResource Vellum.Brush.Background.SurfacePressed}" />
+                            <Setter TargetName="icon" Property="Fill" Value="{StaticResource Vellum.Brush.Primary}" />
                         </Trigger>
                         <Trigger Property="IsEnabled" Value="False">
-                            <Setter TargetName="icon" Property="Fill" Value="{StaticResource Zen.Brush.Foreground.Disabled}" />
+                            <Setter TargetName="icon" Property="Fill" Value="{StaticResource Vellum.Brush.Foreground.Disabled}" />
                         </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
@@ -429,18 +429,18 @@
     </Style>
 
     <!-- Standard DatePicker Style -->
-    <Style x:Key="Zen.Style.DatePicker" TargetType="{x:Type DatePicker}">
-        <Setter Property="Background" Value="{StaticResource Zen.Brush.Background.Input}" />
-        <Setter Property="Foreground" Value="{StaticResource Zen.Brush.Foreground.Primary}" />
-        <Setter Property="BorderBrush" Value="{StaticResource Zen.Brush.Border.Default}" />
-        <Setter Property="BorderThickness" Value="{StaticResource Zen.Thickness.Border}" />
-        <Setter Property="Padding" Value="{StaticResource Zen.Padding.Input}" />
-        <Setter Property="Height" Value="{StaticResource Zen.Height.Control.Default}" />
-        <Setter Property="FontFamily" Value="{StaticResource Zen.Font.Family}" />
-        <Setter Property="FontSize" Value="{StaticResource Zen.Font.Size.Body}" />
+    <Style x:Key="Vellum.Style.DatePicker" TargetType="{x:Type DatePicker}">
+        <Setter Property="Background" Value="{StaticResource Vellum.Brush.Background.Input}" />
+        <Setter Property="Foreground" Value="{StaticResource Vellum.Brush.Foreground.Primary}" />
+        <Setter Property="BorderBrush" Value="{StaticResource Vellum.Brush.Border.Default}" />
+        <Setter Property="BorderThickness" Value="{StaticResource Vellum.Thickness.Border}" />
+        <Setter Property="Padding" Value="{StaticResource Vellum.Padding.Input}" />
+        <Setter Property="Height" Value="{StaticResource Vellum.Height.Control.Default}" />
+        <Setter Property="FontFamily" Value="{StaticResource Vellum.Font.Family}" />
+        <Setter Property="FontSize" Value="{StaticResource Vellum.Font.Size.Body}" />
         <Setter Property="VerticalContentAlignment" Value="Center" />
         <Setter Property="SnapsToDevicePixels" Value="True" />
-        <Setter Property="CalendarStyle" Value="{StaticResource Zen.Style.Calendar}" />
+        <Setter Property="CalendarStyle" Value="{StaticResource Vellum.Style.Calendar}" />
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type DatePicker}">
@@ -448,7 +448,7 @@
                             Background="{TemplateBinding Background}"
                             BorderBrush="{TemplateBinding BorderBrush}"
                             BorderThickness="{TemplateBinding BorderThickness}"
-                            CornerRadius="{StaticResource Zen.CornerRadius.Default}"
+                            CornerRadius="{StaticResource Vellum.CornerRadius.Default}"
                             SnapsToDevicePixels="True">
                         <Grid x:Name="PART_Root">
                             <Grid.ColumnDefinitions>
@@ -470,17 +470,17 @@
 
                             <Button x:Name="PART_Button"
                                     Grid.Column="1"
-                                    Style="{StaticResource Zen.Style.DatePicker.CalendarButton}" />
+                                    Style="{StaticResource Vellum.Style.DatePicker.CalendarButton}" />
 
                             <Popup x:Name="PART_Popup"
                                    AllowsTransparency="True"
                                    Placement="Bottom"
                                    PlacementTarget="{Binding ElementName=MainBorder}"
                                    StaysOpen="False">
-                                <Border Background="{StaticResource Zen.Brush.Background.Popup}"
-                                        BorderBrush="{StaticResource Zen.Brush.Border.Default}"
-                                        BorderThickness="{StaticResource Zen.Thickness.Border}"
-                                        CornerRadius="{StaticResource Zen.CornerRadius.Default}"
+                                <Border Background="{StaticResource Vellum.Brush.Background.Popup}"
+                                        BorderBrush="{StaticResource Vellum.Brush.Border.Default}"
+                                        BorderThickness="{StaticResource Vellum.Thickness.Border}"
+                                        CornerRadius="{StaticResource Vellum.CornerRadius.Default}"
                                         Margin="0,2,0,4"
                                         SnapsToDevicePixels="True">
                                     <Calendar x:Name="PART_Calendar"
@@ -497,16 +497,16 @@
                     </Border>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="True">
-                            <Setter TargetName="MainBorder" Property="Background" Value="{StaticResource Zen.Brush.Background.InputHover}" />
-                            <Setter TargetName="MainBorder" Property="BorderBrush" Value="{StaticResource Zen.Brush.Border.Hover}" />
+                            <Setter TargetName="MainBorder" Property="Background" Value="{StaticResource Vellum.Brush.Background.InputHover}" />
+                            <Setter TargetName="MainBorder" Property="BorderBrush" Value="{StaticResource Vellum.Brush.Border.Hover}" />
                         </Trigger>
                         <Trigger Property="IsKeyboardFocusWithin" Value="True">
-                            <Setter TargetName="MainBorder" Property="BorderBrush" Value="{StaticResource Zen.Brush.Border.Focus}" />
+                            <Setter TargetName="MainBorder" Property="BorderBrush" Value="{StaticResource Vellum.Brush.Border.Focus}" />
                         </Trigger>
                         <Trigger Property="IsEnabled" Value="False">
-                            <Setter TargetName="MainBorder" Property="Background" Value="{StaticResource Zen.Brush.Background.Canvas}" />
-                            <Setter TargetName="MainBorder" Property="BorderBrush" Value="{StaticResource Zen.Brush.Border.Subtle}" />
-                            <Setter Property="Foreground" Value="{StaticResource Zen.Brush.Foreground.Disabled}" />
+                            <Setter TargetName="MainBorder" Property="Background" Value="{StaticResource Vellum.Brush.Background.Canvas}" />
+                            <Setter TargetName="MainBorder" Property="BorderBrush" Value="{StaticResource Vellum.Brush.Border.Subtle}" />
+                            <Setter Property="Foreground" Value="{StaticResource Vellum.Brush.Foreground.Disabled}" />
                         </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
@@ -514,25 +514,25 @@
         </Setter>
     </Style>
 
-    <Style TargetType="{x:Type DatePicker}" BasedOn="{StaticResource Zen.Style.DatePicker}" />
+    <Style TargetType="{x:Type DatePicker}" BasedOn="{StaticResource Vellum.Style.DatePicker}" />
 
-    <!-- ZenDatePicker Style -->
-    <Style x:Key="Zen.Style.ZenDatePicker" TargetType="{x:Type controls:ZenDatePicker}">
-        <Setter Property="Background" Value="{StaticResource Zen.Brush.Background.Input}" />
-        <Setter Property="Foreground" Value="{StaticResource Zen.Brush.Foreground.Primary}" />
-        <Setter Property="BorderBrush" Value="{StaticResource Zen.Brush.Border.Default}" />
-        <Setter Property="BorderThickness" Value="{StaticResource Zen.Thickness.Border}" />
-        <Setter Property="CornerRadius" Value="{StaticResource Zen.CornerRadius.Default}" />
-        <Setter Property="Padding" Value="{StaticResource Zen.Padding.Input}" />
-        <Setter Property="Height" Value="{StaticResource Zen.Height.Control.Default}" />
-        <Setter Property="FontFamily" Value="{StaticResource Zen.Font.Family}" />
-        <Setter Property="FontSize" Value="{StaticResource Zen.Font.Size.Body}" />
+    <!-- VellumDatePicker Style -->
+    <Style x:Key="Vellum.Style.VellumDatePicker" TargetType="{x:Type controls:VellumDatePicker}">
+        <Setter Property="Background" Value="{StaticResource Vellum.Brush.Background.Input}" />
+        <Setter Property="Foreground" Value="{StaticResource Vellum.Brush.Foreground.Primary}" />
+        <Setter Property="BorderBrush" Value="{StaticResource Vellum.Brush.Border.Default}" />
+        <Setter Property="BorderThickness" Value="{StaticResource Vellum.Thickness.Border}" />
+        <Setter Property="CornerRadius" Value="{StaticResource Vellum.CornerRadius.Default}" />
+        <Setter Property="Padding" Value="{StaticResource Vellum.Padding.Input}" />
+        <Setter Property="Height" Value="{StaticResource Vellum.Height.Control.Default}" />
+        <Setter Property="FontFamily" Value="{StaticResource Vellum.Font.Family}" />
+        <Setter Property="FontSize" Value="{StaticResource Vellum.Font.Size.Body}" />
         <Setter Property="VerticalContentAlignment" Value="Center" />
         <Setter Property="SnapsToDevicePixels" Value="True" />
-        <Setter Property="CalendarStyle" Value="{StaticResource Zen.Style.Calendar}" />
+        <Setter Property="CalendarStyle" Value="{StaticResource Vellum.Style.Calendar}" />
         <Setter Property="Template">
             <Setter.Value>
-                <ControlTemplate TargetType="{x:Type controls:ZenDatePicker}">
+                <ControlTemplate TargetType="{x:Type controls:VellumDatePicker}">
                     <Border x:Name="MainBorder"
                             Background="{TemplateBinding Background}"
                             BorderBrush="{TemplateBinding BorderBrush}"
@@ -550,7 +550,7 @@
                             <Path x:Name="customIcon"
                                   Grid.Column="0"
                                   Data="{TemplateBinding Icon}"
-                                  Fill="{StaticResource Zen.Brush.Foreground.Muted}"
+                                  Fill="{StaticResource Vellum.Brush.Foreground.Muted}"
                                   Width="12"
                                   Height="12"
                                   Stretch="Uniform"
@@ -572,17 +572,17 @@
 
                             <Button x:Name="PART_Button"
                                     Grid.Column="2"
-                                    Style="{StaticResource Zen.Style.DatePicker.CalendarButton}" />
+                                    Style="{StaticResource Vellum.Style.DatePicker.CalendarButton}" />
 
                             <Popup x:Name="PART_Popup"
                                    AllowsTransparency="True"
                                    Placement="Bottom"
                                    PlacementTarget="{Binding ElementName=MainBorder}"
                                    StaysOpen="False">
-                                <Border Background="{StaticResource Zen.Brush.Background.Popup}"
-                                        BorderBrush="{StaticResource Zen.Brush.Border.Default}"
-                                        BorderThickness="{StaticResource Zen.Thickness.Border}"
-                                        CornerRadius="{StaticResource Zen.CornerRadius.Default}"
+                                <Border Background="{StaticResource Vellum.Brush.Background.Popup}"
+                                        BorderBrush="{StaticResource Vellum.Brush.Border.Default}"
+                                        BorderThickness="{StaticResource Vellum.Thickness.Border}"
+                                        CornerRadius="{StaticResource Vellum.CornerRadius.Default}"
                                         Margin="0,2,0,4"
                                         SnapsToDevicePixels="True">
                                     <Calendar x:Name="PART_Calendar"
@@ -605,16 +605,16 @@
                             <Setter TargetName="customIcon" Property="Visibility" Value="Visible" />
                         </DataTrigger>
                         <Trigger Property="IsMouseOver" Value="True">
-                            <Setter TargetName="MainBorder" Property="Background" Value="{StaticResource Zen.Brush.Background.InputHover}" />
-                            <Setter TargetName="MainBorder" Property="BorderBrush" Value="{StaticResource Zen.Brush.Border.Hover}" />
+                            <Setter TargetName="MainBorder" Property="Background" Value="{StaticResource Vellum.Brush.Background.InputHover}" />
+                            <Setter TargetName="MainBorder" Property="BorderBrush" Value="{StaticResource Vellum.Brush.Border.Hover}" />
                         </Trigger>
                         <Trigger Property="IsKeyboardFocusWithin" Value="True">
-                            <Setter TargetName="MainBorder" Property="BorderBrush" Value="{StaticResource Zen.Brush.Border.Focus}" />
+                            <Setter TargetName="MainBorder" Property="BorderBrush" Value="{StaticResource Vellum.Brush.Border.Focus}" />
                         </Trigger>
                         <Trigger Property="IsEnabled" Value="False">
-                            <Setter TargetName="MainBorder" Property="Background" Value="{StaticResource Zen.Brush.Background.Canvas}" />
-                            <Setter TargetName="MainBorder" Property="BorderBrush" Value="{StaticResource Zen.Brush.Border.Subtle}" />
-                            <Setter Property="Foreground" Value="{StaticResource Zen.Brush.Foreground.Disabled}" />
+                            <Setter TargetName="MainBorder" Property="Background" Value="{StaticResource Vellum.Brush.Background.Canvas}" />
+                            <Setter TargetName="MainBorder" Property="BorderBrush" Value="{StaticResource Vellum.Brush.Border.Subtle}" />
+                            <Setter Property="Foreground" Value="{StaticResource Vellum.Brush.Foreground.Disabled}" />
                         </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
@@ -622,6 +622,6 @@
         </Setter>
     </Style>
 
-    <Style TargetType="{x:Type controls:ZenDatePicker}" BasedOn="{StaticResource Zen.Style.ZenDatePicker}" />
+    <Style TargetType="{x:Type controls:VellumDatePicker}" BasedOn="{StaticResource Vellum.Style.VellumDatePicker}" />
 
 </ResourceDictionary>

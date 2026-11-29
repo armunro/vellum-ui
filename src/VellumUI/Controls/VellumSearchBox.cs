@@ -5,15 +5,15 @@ using System.Windows.Input;
 
 namespace VellumUI.Controls
 {
-    public class ZenSearchBox : TextBox
+    public class VellumSearchBox : TextBox
     {
-        static ZenSearchBox()
+        static VellumSearchBox()
         {
-            DefaultStyleKeyProperty.OverrideMetadata(typeof(ZenSearchBox), new FrameworkPropertyMetadata(typeof(ZenSearchBox)));
+            DefaultStyleKeyProperty.OverrideMetadata(typeof(VellumSearchBox), new FrameworkPropertyMetadata(typeof(VellumSearchBox)));
         }
 
         public static readonly DependencyProperty PlaceholderProperty =
-            DependencyProperty.Register(nameof(Placeholder), typeof(string), typeof(ZenSearchBox), new PropertyMetadata("Search..."));
+            DependencyProperty.Register(nameof(Placeholder), typeof(string), typeof(VellumSearchBox), new PropertyMetadata("Search..."));
 
         public string Placeholder
         {
@@ -22,7 +22,7 @@ namespace VellumUI.Controls
         }
 
         public static readonly DependencyProperty ClearCommandProperty =
-            DependencyProperty.Register(nameof(ClearCommand), typeof(ICommand), typeof(ZenSearchBox), new PropertyMetadata(null));
+            DependencyProperty.Register(nameof(ClearCommand), typeof(ICommand), typeof(VellumSearchBox), new PropertyMetadata(null));
 
         public ICommand? ClearCommand
         {
@@ -30,7 +30,7 @@ namespace VellumUI.Controls
             set => SetValue(ClearCommandProperty, value);
         }
 
-        public ZenSearchBox()
+        public VellumSearchBox()
         {
             ClearCommand = new RelayCommand(_ => Text = string.Empty, _ => !string.IsNullOrEmpty(Text));
         }

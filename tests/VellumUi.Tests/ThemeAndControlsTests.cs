@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Linq;
 using System.Threading;
 using System.Windows;
@@ -28,11 +28,11 @@ namespace VellumUi.Tests
                     };
                 }
 
-                if (Application.Current != null && !Application.Current.Resources.MergedDictionaries.Any(d => d.Source?.OriginalString.Contains("ZenTheme.xaml") == true))
+                if (Application.Current != null && !Application.Current.Resources.MergedDictionaries.Any(d => d.Source?.OriginalString.Contains("VellumTheme.xaml") == true))
                 {
                     Application.Current.Resources.MergedDictionaries.Add(new ResourceDictionary
                     {
-                        Source = new Uri("pack://application:,,,/VellumUI;component/Themes/ZenTheme.xaml", UriKind.Absolute)
+                        Source = new Uri("pack://application:,,,/VellumUI;component/Themes/VellumTheme.xaml", UriKind.Absolute)
                     });
                 }
 
@@ -52,7 +52,7 @@ namespace VellumUi.Tests
         }
 
         [Fact]
-        public void Test_ZenTheme_LoadsResourceDictionariesAndColors()
+        public void Test_VellumTheme_LoadsResourceDictionariesAndColors()
         {
             RunInSta(() =>
             {
@@ -62,28 +62,28 @@ namespace VellumUi.Tests
                 };
 
                 Assert.NotNull(dict);
-                Assert.True(dict.Contains("Zen.Color.Background.Canvas"));
-                Assert.True(dict.Contains("Zen.Color.Background.App"));
-                Assert.True(dict.Contains("Zen.Color.Background.Surface"));
-                Assert.True(dict.Contains("Zen.Color.Primary"));
-                Assert.True(dict.Contains("Zen.Color.Secondary"));
-                Assert.True(dict.Contains("Zen.Color.Foreground.Primary"));
-                Assert.True(dict.Contains("Zen.Color.Foreground.VibrantCyan"));
+                Assert.True(dict.Contains("Vellum.Color.Background.Canvas"));
+                Assert.True(dict.Contains("Vellum.Color.Background.App"));
+                Assert.True(dict.Contains("Vellum.Color.Background.Surface"));
+                Assert.True(dict.Contains("Vellum.Color.Primary"));
+                Assert.True(dict.Contains("Vellum.Color.Secondary"));
+                Assert.True(dict.Contains("Vellum.Color.Foreground.Primary"));
+                Assert.True(dict.Contains("Vellum.Color.Foreground.VibrantCyan"));
 
                 // Verify Dark Gray palette
-                var appBg = (Color)dict["Zen.Color.Background.App"];
+                var appBg = (Color)dict["Vellum.Color.Background.App"];
                 Assert.Equal(0x18, appBg.R);
                 Assert.Equal(0x18, appBg.G);
                 Assert.Equal(0x1B, appBg.B);
 
                 // Verify Primary Cyan palette
-                var primary = (Color)dict["Zen.Color.Primary"];
+                var primary = (Color)dict["Vellum.Color.Primary"];
                 Assert.Equal(0x0E, primary.R);
                 Assert.Equal(0xA5, primary.G);
                 Assert.Equal(0xE9, primary.B);
 
                 // Verify Secondary Violet palette
-                var secondary = (Color)dict["Zen.Color.Secondary"];
+                var secondary = (Color)dict["Vellum.Color.Secondary"];
                 Assert.Equal(0x8B, secondary.R);
                 Assert.Equal(0x5C, secondary.G);
                 Assert.Equal(0xF6, secondary.B);
@@ -91,7 +91,7 @@ namespace VellumUi.Tests
         }
 
         [Fact]
-        public void Test_ZenTheme_MinimalMarginsAndBorderRadiuses()
+        public void Test_VellumTheme_MinimalMarginsAndBorderRadiuses()
         {
             RunInSta(() =>
             {
@@ -101,35 +101,35 @@ namespace VellumUi.Tests
                 };
 
                 Assert.NotNull(dict);
-                Assert.True(dict.Contains("Zen.CornerRadius.Default"));
-                Assert.True(dict.Contains("Zen.Padding.Button"));
-                Assert.True(dict.Contains("Zen.Padding.Default"));
+                Assert.True(dict.Contains("Vellum.CornerRadius.Default"));
+                Assert.True(dict.Contains("Vellum.Padding.Button"));
+                Assert.True(dict.Contains("Vellum.Padding.Default"));
 
-                var cornerRadius = (CornerRadius)dict["Zen.CornerRadius.Default"];
+                var cornerRadius = (CornerRadius)dict["Vellum.CornerRadius.Default"];
                 Assert.True(cornerRadius.TopLeft <= 2.0, "Border radius should be minimal (<= 2px)");
                 Assert.Equal(2.0, cornerRadius.TopLeft);
 
-                var btnPadding = (Thickness)dict["Zen.Padding.Button"];
+                var btnPadding = (Thickness)dict["Vellum.Padding.Button"];
                 Assert.True(btnPadding.Top <= 4.0, "Button vertical padding should be minimal for density");
             });
         }
 
         [Fact]
-        public void Test_ZenBadge_TemplateApplication()
+        public void Test_VellumBadge_TemplateApplication()
         {
             RunInSta(() =>
             {
                 var themeDict = new ResourceDictionary
                 {
-                    Source = new Uri("pack://application:,,,/VellumUI;component/Themes/ZenTheme.xaml", UriKind.Absolute)
+                    Source = new Uri("pack://application:,,,/VellumUI;component/Themes/VellumTheme.xaml", UriKind.Absolute)
                 };
 
-                var badgeStyle = themeDict[typeof(ZenBadge)] as Style;
+                var badgeStyle = themeDict[typeof(VellumBadge)] as Style;
                 Assert.NotNull(badgeStyle);
 
-                foreach (var variant in Enum.GetValues<ZenBadgeVariant>())
+                foreach (var variant in Enum.GetValues<VellumBadgeVariant>())
                 {
-                    var badge = new ZenBadge
+                    var badge = new VellumBadge
                     {
                         Content = $"Badge {variant}",
                         Variant = variant,
@@ -146,11 +146,11 @@ namespace VellumUi.Tests
         }
 
         [Fact]
-        public void Test_ZenCard_PropertiesAndDefaults()
+        public void Test_VellumCard_PropertiesAndDefaults()
         {
             RunInSta(() =>
             {
-                var card = new ZenCard
+                var card = new VellumCard
                 {
                     Header = "SYSTEM STATUS",
                     Subtitle = "Cluster Alpha",
@@ -165,11 +165,11 @@ namespace VellumUi.Tests
         }
 
         [Fact]
-        public void Test_ZenToggleSwitch_StateTransitions()
+        public void Test_VellumToggleSwitch_StateTransitions()
         {
             RunInSta(() =>
             {
-                var toggle = new ZenToggleSwitch();
+                var toggle = new VellumToggleSwitch();
                 Assert.False(toggle.IsChecked);
                 Assert.Equal("ON", toggle.OnContent);
                 Assert.Equal("OFF", toggle.OffContent);
@@ -180,11 +180,11 @@ namespace VellumUi.Tests
         }
 
         [Fact]
-        public void Test_ZenSearchBox_ClearCommand()
+        public void Test_VellumSearchBox_ClearCommand()
         {
             RunInSta(() =>
             {
-                var search = new ZenSearchBox
+                var search = new VellumSearchBox
                 {
                     Text = "Sample Search Query"
                 };
@@ -198,10 +198,10 @@ namespace VellumUi.Tests
 
                 var themeDict = new ResourceDictionary
                 {
-                    Source = new Uri("pack://application:,,,/VellumUI;component/Themes/ZenTheme.xaml", UriKind.Absolute)
+                    Source = new Uri("pack://application:,,,/VellumUI;component/Themes/VellumTheme.xaml", UriKind.Absolute)
                 };
                 search.Resources.MergedDictionaries.Add(themeDict);
-                search.Style = (Style)themeDict[typeof(ZenSearchBox)];
+                search.Style = (Style)themeDict[typeof(VellumSearchBox)];
                 search.ApplyTemplate();
                 search.Measure(new Size(200, 32));
                 search.Arrange(new Rect(0, 0, 200, 32));
@@ -211,13 +211,13 @@ namespace VellumUi.Tests
         }
 
         [Fact]
-        public void Test_ZenLeftNav_ItemSelection()
+        public void Test_VellumLeftNav_ItemSelection()
         {
             RunInSta(() =>
             {
-                var nav = new ZenLeftNav();
-                var item1 = new ZenNavItem { Header = "Dashboard" };
-                var item2 = new ZenNavItem { Header = "Settings" };
+                var nav = new VellumLeftNav();
+                var item1 = new VellumNavItem { Header = "Dashboard" };
+                var item2 = new VellumNavItem { Header = "Settings" };
                 nav.Items.Add(item1);
                 nav.Items.Add(item2);
 
@@ -231,12 +231,12 @@ namespace VellumUi.Tests
         }
 
         [Fact]
-        public void Test_ZenTopMenu_Properties()
+        public void Test_VellumTopMenu_Properties()
         {
             RunInSta(() =>
             {
-                var topMenu = new ZenTopMenu();
-                var topItem = new ZenTopMenuItem { Header = "File", IsActive = true };
+                var topMenu = new VellumTopMenu();
+                var topItem = new VellumTopMenuItem { Header = "File", IsActive = true };
                 topMenu.Items.Add(topItem);
 
                 Assert.Single(topMenu.Items);
@@ -245,30 +245,30 @@ namespace VellumUi.Tests
         }
 
         [Fact]
-        public void Test_ZenStatusIndicator_Defaults()
+        public void Test_VellumStatusIndicator_Defaults()
         {
             RunInSta(() =>
             {
-                var indicator = new ZenStatusIndicator();
-                Assert.Equal(ZenStatusType.Online, indicator.Status);
+                var indicator = new VellumStatusIndicator();
+                Assert.Equal(VellumStatusType.Online, indicator.Status);
                 Assert.Equal(8.0, indicator.Size);
                 Assert.False(indicator.IsPulsing);
 
-                indicator.Status = ZenStatusType.Busy;
+                indicator.Status = VellumStatusType.Busy;
                 indicator.IsPulsing = true;
-                Assert.Equal(ZenStatusType.Busy, indicator.Status);
+                Assert.Equal(VellumStatusType.Busy, indicator.Status);
                 Assert.True(indicator.IsPulsing);
             });
         }
 
         [Fact]
-        public void Test_DataGrid_InitializationWithZenTheme()
+        public void Test_DataGrid_InitializationWithVellumTheme()
         {
             RunInSta(() =>
             {
                 var themeDict = new ResourceDictionary
                 {
-                    Source = new Uri("pack://application:,,,/VellumUI;component/Themes/ZenTheme.xaml", UriKind.Absolute)
+                    Source = new Uri("pack://application:,,,/VellumUI;component/Themes/VellumTheme.xaml", UriKind.Absolute)
                 };
 
                 var grid = new DataGrid();
@@ -283,7 +283,7 @@ namespace VellumUi.Tests
                 Assert.Equal(20.0, grid.RowHeaderWidth);
 
                 Assert.NotNull(themeDict[typeof(DataGridRowHeader)]);
-                Assert.NotNull(themeDict["Zen.Style.DataGridRowHeader"]);
+                Assert.NotNull(themeDict["Vellum.Style.DataGridRowHeader"]);
 
                 var rowHeader = new DataGridRowHeader();
                 rowHeader.Resources.MergedDictionaries.Add(themeDict);
@@ -300,13 +300,13 @@ namespace VellumUi.Tests
             {
                 var themeDict = new ResourceDictionary
                 {
-                    Source = new Uri("pack://application:,,,/VellumUI;component/Themes/ZenTheme.xaml", UriKind.Absolute)
+                    Source = new Uri("pack://application:,,,/VellumUI;component/Themes/VellumTheme.xaml", UriKind.Absolute)
                 };
 
                 // Standard / Slim ProgressBar
                 Assert.NotNull(themeDict[typeof(ProgressBar)]);
-                Assert.NotNull(themeDict["Zen.Style.ProgressBar"]);
-                Assert.NotNull(themeDict["Zen.Style.ProgressBar.Slim"]);
+                Assert.NotNull(themeDict["Vellum.Style.ProgressBar"]);
+                Assert.NotNull(themeDict["Vellum.Style.ProgressBar.Slim"]);
 
                 var slimProgress = new ProgressBar
                 {
@@ -314,7 +314,7 @@ namespace VellumUi.Tests
                     Maximum = 100
                 };
                 slimProgress.Resources.MergedDictionaries.Add(themeDict);
-                slimProgress.Style = (Style)themeDict["Zen.Style.ProgressBar.Slim"];
+                slimProgress.Style = (Style)themeDict["Vellum.Style.ProgressBar.Slim"];
                 slimProgress.ApplyTemplate();
                 slimProgress.Measure(new Size(200, 10));
                 slimProgress.Arrange(new Rect(0, 0, 200, 10));
@@ -322,14 +322,14 @@ namespace VellumUi.Tests
                 Assert.NotNull(slimProgress.Style);
 
                 // BarGraph / Segmented ProgressBar Style
-                Assert.NotNull(themeDict["Zen.Style.ProgressBar.BarGraph"]);
-                Assert.NotNull(themeDict["Zen.Style.ProgressBar.Segmented"]);
+                Assert.NotNull(themeDict["Vellum.Style.ProgressBar.BarGraph"]);
+                Assert.NotNull(themeDict["Vellum.Style.ProgressBar.Segmented"]);
 
                 var barGraphProgress = new ProgressBar
                 {
                     Value = 75,
                     Maximum = 100,
-                    Style = (Style)themeDict["Zen.Style.ProgressBar.BarGraph"]
+                    Style = (Style)themeDict["Vellum.Style.ProgressBar.BarGraph"]
                 };
                 barGraphProgress.Resources.MergedDictionaries.Add(themeDict);
                 barGraphProgress.ApplyTemplate();
@@ -338,29 +338,29 @@ namespace VellumUi.Tests
                 barGraphProgress.UpdateLayout();
                 Assert.NotNull(barGraphProgress.Style);
 
-                // ZenProgressBar Control
-                Assert.NotNull(themeDict[typeof(ZenProgressBar)]);
-                Assert.NotNull(themeDict["Zen.Style.ZenProgressBar"]);
+                // VellumProgressBar Control
+                Assert.NotNull(themeDict[typeof(VellumProgressBar)]);
+                Assert.NotNull(themeDict["Vellum.Style.VellumProgressBar"]);
 
-                var zenBar = new ZenProgressBar
+                var vellumBar = new VellumProgressBar
                 {
                     Value = 60,
                     Maximum = 100,
-                    ProgressStyle = ZenProgressStyle.BarGraph
+                    ProgressStyle = VellumProgressStyle.BarGraph
                 };
-                zenBar.Resources.MergedDictionaries.Add(themeDict);
-                zenBar.Style = (Style)themeDict[typeof(ZenProgressBar)];
-                zenBar.ApplyTemplate();
-                zenBar.Measure(new Size(200, 16));
-                zenBar.Arrange(new Rect(0, 0, 200, 16));
-                zenBar.UpdateLayout();
-                Assert.Equal(ZenProgressStyle.BarGraph, zenBar.ProgressStyle);
+                vellumBar.Resources.MergedDictionaries.Add(themeDict);
+                vellumBar.Style = (Style)themeDict[typeof(VellumProgressBar)];
+                vellumBar.ApplyTemplate();
+                vellumBar.Measure(new Size(200, 16));
+                vellumBar.Arrange(new Rect(0, 0, 200, 16));
+                vellumBar.UpdateLayout();
+                Assert.Equal(VellumProgressStyle.BarGraph, vellumBar.ProgressStyle);
 
                 // Indeterminate ProgressBar Testing
                 var indeterminateProgress = new ProgressBar
                 {
                     IsIndeterminate = true,
-                    Style = (Style)themeDict["Zen.Style.ProgressBar"]
+                    Style = (Style)themeDict["Vellum.Style.ProgressBar"]
                 };
                 indeterminateProgress.Resources.MergedDictionaries.Add(themeDict);
                 indeterminateProgress.ApplyTemplate();
@@ -372,7 +372,7 @@ namespace VellumUi.Tests
                 var indeterminateBarGraph = new ProgressBar
                 {
                     IsIndeterminate = true,
-                    Style = (Style)themeDict["Zen.Style.ProgressBar.BarGraph"]
+                    Style = (Style)themeDict["Vellum.Style.ProgressBar.BarGraph"]
                 };
                 indeterminateBarGraph.Resources.MergedDictionaries.Add(themeDict);
                 indeterminateBarGraph.ApplyTemplate();
@@ -390,14 +390,14 @@ namespace VellumUi.Tests
             {
                 var themeDict = new ResourceDictionary
                 {
-                    Source = new Uri("pack://application:,,,/VellumUI;component/Themes/ZenTheme.xaml", UriKind.Absolute)
+                    Source = new Uri("pack://application:,,,/VellumUI;component/Themes/VellumTheme.xaml", UriKind.Absolute)
                 };
 
                 Assert.NotNull(themeDict[typeof(Slider)]);
-                Assert.NotNull(themeDict["Zen.Style.Slider"]);
-                Assert.NotNull(themeDict["Zen.Brush.Secondary"]);
+                Assert.NotNull(themeDict["Vellum.Style.Slider"]);
+                Assert.NotNull(themeDict["Vellum.Brush.Secondary"]);
 
-                var violetBrush = (Brush)themeDict["Zen.Brush.Secondary"];
+                var violetBrush = (Brush)themeDict["Vellum.Brush.Secondary"];
 
                 var slider = new Slider
                 {
@@ -407,7 +407,7 @@ namespace VellumUi.Tests
                     Foreground = violetBrush
                 };
                 slider.Resources.MergedDictionaries.Add(themeDict);
-                slider.Style = (Style)themeDict["Zen.Style.Slider"];
+                slider.Style = (Style)themeDict["Vellum.Style.Slider"];
                 slider.ApplyTemplate();
                 slider.Measure(new Size(200, 24));
                 slider.Arrange(new Rect(0, 0, 200, 24));
@@ -429,20 +429,20 @@ namespace VellumUi.Tests
                 };
 
                 Assert.NotNull(typoDict);
-                Assert.NotNull(typoDict["Zen.Style.TextBlock.Body"]);
-                Assert.NotNull(typoDict["Zen.Style.TextBlock.Secondary"]);
-                Assert.NotNull(typoDict["Zen.Style.TextBlock.Heading"]);
+                Assert.NotNull(typoDict["Vellum.Style.TextBlock.Body"]);
+                Assert.NotNull(typoDict["Vellum.Style.TextBlock.Secondary"]);
+                Assert.NotNull(typoDict["Vellum.Style.TextBlock.Heading"]);
 
                 var themeDict = new ResourceDictionary
                 {
-                    Source = new Uri("pack://application:,,,/VellumUI;component/Themes/ZenTheme.xaml", UriKind.Absolute)
+                    Source = new Uri("pack://application:,,,/VellumUI;component/Themes/VellumTheme.xaml", UriKind.Absolute)
                 };
 
                 Assert.NotNull(themeDict[typeof(TextBlock)]);
 
                 var textBlock = new TextBlock
                 {
-                    Style = (Style)typoDict["Zen.Style.TextBlock.Body"],
+                    Style = (Style)typoDict["Vellum.Style.TextBlock.Body"],
                     Text = "Test Body Text"
                 };
 
@@ -451,13 +451,13 @@ namespace VellumUi.Tests
         }
 
         [Fact]
-        public void Test_DemoViews_InitializationWithZenTheme()
+        public void Test_DemoViews_InitializationWithVellumTheme()
         {
             RunInSta(() =>
             {
                 var themeDict = new ResourceDictionary
                 {
-                    Source = new Uri("pack://application:,,,/VellumUI;component/Themes/ZenTheme.xaml", UriKind.Absolute)
+                    Source = new Uri("pack://application:,,,/VellumUI;component/Themes/VellumTheme.xaml", UriKind.Absolute)
                 };
 
                 var views = new (string Name, Func<FrameworkElement> Factory)[]
@@ -499,7 +499,7 @@ namespace VellumUi.Tests
             {
                 var themeDict = new ResourceDictionary
                 {
-                    Source = new Uri("pack://application:,,,/VellumUI;component/Themes/ZenTheme.xaml", UriKind.Absolute)
+                    Source = new Uri("pack://application:,,,/VellumUI;component/Themes/VellumTheme.xaml", UriKind.Absolute)
                 };
 
                 var window = new VellumUI.Demo.MainWindow();
@@ -566,23 +566,23 @@ namespace VellumUi.Tests
         }
 
         [Fact]
-        public void Test_ZenNav_VisualHierarchyAndSections()
+        public void Test_VellumNav_VisualHierarchyAndSections()
         {
             RunInSta(() =>
             {
                 var themeDict = new ResourceDictionary
                 {
-                    Source = new Uri("pack://application:,,,/VellumUI;component/Themes/ZenTheme.xaml", UriKind.Absolute)
+                    Source = new Uri("pack://application:,,,/VellumUI;component/Themes/VellumTheme.xaml", UriKind.Absolute)
                 };
 
-                var nav = new ZenLeftNav();
+                var nav = new VellumLeftNav();
                 nav.Resources.MergedDictionaries.Add(themeDict);
 
-                var section = new ZenNavSection { Header = "TEST SECTION" };
+                var section = new VellumNavSection { Header = "TEST SECTION" };
                 section.Resources.MergedDictionaries.Add(themeDict);
 
-                var item1 = new ZenNavItem { Header = "Item 1", IsSelected = true };
-                var item2 = new ZenNavItem { Header = "Item 2" };
+                var item1 = new VellumNavItem { Header = "Item 1", IsSelected = true };
+                var item2 = new VellumNavItem { Header = "Item 2" };
                 item1.Resources.MergedDictionaries.Add(themeDict);
                 item2.Resources.MergedDictionaries.Add(themeDict);
 
@@ -609,26 +609,26 @@ namespace VellumUi.Tests
         }
 
         [Fact]
-        public void Test_ZenNavSection_And_NavItem_CompactProperties()
+        public void Test_VellumNavSection_And_NavItem_CompactProperties()
         {
             RunInSta(() =>
             {
-                var section = new ZenNavSection { Header = "GROUP 1", IsCompact = true };
+                var section = new VellumNavSection { Header = "GROUP 1", IsCompact = true };
                 Assert.True(section.IsCompact);
                 Assert.Equal("GROUP 1", section.Header);
 
-                var item = new ZenNavItem { Header = "Home", IsCompact = true };
+                var item = new VellumNavItem { Header = "Home", IsCompact = true };
                 Assert.True(item.IsCompact);
                 Assert.Equal("Home", item.Header);
             });
         }
 
         [Fact]
-        public void Test_ZenTag_PropertiesAndEvents()
+        public void Test_VellumTag_PropertiesAndEvents()
         {
             RunInSta(() =>
             {
-                var tag = new ZenTag
+                var tag = new VellumTag
                 {
                     Content = "Kubernetes",
                     IsSelectable = true,
@@ -649,10 +649,10 @@ namespace VellumUi.Tests
 
                 var themeDict = new ResourceDictionary
                 {
-                    Source = new Uri("pack://application:,,,/VellumUI;component/Themes/ZenTheme.xaml", UriKind.Absolute)
+                    Source = new Uri("pack://application:,,,/VellumUI;component/Themes/VellumTheme.xaml", UriKind.Absolute)
                 };
                 tag.Resources.MergedDictionaries.Add(themeDict);
-                tag.Style = (Style)themeDict[typeof(ZenTag)];
+                tag.Style = (Style)themeDict[typeof(VellumTag)];
                 tag.ApplyTemplate();
                 tag.Measure(new Size(120, 24));
                 tag.Arrange(new Rect(0, 0, 120, 24));
@@ -662,14 +662,14 @@ namespace VellumUi.Tests
         }
 
         [Fact]
-        public void Test_ZenSegmentedControl_ItemsAndSelection()
+        public void Test_VellumSegmentedControl_ItemsAndSelection()
         {
             RunInSta(() =>
             {
-                var control = new ZenSegmentedControl();
-                var item1 = new ZenSegmentedItem { Content = "Day", IsChecked = true };
-                var item2 = new ZenSegmentedItem { Content = "Week", BadgeText = "7" };
-                var item3 = new ZenSegmentedItem { Content = "Month" };
+                var control = new VellumSegmentedControl();
+                var item1 = new VellumSegmentedItem { Content = "Day", IsChecked = true };
+                var item2 = new VellumSegmentedItem { Content = "Week", BadgeText = "7" };
+                var item3 = new VellumSegmentedItem { Content = "Month" };
 
                 control.Items.Add(item1);
                 control.Items.Add(item2);
@@ -681,7 +681,7 @@ namespace VellumUi.Tests
 
                 var themeDict = new ResourceDictionary
                 {
-                    Source = new Uri("pack://application:,,,/VellumUI;component/Themes/ZenTheme.xaml", UriKind.Absolute)
+                    Source = new Uri("pack://application:,,,/VellumUI;component/Themes/VellumTheme.xaml", UriKind.Absolute)
                 };
                 control.Resources.MergedDictionaries.Add(themeDict);
                 item1.Resources.MergedDictionaries.Add(themeDict);
@@ -697,17 +697,17 @@ namespace VellumUi.Tests
         }
 
         [Fact]
-        public void Test_ZenStatCard_PropertiesAndLayout()
+        public void Test_VellumStatCard_PropertiesAndLayout()
         {
             RunInSta(() =>
             {
-                var stat = new ZenStatCard
+                var stat = new VellumStatCard
                 {
                     Title = "CPU LOAD",
                     Value = "42.5",
                     Unit = "%",
                     TrendText = "+3.1%",
-                    TrendDirection = ZenTrendDirection.Up,
+                    TrendDirection = VellumTrendDirection.Up,
                     Description = "peak workload",
                     ShowTopAccent = true
                 };
@@ -716,15 +716,15 @@ namespace VellumUi.Tests
                 Assert.Equal("42.5", stat.Value);
                 Assert.Equal("%", stat.Unit);
                 Assert.Equal("+3.1%", stat.TrendText);
-                Assert.Equal(ZenTrendDirection.Up, stat.TrendDirection);
+                Assert.Equal(VellumTrendDirection.Up, stat.TrendDirection);
                 Assert.True(stat.ShowTopAccent);
 
                 var themeDict = new ResourceDictionary
                 {
-                    Source = new Uri("pack://application:,,,/VellumUI;component/Themes/ZenTheme.xaml", UriKind.Absolute)
+                    Source = new Uri("pack://application:,,,/VellumUI;component/Themes/VellumTheme.xaml", UriKind.Absolute)
                 };
                 stat.Resources.MergedDictionaries.Add(themeDict);
-                stat.Style = (Style)themeDict[typeof(ZenStatCard)];
+                stat.Style = (Style)themeDict[typeof(VellumStatCard)];
                 stat.ApplyTemplate();
                 stat.Measure(new Size(200, 100));
                 stat.Arrange(new Rect(0, 0, 200, 100));
@@ -734,21 +734,21 @@ namespace VellumUi.Tests
         }
 
         [Fact]
-        public void Test_ZenCallout_PropertiesAndDismiss()
+        public void Test_VellumCallout_PropertiesAndDismiss()
         {
             RunInSta(() =>
             {
-                var callout = new ZenCallout
+                var callout = new VellumCallout
                 {
                     Title = "Maintenance Notice",
                     Content = "Cluster updates in progress",
-                    Severity = ZenCalloutSeverity.Warning,
+                    Severity = VellumCalloutSeverity.Warning,
                     IsDismissible = true
                 };
 
                 Assert.Equal("Maintenance Notice", callout.Title);
                 Assert.Equal("Cluster updates in progress", callout.Content);
-                Assert.Equal(ZenCalloutSeverity.Warning, callout.Severity);
+                Assert.Equal(VellumCalloutSeverity.Warning, callout.Severity);
                 Assert.True(callout.IsDismissible);
                 Assert.Equal(Visibility.Visible, callout.Visibility);
 
@@ -761,10 +761,10 @@ namespace VellumUi.Tests
 
                 var themeDict = new ResourceDictionary
                 {
-                    Source = new Uri("pack://application:,,,/VellumUI;component/Themes/ZenTheme.xaml", UriKind.Absolute)
+                    Source = new Uri("pack://application:,,,/VellumUI;component/Themes/VellumTheme.xaml", UriKind.Absolute)
                 };
                 callout.Resources.MergedDictionaries.Add(themeDict);
-                callout.Style = (Style)themeDict[typeof(ZenCallout)];
+                callout.Style = (Style)themeDict[typeof(VellumCallout)];
                 callout.ApplyTemplate();
                 callout.Measure(new Size(300, 60));
                 callout.Arrange(new Rect(0, 0, 300, 60));
@@ -779,47 +779,47 @@ namespace VellumUi.Tests
             {
                 var themeDict = new ResourceDictionary
                 {
-                    Source = new Uri("pack://application:,,,/VellumUI;component/Themes/ZenTheme.xaml", UriKind.Absolute)
+                    Source = new Uri("pack://application:,,,/VellumUI;component/Themes/VellumTheme.xaml", UriKind.Absolute)
                 };
 
-                // ZenCard
-                var card = new ZenCard { Header = "Card Header", Content = "Card Content" };
+                // VellumCard
+                var card = new VellumCard { Header = "Card Header", Content = "Card Content" };
                 card.Resources.MergedDictionaries.Add(themeDict);
-                card.Style = (Style)themeDict[typeof(ZenCard)];
+                card.Style = (Style)themeDict[typeof(VellumCard)];
                 card.ApplyTemplate();
                 card.Measure(new Size(200, 100));
                 card.Arrange(new Rect(0, 0, 200, 100));
                 card.UpdateLayout();
                 Assert.Equal(new CornerRadius(2), card.CornerRadius);
 
-                // ZenBadge
-                var badge = new ZenBadge { Content = "TEST" };
+                // VellumBadge
+                var badge = new VellumBadge { Content = "TEST" };
                 badge.Resources.MergedDictionaries.Add(themeDict);
-                badge.Style = (Style)themeDict[typeof(ZenBadge)];
+                badge.Style = (Style)themeDict[typeof(VellumBadge)];
                 badge.ApplyTemplate();
                 badge.Measure(new Size(100, 30));
                 badge.Arrange(new Rect(0, 0, 100, 30));
                 badge.UpdateLayout();
                 Assert.Equal(new CornerRadius(2), badge.CornerRadius);
 
-                // ZenTag
-                var tag = new ZenTag { Content = "Tag Content" };
+                // VellumTag
+                var tag = new VellumTag { Content = "Tag Content" };
                 tag.Resources.MergedDictionaries.Add(themeDict);
-                tag.Style = (Style)themeDict[typeof(ZenTag)];
+                tag.Style = (Style)themeDict[typeof(VellumTag)];
                 tag.ApplyTemplate();
                 tag.Measure(new Size(100, 30));
                 tag.Arrange(new Rect(0, 0, 100, 30));
                 tag.UpdateLayout();
                 Assert.Equal(new CornerRadius(2), tag.CornerRadius);
 
-                // ZenSegmentedControl & ZenSegmentedItem
-                var segCtrl = new ZenSegmentedControl();
-                var segItem = new ZenSegmentedItem { Content = "Item 1" };
+                // VellumSegmentedControl & VellumSegmentedItem
+                var segCtrl = new VellumSegmentedControl();
+                var segItem = new VellumSegmentedItem { Content = "Item 1" };
                 segCtrl.Items.Add(segItem);
                 segCtrl.Resources.MergedDictionaries.Add(themeDict);
                 segItem.Resources.MergedDictionaries.Add(themeDict);
-                segCtrl.Style = (Style)themeDict[typeof(ZenSegmentedControl)];
-                segItem.Style = (Style)themeDict[typeof(ZenSegmentedItem)];
+                segCtrl.Style = (Style)themeDict[typeof(VellumSegmentedControl)];
+                segItem.Style = (Style)themeDict[typeof(VellumSegmentedItem)];
                 segCtrl.ApplyTemplate();
                 segItem.ApplyTemplate();
                 segCtrl.Measure(new Size(200, 40));
@@ -828,34 +828,34 @@ namespace VellumUi.Tests
                 Assert.Equal(new CornerRadius(2), segCtrl.CornerRadius);
                 Assert.Equal(new CornerRadius(2), segItem.CornerRadius);
 
-                // ZenStatCard
-                var statCard = new ZenStatCard { Title = "STAT", Value = "100" };
+                // VellumStatCard
+                var statCard = new VellumStatCard { Title = "STAT", Value = "100" };
                 statCard.Resources.MergedDictionaries.Add(themeDict);
-                statCard.Style = (Style)themeDict[typeof(ZenStatCard)];
+                statCard.Style = (Style)themeDict[typeof(VellumStatCard)];
                 statCard.ApplyTemplate();
                 statCard.Measure(new Size(200, 100));
                 statCard.Arrange(new Rect(0, 0, 200, 100));
                 statCard.UpdateLayout();
                 Assert.Equal(new CornerRadius(2), statCard.CornerRadius);
 
-                // ZenCallout
-                var callout = new ZenCallout { Title = "Callout Title" };
+                // VellumCallout
+                var callout = new VellumCallout { Title = "Callout Title" };
                 callout.Resources.MergedDictionaries.Add(themeDict);
-                callout.Style = (Style)themeDict[typeof(ZenCallout)];
+                callout.Style = (Style)themeDict[typeof(VellumCallout)];
                 callout.ApplyTemplate();
                 callout.Measure(new Size(300, 60));
                 callout.Arrange(new Rect(0, 0, 300, 60));
                 callout.UpdateLayout();
                 Assert.Equal(new CornerRadius(2), callout.CornerRadius);
 
-                // ZenTabControl & ZenTabPage
-                var tabCtrl = new ZenTabControl();
-                var tabPage = new ZenTabPage { Header = "Page 1", Content = "Page Content", Icon = Geometry.Parse("M0,0 L10,10"), BadgeText = "NEW", IsClosable = true };
+                // VellumTabControl & VellumTabPage
+                var tabCtrl = new VellumTabControl();
+                var tabPage = new VellumTabPage { Header = "Page 1", Content = "Page Content", Icon = Geometry.Parse("M0,0 L10,10"), BadgeText = "NEW", IsClosable = true };
                 tabCtrl.Items.Add(tabPage);
                 tabCtrl.Resources.MergedDictionaries.Add(themeDict);
                 tabPage.Resources.MergedDictionaries.Add(themeDict);
-                tabCtrl.Style = (Style)themeDict[typeof(ZenTabControl)];
-                tabPage.Style = (Style)themeDict[typeof(ZenTabPage)];
+                tabCtrl.Style = (Style)themeDict[typeof(VellumTabControl)];
+                tabPage.Style = (Style)themeDict[typeof(VellumTabPage)];
                 tabCtrl.ApplyTemplate();
                 tabPage.ApplyTemplate();
                 tabCtrl.Measure(new Size(400, 200));
@@ -867,30 +867,30 @@ namespace VellumUi.Tests
         }
 
         [Fact]
-        public void Test_ZenTabControl_PropertiesAndStyles()
+        public void Test_VellumTabControl_PropertiesAndStyles()
         {
             RunInSta(() =>
             {
-                var tabControl = new ZenTabControl
+                var tabControl = new VellumTabControl
                 {
-                    TabStyle = ZenTabStyle.Pill,
+                    TabStyle = VellumTabStyle.Pill,
                     ShowAddButton = true,
                     AddTabToolTip = "Add New Workspace"
                 };
 
-                Assert.Equal(ZenTabStyle.Pill, tabControl.TabStyle);
+                Assert.Equal(VellumTabStyle.Pill, tabControl.TabStyle);
                 Assert.True(tabControl.ShowAddButton);
                 Assert.Equal("Add New Workspace", tabControl.AddTabToolTip);
                 Assert.Equal(new CornerRadius(2), tabControl.CornerRadius);
 
-                var page1 = new ZenTabPage
+                var page1 = new VellumTabPage
                 {
                     Header = "Overview",
                     BadgeText = "Active",
                     IsClosable = false
                 };
 
-                var page2 = new ZenTabItem
+                var page2 = new VellumTabItem
                 {
                     Header = "Logs",
                     BadgeText = "12",
@@ -909,17 +909,17 @@ namespace VellumUi.Tests
         }
 
         [Fact]
-        public void Test_ZenTabPage_CloseCommandAndEvent()
+        public void Test_VellumTabPage_CloseCommandAndEvent()
         {
             RunInSta(() =>
             {
-                var tabControl = new ZenTabControl();
+                var tabControl = new VellumTabControl();
                 bool customCommandExecuted = false;
                 bool closedEventRaised = false;
 
                 var customCloseCommand = new RelayCommandTest(_ => customCommandExecuted = true);
 
-                var page = new ZenTabPage
+                var page = new VellumTabPage
                 {
                     Header = "Terminal",
                     IsClosable = true,
@@ -940,14 +940,14 @@ namespace VellumUi.Tests
         }
 
         [Fact]
-        public void Test_ZenTabPage_CloseRequested_Cancellation()
+        public void Test_VellumTabPage_CloseRequested_Cancellation()
         {
             RunInSta(() =>
             {
-                var tabControl = new ZenTabControl();
+                var tabControl = new VellumTabControl();
                 bool closedEventRaised = false;
 
-                var page = new ZenTabPage
+                var page = new VellumTabPage
                 {
                     Header = "Unsaved Document",
                     IsClosable = true
@@ -969,23 +969,23 @@ namespace VellumUi.Tests
         }
 
         [Fact]
-        public void Test_ZenDatePicker_PropertiesAndTemplate()
+        public void Test_VellumDatePicker_PropertiesAndTemplate()
         {
             RunInSta(() =>
             {
                 var themeDict = new ResourceDictionary
                 {
-                    Source = new Uri("pack://application:,,,/VellumUI;component/Themes/ZenTheme.xaml", UriKind.Absolute)
+                    Source = new Uri("pack://application:,,,/VellumUI;component/Themes/VellumTheme.xaml", UriKind.Absolute)
                 };
 
-                var datePicker = new ZenDatePicker
+                var datePicker = new VellumDatePicker
                 {
                     Placeholder = "Pick date...",
                     CornerRadius = new CornerRadius(3),
                     SelectedDate = new DateTime(2026, 11, 12)
                 };
                 datePicker.Resources.MergedDictionaries.Add(themeDict);
-                datePicker.Style = (Style)themeDict[typeof(ZenDatePicker)];
+                datePicker.Style = (Style)themeDict[typeof(VellumDatePicker)];
 
                 Assert.Equal("Pick date...", datePicker.Placeholder);
                 Assert.Equal(new CornerRadius(3), datePicker.CornerRadius);
@@ -1008,7 +1008,7 @@ namespace VellumUi.Tests
             {
                 var themeDict = new ResourceDictionary
                 {
-                    Source = new Uri("pack://application:,,,/VellumUI;component/Themes/ZenTheme.xaml", UriKind.Absolute)
+                    Source = new Uri("pack://application:,,,/VellumUI;component/Themes/VellumTheme.xaml", UriKind.Absolute)
                 };
 
                 var calendar = new Calendar
@@ -1030,11 +1030,11 @@ namespace VellumUi.Tests
         }
 
         [Fact]
-        public void Test_ZenColorPicker_RgbAndHexSync()
+        public void Test_VellumColorPicker_RgbAndHexSync()
         {
             RunInSta(() =>
             {
-                var colorPicker = new ZenColorPicker();
+                var colorPicker = new VellumColorPicker();
 
                 // Initial default check (Cyan #0EA5E9)
                 Assert.Equal(Color.FromRgb(14, 165, 233), colorPicker.SelectedColor);
@@ -1068,21 +1068,21 @@ namespace VellumUi.Tests
         }
 
         [Fact]
-        public void Test_ZenColorPicker_PaletteSelectionAndModes()
+        public void Test_VellumColorPicker_PaletteSelectionAndModes()
         {
             RunInSta(() =>
             {
                 var themeDict = new ResourceDictionary
                 {
-                    Source = new Uri("pack://application:,,,/VellumUI;component/Themes/ZenTheme.xaml", UriKind.Absolute)
+                    Source = new Uri("pack://application:,,,/VellumUI;component/Themes/VellumTheme.xaml", UriKind.Absolute)
                 };
 
-                var colorPicker = new ZenColorPicker
+                var colorPicker = new VellumColorPicker
                 {
-                    DisplayMode = ZenColorPickerMode.Inline
+                    DisplayMode = VellumColorPickerMode.Inline
                 };
                 colorPicker.Resources.MergedDictionaries.Add(themeDict);
-                colorPicker.Style = (Style)themeDict[typeof(ZenColorPicker)];
+                colorPicker.Style = (Style)themeDict[typeof(VellumColorPicker)];
 
                 Assert.NotNull(colorPicker.PaletteColors);
                 Assert.NotEmpty(colorPicker.PaletteColors);
@@ -1111,7 +1111,7 @@ namespace VellumUi.Tests
             {
                 var themeDict = new ResourceDictionary
                 {
-                    Source = new Uri("pack://application:,,,/VellumUI;component/Themes/ZenTheme.xaml", UriKind.Absolute)
+                    Source = new Uri("pack://application:,,,/VellumUI;component/Themes/VellumTheme.xaml", UriKind.Absolute)
                 };
 
                 // 1. Test ViewModel logic
@@ -1187,17 +1187,17 @@ namespace VellumUi.Tests
                 Assert.True(view.DesiredSize.Width > 0);
                 Assert.True(view.DesiredSize.Height > 0);
 
-                var searchBox = FindVisualChild<ZenSearchBox>(view);
+                var searchBox = FindVisualChild<VellumSearchBox>(view);
                 Assert.NotNull(searchBox);
 
-                var cards = new List<ZenCard>();
+                var cards = new List<VellumCard>();
                 void CollectCards(DependencyObject parent)
                 {
                     int count = VisualTreeHelper.GetChildrenCount(parent);
                     for (int i = 0; i < count; i++)
                     {
                         var child = VisualTreeHelper.GetChild(parent, i);
-                        if (child is ZenCard c) cards.Add(c);
+                        if (child is VellumCard c) cards.Add(c);
                         CollectCards(child);
                     }
                 }

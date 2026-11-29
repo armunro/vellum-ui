@@ -4,18 +4,18 @@ using System.Windows.Media;
 
 namespace VellumUI.Controls
 {
-    public class ZenDatePicker : DatePicker
+    public class VellumDatePicker : DatePicker
     {
-        static ZenDatePicker()
+        static VellumDatePicker()
         {
-            DefaultStyleKeyProperty.OverrideMetadata(typeof(ZenDatePicker), new FrameworkPropertyMetadata(typeof(ZenDatePicker)));
+            DefaultStyleKeyProperty.OverrideMetadata(typeof(VellumDatePicker), new FrameworkPropertyMetadata(typeof(VellumDatePicker)));
         }
 
         public static readonly DependencyProperty CornerRadiusProperty =
             DependencyProperty.Register(
                 nameof(CornerRadius),
                 typeof(CornerRadius),
-                typeof(ZenDatePicker),
+                typeof(VellumDatePicker),
                 new FrameworkPropertyMetadata(new CornerRadius(2), FrameworkPropertyMetadataOptions.AffectsMeasure | FrameworkPropertyMetadataOptions.AffectsRender));
 
         public CornerRadius CornerRadius
@@ -28,7 +28,7 @@ namespace VellumUI.Controls
             DependencyProperty.Register(
                 nameof(Placeholder),
                 typeof(string),
-                typeof(ZenDatePicker),
+                typeof(VellumDatePicker),
                 new PropertyMetadata("Select date..."));
 
         public string Placeholder
@@ -41,7 +41,7 @@ namespace VellumUI.Controls
             DependencyProperty.Register(
                 nameof(Icon),
                 typeof(Geometry),
-                typeof(ZenDatePicker),
+                typeof(VellumDatePicker),
                 new PropertyMetadata(null));
 
         public Geometry? Icon
@@ -54,7 +54,7 @@ namespace VellumUI.Controls
             DependencyProperty.Register(
                 nameof(AccentBrush),
                 typeof(Brush),
-                typeof(ZenDatePicker),
+                typeof(VellumDatePicker),
                 new PropertyMetadata(null));
 
         public Brush? AccentBrush

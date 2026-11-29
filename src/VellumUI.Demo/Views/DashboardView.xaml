@@ -13,30 +13,30 @@
 
                 <StackPanel Grid.Column="0">
                     <StackPanel Orientation="Horizontal">
-                        <TextBlock Text="System Overview &amp; Infrastructure" Style="{StaticResource Zen.Style.TextBlock.Heading}" />
-                        <controls:ZenStatusIndicator Status="Online" IsPulsing="True" Margin="8,0,0,0" VerticalAlignment="Center" />
-                        <controls:ZenBadge Content="LIVE" Variant="Success" Margin="6,0,0,0" VerticalAlignment="Center" />
+                        <TextBlock Text="System Overview &amp; Infrastructure" Style="{StaticResource Vellum.Style.TextBlock.Heading}" />
+                        <controls:VellumStatusIndicator Status="Online" IsPulsing="True" Margin="8,0,0,0" VerticalAlignment="Center" />
+                        <controls:VellumBadge Content="LIVE" Variant="Success" Margin="6,0,0,0" VerticalAlignment="Center" />
                     </StackPanel>
                     <TextBlock Text="Real-time performance metrics and high-density interface telemetry"
-                               Style="{StaticResource Zen.Style.TextBlock.Secondary}" Margin="0,2,0,0" />
+                               Style="{StaticResource Vellum.Style.TextBlock.Secondary}" Margin="0,2,0,0" />
                 </StackPanel>
 
                 <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
-                    <Button Content="Refresh" Command="{Binding RefreshDataCommand}" Style="{StaticResource Zen.Style.Button.Surface}" Margin="0,0,4,0">
+                    <Button Content="Refresh" Command="{Binding RefreshDataCommand}" Style="{StaticResource Vellum.Style.Button.Surface}" Margin="0,0,4,0">
                         <Button.ContentTemplate>
                             <DataTemplate>
                                 <StackPanel Orientation="Horizontal">
-                                    <Path Data="{StaticResource Zen.Icon.Geometry.Refresh}" Width="11" Height="11" Fill="{StaticResource Zen.Brush.Foreground.VibrantCyan}" Stretch="Uniform" Margin="0,0,4,0" VerticalAlignment="Center" />
+                                    <Path Data="{StaticResource Vellum.Icon.Geometry.Refresh}" Width="11" Height="11" Fill="{StaticResource Vellum.Brush.Foreground.VibrantCyan}" Stretch="Uniform" Margin="0,0,4,0" VerticalAlignment="Center" />
                                     <TextBlock Text="Refresh" VerticalAlignment="Center" />
                                 </StackPanel>
                             </DataTemplate>
                         </Button.ContentTemplate>
                     </Button>
-                    <Button Content="Deploy" Style="{StaticResource Zen.Style.Button.Primary}">
+                    <Button Content="Deploy" Style="{StaticResource Vellum.Style.Button.Primary}">
                         <Button.ContentTemplate>
                             <DataTemplate>
                                 <StackPanel Orientation="Horizontal">
-                                    <Path Data="{StaticResource Zen.Icon.Geometry.Upload}" Width="11" Height="11" Fill="{StaticResource Zen.Brush.Primary.Foreground}" Stretch="Uniform" Margin="0,0,4,0" VerticalAlignment="Center" />
+                                    <Path Data="{StaticResource Vellum.Icon.Geometry.Upload}" Width="11" Height="11" Fill="{StaticResource Vellum.Brush.Primary.Foreground}" Stretch="Uniform" Margin="0,0,4,0" VerticalAlignment="Center" />
                                     <TextBlock Text="Deploy Service" VerticalAlignment="Center" />
                                 </StackPanel>
                             </DataTemplate>
@@ -46,65 +46,65 @@
             </Grid>
 
             <!-- Alert Callout Banner -->
-            <controls:ZenCallout Title="Cluster Maintenance Window Scheduled"
+            <controls:VellumCallout Title="Cluster Maintenance Window Scheduled"
                                  Severity="Info"
                                  IsDismissible="True"
                                  Margin="0,0,0,8"
                                  ActionButtonContent="View Schedule">
                 <TextBlock Text="Automatic rolling updates for US-East cluster nodes will commence tonight at 02:00 UTC with zero downtime." />
-            </controls:ZenCallout>
+            </controls:VellumCallout>
 
             <!-- 4 Quick Sleek Stat Cards -->
             <UniformGrid Columns="4" Margin="0,0,0,8">
                 <!-- StatCard 1: Active Nodes -->
-                <controls:ZenStatCard Title="ACTIVE NODES"
+                <controls:VellumStatCard Title="ACTIVE NODES"
                                       Value="48"
                                       Unit="/ 50"
                                       TrendText="+4.2%"
                                       TrendDirection="Up"
                                       Description="vs yesterday"
-                                      Icon="{StaticResource Zen.Icon.Geometry.Dashboard}"
-                                      AccentBrush="{StaticResource Zen.Brush.Primary}"
+                                      Icon="{StaticResource Vellum.Icon.Geometry.Dashboard}"
+                                      AccentBrush="{StaticResource Vellum.Brush.Primary}"
                                       ShowTopAccent="True"
                                       Margin="0,0,4,0" />
 
                 <!-- StatCard 2: CPU Load -->
-                <controls:ZenStatCard Title="CPU UTILIZATION"
+                <controls:VellumStatCard Title="CPU UTILIZATION"
                                       Value="38.4"
                                       Unit="%"
                                       TrendText="-1.8%"
                                       TrendDirection="Down"
                                       Description="optimal range"
-                                      Icon="{StaticResource Zen.Icon.Geometry.Controls}"
-                                      AccentBrush="{StaticResource Zen.Brush.Secondary}"
+                                      Icon="{StaticResource Vellum.Icon.Geometry.Controls}"
+                                      AccentBrush="{StaticResource Vellum.Brush.Secondary}"
                                       ShowTopAccent="True"
                                       Margin="4,0,4,0">
-                    <ProgressBar Value="38.4" Maximum="100" Height="4" Foreground="{StaticResource Zen.Brush.Secondary}" />
-                </controls:ZenStatCard>
+                    <ProgressBar Value="38.4" Maximum="100" Height="4" Foreground="{StaticResource Vellum.Brush.Secondary}" />
+                </controls:VellumStatCard>
 
                 <!-- StatCard 3: Memory Allocation -->
-                <controls:ZenStatCard Title="MEMORY ALLOCATION"
+                <controls:VellumStatCard Title="MEMORY ALLOCATION"
                                       Value="64.2"
                                       Unit="GB"
                                       TrendText="STABLE"
                                       TrendDirection="Neutral"
                                       Description="128 GB pool total"
-                                      Icon="{StaticResource Zen.Icon.Geometry.Layers}"
-                                      AccentBrush="{StaticResource Zen.Brush.Success}"
+                                      Icon="{StaticResource Vellum.Icon.Geometry.Layers}"
+                                      AccentBrush="{StaticResource Vellum.Brush.Success}"
                                       ShowTopAccent="True"
                                       Margin="4,0,4,0">
-                    <ProgressBar Value="64.2" Maximum="128" Height="10" Style="{StaticResource Zen.Style.ProgressBar.BarGraph}" Foreground="{StaticResource Zen.Brush.Success}" />
-                </controls:ZenStatCard>
+                    <ProgressBar Value="64.2" Maximum="128" Height="10" Style="{StaticResource Vellum.Style.ProgressBar.BarGraph}" Foreground="{StaticResource Vellum.Brush.Success}" />
+                </controls:VellumStatCard>
 
                 <!-- StatCard 4: Network Throughput -->
-                <controls:ZenStatCard Title="THROUGHPUT"
+                <controls:VellumStatCard Title="THROUGHPUT"
                                       Value="1,420"
                                       Unit="req/s"
                                       TrendText="+12.5%"
                                       TrendDirection="Up"
                                       Description="peak 2.8k req/s"
-                                      Icon="{StaticResource Zen.Icon.Geometry.Sparkles}"
-                                      AccentBrush="{StaticResource Zen.Brush.Warning}"
+                                      Icon="{StaticResource Vellum.Icon.Geometry.Sparkles}"
+                                      AccentBrush="{StaticResource Vellum.Brush.Warning}"
                                       ShowTopAccent="True"
                                       Margin="4,0,0,0" />
             </UniformGrid>
@@ -117,10 +117,10 @@
                 </Grid.ColumnDefinitions>
 
                 <!-- Left Column: Production Servers DataGrid -->
-                <controls:ZenCard Grid.Column="0" Header="MANAGED SERVERS" Subtitle="Active compute instances" Margin="0,0,4,0">
-                    <controls:ZenCard.HeaderAction>
-                        <controls:ZenSearchBox Placeholder="Filter servers..." Width="160" Height="24" />
-                    </controls:ZenCard.HeaderAction>
+                <controls:VellumCard Grid.Column="0" Header="MANAGED SERVERS" Subtitle="Active compute instances" Margin="0,0,4,0">
+                    <controls:VellumCard.HeaderAction>
+                        <controls:VellumSearchBox Placeholder="Filter servers..." Width="160" Height="24" />
+                    </controls:VellumCard.HeaderAction>
                     <DataGrid ItemsSource="{Binding Servers}" AutoGenerateColumns="False" CanUserAddRows="False" MinHeight="180">
                         <DataGrid.Columns>
                             <DataGridTextColumn Header="ID" Binding="{Binding ServerId}" Width="100" />
@@ -129,33 +129,33 @@
                             <DataGridTemplateColumn Header="CPU" Width="70">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
-                                        <TextBlock Text="{Binding CpuUsage, StringFormat='{}{0}%'}" Foreground="{StaticResource Zen.Brush.Foreground.VibrantCyan}" />
+                                        <TextBlock Text="{Binding CpuUsage, StringFormat='{}{0}%'}" Foreground="{StaticResource Vellum.Brush.Foreground.VibrantCyan}" />
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellTemplate>
                             </DataGridTemplateColumn>
                             <DataGridTemplateColumn Header="MEMORY" Width="80">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
-                                        <TextBlock Text="{Binding MemoryUsage, StringFormat='{}{0}%'}" Foreground="{StaticResource Zen.Brush.Foreground.VibrantPurple}" />
+                                        <TextBlock Text="{Binding MemoryUsage, StringFormat='{}{0}%'}" Foreground="{StaticResource Vellum.Brush.Foreground.VibrantPurple}" />
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellTemplate>
                             </DataGridTemplateColumn>
                             <DataGridTemplateColumn Header="STATUS" Width="95">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
-                                        <controls:ZenBadge Content="{Binding Status}" Variant="{Binding StatusVariant}" />
+                                        <controls:VellumBadge Content="{Binding Status}" Variant="{Binding StatusVariant}" />
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellTemplate>
                             </DataGridTemplateColumn>
                             <DataGridTextColumn Header="PING" Binding="{Binding Latency}" Width="65" />
                         </DataGrid.Columns>
                     </DataGrid>
-                </controls:ZenCard>
+                </controls:VellumCard>
 
                 <!-- Right Column: System Logs & Tasks -->
                 <StackPanel Grid.Column="1" Margin="4,0,0,0">
                     <!-- Project Tasks -->
-                    <controls:ZenCard Header="ACTIVE TASKS" Subtitle="Milestone targets" Margin="0,0,0,8">
+                    <controls:VellumCard Header="ACTIVE TASKS" Subtitle="Milestone targets" Margin="0,0,0,8">
                         <ListBox ItemsSource="{Binding Tasks}" MaxHeight="130">
                             <ListBox.ItemTemplate>
                                 <DataTemplate>
@@ -167,30 +167,30 @@
                                         </Grid.ColumnDefinitions>
                                         <CheckBox Grid.Column="0" IsChecked="{Binding IsCompleted}" VerticalAlignment="Center" Margin="0,0,6,0" />
                                         <TextBlock Grid.Column="1" Text="{Binding Title}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
-                                        <controls:ZenBadge Grid.Column="2" Content="{Binding Priority}" Variant="{Binding PriorityVariant}" Margin="4,0,0,0" />
+                                        <controls:VellumBadge Grid.Column="2" Content="{Binding Priority}" Variant="{Binding PriorityVariant}" Margin="4,0,0,0" />
                                     </Grid>
                                 </DataTemplate>
                             </ListBox.ItemTemplate>
                         </ListBox>
-                    </controls:ZenCard>
+                    </controls:VellumCard>
 
                     <!-- Realtime Telemetry Logs -->
-                    <controls:ZenCard Header="TELEMETRY LOGS" Subtitle="Real-time events">
+                    <controls:VellumCard Header="TELEMETRY LOGS" Subtitle="Real-time events">
                         <ListBox ItemsSource="{Binding Logs}" MaxHeight="120">
                             <ListBox.ItemTemplate>
                                 <DataTemplate>
                                     <StackPanel Margin="0,1">
                                         <StackPanel Orientation="Horizontal">
-                                            <TextBlock Text="{Binding Timestamp}" Style="{StaticResource Zen.Style.TextBlock.Code}" Margin="0,0,6,0" />
-                                            <controls:ZenBadge Content="{Binding Level}" Variant="{Binding LevelVariant}" />
-                                            <TextBlock Text="{Binding Source}" Style="{StaticResource Zen.Style.TextBlock.Muted}" Margin="6,0,0,0" />
+                                            <TextBlock Text="{Binding Timestamp}" Style="{StaticResource Vellum.Style.TextBlock.Code}" Margin="0,0,6,0" />
+                                            <controls:VellumBadge Content="{Binding Level}" Variant="{Binding LevelVariant}" />
+                                            <TextBlock Text="{Binding Source}" Style="{StaticResource Vellum.Style.TextBlock.Muted}" Margin="6,0,0,0" />
                                         </StackPanel>
-                                        <TextBlock Text="{Binding Message}" Foreground="{StaticResource Zen.Brush.Foreground.Secondary}" FontSize="{StaticResource Zen.Font.Size.Caption}" Margin="0,1,0,0" />
+                                        <TextBlock Text="{Binding Message}" Foreground="{StaticResource Vellum.Brush.Foreground.Secondary}" FontSize="{StaticResource Vellum.Font.Size.Caption}" Margin="0,1,0,0" />
                                     </StackPanel>
                                 </DataTemplate>
                             </ListBox.ItemTemplate>
                         </ListBox>
-                    </controls:ZenCard>
+                    </controls:VellumCard>
                 </StackPanel>
             </Grid>
         </StackPanel>

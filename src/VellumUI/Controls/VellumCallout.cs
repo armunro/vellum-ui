@@ -5,7 +5,7 @@ using System.Windows.Media;
 
 namespace VellumUI.Controls
 {
-    public enum ZenCalloutSeverity
+    public enum VellumCalloutSeverity
     {
         Info,
         Success,
@@ -13,15 +13,15 @@ namespace VellumUI.Controls
         Error
     }
 
-    public class ZenCallout : ContentControl
+    public class VellumCallout : ContentControl
     {
-        static ZenCallout()
+        static VellumCallout()
         {
-            DefaultStyleKeyProperty.OverrideMetadata(typeof(ZenCallout), new FrameworkPropertyMetadata(typeof(ZenCallout)));
+            DefaultStyleKeyProperty.OverrideMetadata(typeof(VellumCallout), new FrameworkPropertyMetadata(typeof(VellumCallout)));
         }
 
         public static readonly DependencyProperty TitleProperty =
-            DependencyProperty.Register(nameof(Title), typeof(string), typeof(ZenCallout), new PropertyMetadata(string.Empty));
+            DependencyProperty.Register(nameof(Title), typeof(string), typeof(VellumCallout), new PropertyMetadata(string.Empty));
 
         public string Title
         {
@@ -30,16 +30,16 @@ namespace VellumUI.Controls
         }
 
         public static readonly DependencyProperty SeverityProperty =
-            DependencyProperty.Register(nameof(Severity), typeof(ZenCalloutSeverity), typeof(ZenCallout), new PropertyMetadata(ZenCalloutSeverity.Info));
+            DependencyProperty.Register(nameof(Severity), typeof(VellumCalloutSeverity), typeof(VellumCallout), new PropertyMetadata(VellumCalloutSeverity.Info));
 
-        public ZenCalloutSeverity Severity
+        public VellumCalloutSeverity Severity
         {
-            get => (ZenCalloutSeverity)GetValue(SeverityProperty);
+            get => (VellumCalloutSeverity)GetValue(SeverityProperty);
             set => SetValue(SeverityProperty, value);
         }
 
         public static readonly DependencyProperty IsDismissibleProperty =
-            DependencyProperty.Register(nameof(IsDismissible), typeof(bool), typeof(ZenCallout), new PropertyMetadata(false));
+            DependencyProperty.Register(nameof(IsDismissible), typeof(bool), typeof(VellumCallout), new PropertyMetadata(false));
 
         public bool IsDismissible
         {
@@ -48,7 +48,7 @@ namespace VellumUI.Controls
         }
 
         public static readonly DependencyProperty IconProperty =
-            DependencyProperty.Register(nameof(Icon), typeof(Geometry), typeof(ZenCallout), new PropertyMetadata(null));
+            DependencyProperty.Register(nameof(Icon), typeof(Geometry), typeof(VellumCallout), new PropertyMetadata(null));
 
         public Geometry Icon
         {
@@ -60,7 +60,7 @@ namespace VellumUI.Controls
             DependencyProperty.Register(
                 nameof(CornerRadius),
                 typeof(CornerRadius),
-                typeof(ZenCallout),
+                typeof(VellumCallout),
                 new FrameworkPropertyMetadata(new CornerRadius(2), FrameworkPropertyMetadataOptions.AffectsMeasure | FrameworkPropertyMetadataOptions.AffectsRender));
 
         public CornerRadius CornerRadius
@@ -70,7 +70,7 @@ namespace VellumUI.Controls
         }
 
         public static readonly DependencyProperty DismissCommandProperty =
-            DependencyProperty.Register(nameof(DismissCommand), typeof(ICommand), typeof(ZenCallout), new PropertyMetadata(null));
+            DependencyProperty.Register(nameof(DismissCommand), typeof(ICommand), typeof(VellumCallout), new PropertyMetadata(null));
 
         public ICommand DismissCommand
         {
@@ -79,7 +79,7 @@ namespace VellumUI.Controls
         }
 
         public static readonly DependencyProperty ActionButtonContentProperty =
-            DependencyProperty.Register(nameof(ActionButtonContent), typeof(object), typeof(ZenCallout), new PropertyMetadata(null));
+            DependencyProperty.Register(nameof(ActionButtonContent), typeof(object), typeof(VellumCallout), new PropertyMetadata(null));
 
         public object ActionButtonContent
         {
@@ -88,7 +88,7 @@ namespace VellumUI.Controls
         }
 
         public static readonly DependencyProperty ActionCommandProperty =
-            DependencyProperty.Register(nameof(ActionCommand), typeof(ICommand), typeof(ZenCallout), new PropertyMetadata(null));
+            DependencyProperty.Register(nameof(ActionCommand), typeof(ICommand), typeof(VellumCallout), new PropertyMetadata(null));
 
         public ICommand ActionCommand
         {
@@ -97,7 +97,7 @@ namespace VellumUI.Controls
         }
 
         public static readonly RoutedEvent DismissedEvent =
-            EventManager.RegisterRoutedEvent(nameof(Dismissed), RoutingStrategy.Bubble, typeof(RoutedEventHandler), typeof(ZenCallout));
+            EventManager.RegisterRoutedEvent(nameof(Dismissed), RoutingStrategy.Bubble, typeof(RoutedEventHandler), typeof(VellumCallout));
 
         public event RoutedEventHandler Dismissed
         {

@@ -4,15 +4,15 @@ using System.Windows.Media;
 
 namespace VellumUI.Controls
 {
-    public class ZenToggleSwitch : ToggleButton
+    public class VellumToggleSwitch : ToggleButton
     {
-        static ZenToggleSwitch()
+        static VellumToggleSwitch()
         {
-            DefaultStyleKeyProperty.OverrideMetadata(typeof(ZenToggleSwitch), new FrameworkPropertyMetadata(typeof(ZenToggleSwitch)));
+            DefaultStyleKeyProperty.OverrideMetadata(typeof(VellumToggleSwitch), new FrameworkPropertyMetadata(typeof(VellumToggleSwitch)));
         }
 
         public static readonly DependencyProperty OnContentProperty =
-            DependencyProperty.Register(nameof(OnContent), typeof(object), typeof(ZenToggleSwitch), new PropertyMetadata("ON"));
+            DependencyProperty.Register(nameof(OnContent), typeof(object), typeof(VellumToggleSwitch), new PropertyMetadata("ON"));
 
         public object? OnContent
         {
@@ -21,7 +21,7 @@ namespace VellumUI.Controls
         }
 
         public static readonly DependencyProperty OffContentProperty =
-            DependencyProperty.Register(nameof(OffContent), typeof(object), typeof(ZenToggleSwitch), new PropertyMetadata("OFF"));
+            DependencyProperty.Register(nameof(OffContent), typeof(object), typeof(VellumToggleSwitch), new PropertyMetadata("OFF"));
 
         public object? OffContent
         {
@@ -30,7 +30,7 @@ namespace VellumUI.Controls
         }
 
         public static readonly DependencyProperty AccentBrushProperty =
-            DependencyProperty.Register(nameof(AccentBrush), typeof(Brush), typeof(ZenToggleSwitch), new PropertyMetadata(null));
+            DependencyProperty.Register(nameof(AccentBrush), typeof(Brush), typeof(VellumToggleSwitch), new PropertyMetadata(null));
 
         public Brush? AccentBrush
         {

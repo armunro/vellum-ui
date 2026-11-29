@@ -4,7 +4,7 @@ using System.Windows.Media;
 
 namespace VellumUI.Controls
 {
-    public enum ZenStatusType
+    public enum VellumStatusType
     {
         Online,
         Offline,
@@ -14,24 +14,24 @@ namespace VellumUI.Controls
         Custom
     }
 
-    public class ZenStatusIndicator : Control
+    public class VellumStatusIndicator : Control
     {
-        static ZenStatusIndicator()
+        static VellumStatusIndicator()
         {
-            DefaultStyleKeyProperty.OverrideMetadata(typeof(ZenStatusIndicator), new FrameworkPropertyMetadata(typeof(ZenStatusIndicator)));
+            DefaultStyleKeyProperty.OverrideMetadata(typeof(VellumStatusIndicator), new FrameworkPropertyMetadata(typeof(VellumStatusIndicator)));
         }
 
         public static readonly DependencyProperty StatusProperty =
-            DependencyProperty.Register(nameof(Status), typeof(ZenStatusType), typeof(ZenStatusIndicator), new PropertyMetadata(ZenStatusType.Online));
+            DependencyProperty.Register(nameof(Status), typeof(VellumStatusType), typeof(VellumStatusIndicator), new PropertyMetadata(VellumStatusType.Online));
 
-        public ZenStatusType Status
+        public VellumStatusType Status
         {
-            get => (ZenStatusType)GetValue(StatusProperty);
+            get => (VellumStatusType)GetValue(StatusProperty);
             set => SetValue(StatusProperty, value);
         }
 
         public static readonly DependencyProperty SizeProperty =
-            DependencyProperty.Register(nameof(Size), typeof(double), typeof(ZenStatusIndicator), new PropertyMetadata(8.0));
+            DependencyProperty.Register(nameof(Size), typeof(double), typeof(VellumStatusIndicator), new PropertyMetadata(8.0));
 
         public double Size
         {
@@ -40,7 +40,7 @@ namespace VellumUI.Controls
         }
 
         public static readonly DependencyProperty IsPulsingProperty =
-            DependencyProperty.Register(nameof(IsPulsing), typeof(bool), typeof(ZenStatusIndicator), new PropertyMetadata(false));
+            DependencyProperty.Register(nameof(IsPulsing), typeof(bool), typeof(VellumStatusIndicator), new PropertyMetadata(false));
 
         public bool IsPulsing
         {
@@ -49,7 +49,7 @@ namespace VellumUI.Controls
         }
 
         public static readonly DependencyProperty CustomBrushProperty =
-            DependencyProperty.Register(nameof(CustomBrush), typeof(Brush), typeof(ZenStatusIndicator), new PropertyMetadata(null));
+            DependencyProperty.Register(nameof(CustomBrush), typeof(Brush), typeof(VellumStatusIndicator), new PropertyMetadata(null));
 
         public Brush? CustomBrush
         {

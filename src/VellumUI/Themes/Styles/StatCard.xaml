@@ -9,20 +9,20 @@
         <ResourceDictionary Source="pack://application:,,,/VellumUI;component/Themes/Icons.xaml" />
     </ResourceDictionary.MergedDictionaries>
 
-    <!-- ZenStatCard Style -->
-    <Style x:Key="Zen.Style.StatCard" TargetType="{x:Type controls:ZenStatCard}">
-        <Setter Property="Background" Value="{StaticResource Zen.Brush.Background.Surface}" />
-        <Setter Property="BorderBrush" Value="{StaticResource Zen.Brush.Border.Subtle}" />
+    <!-- VellumStatCard Style -->
+    <Style x:Key="Vellum.Style.StatCard" TargetType="{x:Type controls:VellumStatCard}">
+        <Setter Property="Background" Value="{StaticResource Vellum.Brush.Background.Surface}" />
+        <Setter Property="BorderBrush" Value="{StaticResource Vellum.Brush.Border.Subtle}" />
         <Setter Property="BorderThickness" Value="1" />
-        <Setter Property="Foreground" Value="{StaticResource Zen.Brush.Foreground.Primary}" />
-        <Setter Property="FontFamily" Value="{StaticResource Zen.Font.Family}" />
-        <Setter Property="AccentBrush" Value="{StaticResource Zen.Brush.Primary}" />
-        <Setter Property="CornerRadius" Value="{StaticResource Zen.CornerRadius.Default}" />
+        <Setter Property="Foreground" Value="{StaticResource Vellum.Brush.Foreground.Primary}" />
+        <Setter Property="FontFamily" Value="{StaticResource Vellum.Font.Family}" />
+        <Setter Property="AccentBrush" Value="{StaticResource Vellum.Brush.Primary}" />
+        <Setter Property="CornerRadius" Value="{StaticResource Vellum.CornerRadius.Default}" />
         <Setter Property="Padding" Value="14,12,14,12" />
         <Setter Property="SnapsToDevicePixels" Value="True" />
         <Setter Property="Template">
             <Setter.Value>
-                <ControlTemplate TargetType="{x:Type controls:ZenStatCard}">
+                <ControlTemplate TargetType="{x:Type controls:VellumStatCard}">
                     <Border x:Name="cardBorder"
                             Background="{TemplateBinding Background}"
                             BorderBrush="{TemplateBinding BorderBrush}"
@@ -54,10 +54,10 @@
                                 </Grid.ColumnDefinitions>
 
                                 <TextBlock Text="{TemplateBinding Title}"
-                                           FontFamily="{StaticResource Zen.Font.Family}"
-                                           FontSize="{StaticResource Zen.Font.Size.Caption}"
+                                           FontFamily="{StaticResource Vellum.Font.Family}"
+                                           FontSize="{StaticResource Vellum.Font.Size.Caption}"
                                            FontWeight="SemiBold"
-                                           Foreground="{StaticResource Zen.Brush.Foreground.Muted}"
+                                           Foreground="{StaticResource Vellum.Brush.Foreground.Muted}"
                                            TextTrimming="CharacterEllipsis"
                                            VerticalAlignment="Center" />
 
@@ -65,8 +65,8 @@
                                         Grid.Column="1"
                                         Width="24"
                                         Height="24"
-                                        CornerRadius="{StaticResource Zen.CornerRadius.Default}"
-                                        Background="{StaticResource Zen.Brush.Background.SurfaceAlt}"
+                                        CornerRadius="{StaticResource Vellum.CornerRadius.Default}"
+                                        Background="{StaticResource Vellum.Brush.Background.SurfaceAlt}"
                                         VerticalAlignment="Center">
                                     <Path x:Name="iconPath"
                                           Data="{TemplateBinding Icon}"
@@ -82,17 +82,17 @@
                             <!-- Metric Value & Unit -->
                             <StackPanel Grid.Row="1" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,0,6">
                                 <TextBlock Text="{TemplateBinding Value}"
-                                           FontFamily="{StaticResource Zen.Font.Family.Mono}"
-                                           FontSize="{StaticResource Zen.Font.Size.Title}"
+                                           FontFamily="{StaticResource Vellum.Font.Family.Mono}"
+                                           FontSize="{StaticResource Vellum.Font.Size.Title}"
                                            FontWeight="Bold"
                                            Foreground="{TemplateBinding Foreground}"
                                            VerticalAlignment="Bottom" />
 
                                 <TextBlock Text="{TemplateBinding Unit}"
-                                           FontFamily="{StaticResource Zen.Font.Family}"
-                                           FontSize="{StaticResource Zen.Font.Size.Body}"
+                                           FontFamily="{StaticResource Vellum.Font.Family}"
+                                           FontSize="{StaticResource Vellum.Font.Size.Body}"
                                            FontWeight="Medium"
-                                           Foreground="{StaticResource Zen.Brush.Foreground.Secondary}"
+                                           Foreground="{StaticResource Vellum.Brush.Foreground.Secondary}"
                                            Margin="4,0,0,3"
                                            VerticalAlignment="Bottom" />
                             </StackPanel>
@@ -114,7 +114,7 @@
                                               VerticalAlignment="Center" />
                                         <TextBlock x:Name="trendText"
                                                    Text="{TemplateBinding TrendText}"
-                                                   FontFamily="{StaticResource Zen.Font.Family.Mono}"
+                                                   FontFamily="{StaticResource Vellum.Font.Family.Mono}"
                                                    FontSize="10"
                                                    FontWeight="Bold"
                                                    VerticalAlignment="Center" />
@@ -122,8 +122,8 @@
                                 </Border>
 
                                 <TextBlock Text="{TemplateBinding Description}"
-                                           FontSize="{StaticResource Zen.Font.Size.Caption}"
-                                           Foreground="{StaticResource Zen.Brush.Foreground.Muted}"
+                                           FontSize="{StaticResource Vellum.Font.Size.Caption}"
+                                           Foreground="{StaticResource Vellum.Brush.Foreground.Muted}"
                                            VerticalAlignment="Center"
                                            TextTrimming="CharacterEllipsis" />
                             </StackPanel>
@@ -147,24 +147,24 @@
                         <!-- Trend Directions -->
                         <Trigger Property="TrendDirection" Value="Up">
                             <Setter TargetName="trendBadge" Property="Visibility" Value="Visible" />
-                            <Setter TargetName="trendBadge" Property="Background" Value="{StaticResource Zen.Brush.Success.Muted}" />
-                            <Setter TargetName="trendArrow" Property="Data" Value="{StaticResource Zen.Icon.Geometry.ChevronUp}" />
-                            <Setter TargetName="trendArrow" Property="Fill" Value="{StaticResource Zen.Brush.Foreground.VibrantGreen}" />
-                            <Setter TargetName="trendText" Property="Foreground" Value="{StaticResource Zen.Brush.Foreground.VibrantGreen}" />
+                            <Setter TargetName="trendBadge" Property="Background" Value="{StaticResource Vellum.Brush.Success.Muted}" />
+                            <Setter TargetName="trendArrow" Property="Data" Value="{StaticResource Vellum.Icon.Geometry.ChevronUp}" />
+                            <Setter TargetName="trendArrow" Property="Fill" Value="{StaticResource Vellum.Brush.Foreground.VibrantGreen}" />
+                            <Setter TargetName="trendText" Property="Foreground" Value="{StaticResource Vellum.Brush.Foreground.VibrantGreen}" />
                         </Trigger>
                         <Trigger Property="TrendDirection" Value="Down">
                             <Setter TargetName="trendBadge" Property="Visibility" Value="Visible" />
-                            <Setter TargetName="trendBadge" Property="Background" Value="{StaticResource Zen.Brush.Danger.Muted}" />
-                            <Setter TargetName="trendArrow" Property="Data" Value="{StaticResource Zen.Icon.Geometry.ChevronDown}" />
-                            <Setter TargetName="trendArrow" Property="Fill" Value="{StaticResource Zen.Brush.Foreground.VibrantRose}" />
-                            <Setter TargetName="trendText" Property="Foreground" Value="{StaticResource Zen.Brush.Foreground.VibrantRose}" />
+                            <Setter TargetName="trendBadge" Property="Background" Value="{StaticResource Vellum.Brush.Danger.Muted}" />
+                            <Setter TargetName="trendArrow" Property="Data" Value="{StaticResource Vellum.Icon.Geometry.ChevronDown}" />
+                            <Setter TargetName="trendArrow" Property="Fill" Value="{StaticResource Vellum.Brush.Foreground.VibrantRose}" />
+                            <Setter TargetName="trendText" Property="Foreground" Value="{StaticResource Vellum.Brush.Foreground.VibrantRose}" />
                         </Trigger>
                         <Trigger Property="TrendDirection" Value="Neutral">
                             <Setter TargetName="trendBadge" Property="Visibility" Value="Visible" />
-                            <Setter TargetName="trendBadge" Property="Background" Value="{StaticResource Zen.Brush.Background.SurfaceAlt}" />
-                            <Setter TargetName="trendArrow" Property="Data" Value="{StaticResource Zen.Icon.Geometry.Minus}" />
-                            <Setter TargetName="trendArrow" Property="Fill" Value="{StaticResource Zen.Brush.Foreground.Secondary}" />
-                            <Setter TargetName="trendText" Property="Foreground" Value="{StaticResource Zen.Brush.Foreground.Secondary}" />
+                            <Setter TargetName="trendBadge" Property="Background" Value="{StaticResource Vellum.Brush.Background.SurfaceAlt}" />
+                            <Setter TargetName="trendArrow" Property="Data" Value="{StaticResource Vellum.Icon.Geometry.Minus}" />
+                            <Setter TargetName="trendArrow" Property="Fill" Value="{StaticResource Vellum.Brush.Foreground.Secondary}" />
+                            <Setter TargetName="trendText" Property="Foreground" Value="{StaticResource Vellum.Brush.Foreground.Secondary}" />
                         </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
@@ -172,6 +172,6 @@
         </Setter>
     </Style>
 
-    <Style TargetType="{x:Type controls:ZenStatCard}" BasedOn="{StaticResource Zen.Style.StatCard}" />
+    <Style TargetType="{x:Type controls:VellumStatCard}" BasedOn="{StaticResource Vellum.Style.StatCard}" />
 
 </ResourceDictionary>

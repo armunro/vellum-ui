@@ -9,17 +9,17 @@
     </ResourceDictionary.MergedDictionaries>
 
     <!-- ================================================================= -->
-    <!-- ZEN UI COMBOBOX STYLE                                             -->
+    <!-- VELLUM UI COMBOBOX STYLE                                             -->
     <!-- ================================================================= -->
 
     <!-- ComboBox Item -->
-    <Style x:Key="Zen.Style.ComboBoxItem" TargetType="{x:Type ComboBoxItem}">
+    <Style x:Key="Vellum.Style.ComboBoxItem" TargetType="{x:Type ComboBoxItem}">
         <Setter Property="Background" Value="Transparent" />
-        <Setter Property="Foreground" Value="{StaticResource Zen.Brush.Foreground.Primary}" />
-        <Setter Property="Padding" Value="{StaticResource Zen.Padding.Default}" />
-        <Setter Property="MinHeight" Value="{StaticResource Zen.Height.Control.Dense}" />
-        <Setter Property="FontFamily" Value="{StaticResource Zen.Font.Family}" />
-        <Setter Property="FontSize" Value="{StaticResource Zen.Font.Size.Body}" />
+        <Setter Property="Foreground" Value="{StaticResource Vellum.Brush.Foreground.Primary}" />
+        <Setter Property="Padding" Value="{StaticResource Vellum.Padding.Default}" />
+        <Setter Property="MinHeight" Value="{StaticResource Vellum.Height.Control.Dense}" />
+        <Setter Property="FontFamily" Value="{StaticResource Vellum.Font.Family}" />
+        <Setter Property="FontSize" Value="{StaticResource Vellum.Font.Size.Body}" />
         <Setter Property="Cursor" Value="Hand" />
         <Setter Property="SnapsToDevicePixels" Value="True" />
         <Setter Property="Template">
@@ -37,16 +37,16 @@
                     </Border>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsHighlighted" Value="True">
-                            <Setter TargetName="border" Property="Background" Value="{StaticResource Zen.Brush.Background.SurfaceHover}" />
-                            <Setter Property="Foreground" Value="{StaticResource Zen.Brush.Foreground.VibrantCyan}" />
+                            <Setter TargetName="border" Property="Background" Value="{StaticResource Vellum.Brush.Background.SurfaceHover}" />
+                            <Setter Property="Foreground" Value="{StaticResource Vellum.Brush.Foreground.VibrantCyan}" />
                         </Trigger>
                         <Trigger Property="IsSelected" Value="True">
-                            <Setter TargetName="border" Property="Background" Value="{StaticResource Zen.Brush.Primary.Muted}" />
-                            <Setter Property="Foreground" Value="{StaticResource Zen.Brush.Foreground.VibrantCyan}" />
-                            <Setter Property="FontWeight" Value="{StaticResource Zen.Font.Weight.Medium}" />
+                            <Setter TargetName="border" Property="Background" Value="{StaticResource Vellum.Brush.Primary.Muted}" />
+                            <Setter Property="Foreground" Value="{StaticResource Vellum.Brush.Foreground.VibrantCyan}" />
+                            <Setter Property="FontWeight" Value="{StaticResource Vellum.Font.Weight.Medium}" />
                         </Trigger>
                         <Trigger Property="IsEnabled" Value="False">
-                            <Setter Property="Foreground" Value="{StaticResource Zen.Brush.Foreground.Disabled}" />
+                            <Setter Property="Foreground" Value="{StaticResource Vellum.Brush.Foreground.Disabled}" />
                         </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
@@ -54,15 +54,15 @@
         </Setter>
     </Style>
 
-    <Style TargetType="{x:Type ComboBoxItem}" BasedOn="{StaticResource Zen.Style.ComboBoxItem}" />
+    <Style TargetType="{x:Type ComboBoxItem}" BasedOn="{StaticResource Vellum.Style.ComboBoxItem}" />
 
     <!-- ComboBox ToggleButton -->
-    <ControlTemplate x:Key="Zen.Template.ComboBoxToggleButton" TargetType="{x:Type ToggleButton}">
+    <ControlTemplate x:Key="Vellum.Template.ComboBoxToggleButton" TargetType="{x:Type ToggleButton}">
         <Border x:Name="border"
                 Background="{TemplateBinding Background}"
                 BorderBrush="{TemplateBinding BorderBrush}"
                 BorderThickness="{TemplateBinding BorderThickness}"
-                CornerRadius="{StaticResource Zen.CornerRadius.Default}"
+                CornerRadius="{StaticResource Vellum.CornerRadius.Default}"
                 SnapsToDevicePixels="True">
             <Grid>
                 <Grid.ColumnDefinitions>
@@ -71,8 +71,8 @@
                 </Grid.ColumnDefinitions>
                 <Path x:Name="arrow"
                       Grid.Column="1"
-                      Data="{StaticResource Zen.Icon.Geometry.ChevronDown}"
-                      Fill="{StaticResource Zen.Brush.Foreground.Secondary}"
+                      Data="{StaticResource Vellum.Icon.Geometry.ChevronDown}"
+                      Fill="{StaticResource Vellum.Brush.Foreground.Secondary}"
                       Width="10"
                       Height="10"
                       Stretch="Uniform"
@@ -82,33 +82,33 @@
         </Border>
         <ControlTemplate.Triggers>
             <Trigger Property="IsMouseOver" Value="True">
-                <Setter TargetName="border" Property="Background" Value="{StaticResource Zen.Brush.Background.InputHover}" />
-                <Setter TargetName="border" Property="BorderBrush" Value="{StaticResource Zen.Brush.Border.Hover}" />
-                <Setter TargetName="arrow" Property="Fill" Value="{StaticResource Zen.Brush.Foreground.VibrantCyan}" />
+                <Setter TargetName="border" Property="Background" Value="{StaticResource Vellum.Brush.Background.InputHover}" />
+                <Setter TargetName="border" Property="BorderBrush" Value="{StaticResource Vellum.Brush.Border.Hover}" />
+                <Setter TargetName="arrow" Property="Fill" Value="{StaticResource Vellum.Brush.Foreground.VibrantCyan}" />
             </Trigger>
             <Trigger Property="IsChecked" Value="True">
-                <Setter TargetName="border" Property="BorderBrush" Value="{StaticResource Zen.Brush.Border.Focus}" />
-                <Setter TargetName="arrow" Property="Data" Value="{StaticResource Zen.Icon.Geometry.ChevronUp}" />
-                <Setter TargetName="arrow" Property="Fill" Value="{StaticResource Zen.Brush.Foreground.VibrantCyan}" />
+                <Setter TargetName="border" Property="BorderBrush" Value="{StaticResource Vellum.Brush.Border.Focus}" />
+                <Setter TargetName="arrow" Property="Data" Value="{StaticResource Vellum.Icon.Geometry.ChevronUp}" />
+                <Setter TargetName="arrow" Property="Fill" Value="{StaticResource Vellum.Brush.Foreground.VibrantCyan}" />
             </Trigger>
             <Trigger Property="IsEnabled" Value="False">
-                <Setter TargetName="border" Property="Background" Value="{StaticResource Zen.Brush.Background.Canvas}" />
-                <Setter TargetName="border" Property="BorderBrush" Value="{StaticResource Zen.Brush.Border.Subtle}" />
-                <Setter TargetName="arrow" Property="Fill" Value="{StaticResource Zen.Brush.Foreground.Disabled}" />
+                <Setter TargetName="border" Property="Background" Value="{StaticResource Vellum.Brush.Background.Canvas}" />
+                <Setter TargetName="border" Property="BorderBrush" Value="{StaticResource Vellum.Brush.Border.Subtle}" />
+                <Setter TargetName="arrow" Property="Fill" Value="{StaticResource Vellum.Brush.Foreground.Disabled}" />
             </Trigger>
         </ControlTemplate.Triggers>
     </ControlTemplate>
 
     <!-- Base ComboBox Style -->
-    <Style x:Key="Zen.Style.ComboBox" TargetType="{x:Type ComboBox}">
-        <Setter Property="Background" Value="{StaticResource Zen.Brush.Background.Input}" />
-        <Setter Property="Foreground" Value="{StaticResource Zen.Brush.Foreground.Primary}" />
-        <Setter Property="BorderBrush" Value="{StaticResource Zen.Brush.Border.Default}" />
-        <Setter Property="BorderThickness" Value="{StaticResource Zen.Thickness.Border}" />
-        <Setter Property="Padding" Value="{StaticResource Zen.Padding.Input}" />
-        <Setter Property="Height" Value="{StaticResource Zen.Height.Control.Default}" />
-        <Setter Property="FontFamily" Value="{StaticResource Zen.Font.Family}" />
-        <Setter Property="FontSize" Value="{StaticResource Zen.Font.Size.Body}" />
+    <Style x:Key="Vellum.Style.ComboBox" TargetType="{x:Type ComboBox}">
+        <Setter Property="Background" Value="{StaticResource Vellum.Brush.Background.Input}" />
+        <Setter Property="Foreground" Value="{StaticResource Vellum.Brush.Foreground.Primary}" />
+        <Setter Property="BorderBrush" Value="{StaticResource Vellum.Brush.Border.Default}" />
+        <Setter Property="BorderThickness" Value="{StaticResource Vellum.Thickness.Border}" />
+        <Setter Property="Padding" Value="{StaticResource Vellum.Padding.Input}" />
+        <Setter Property="Height" Value="{StaticResource Vellum.Height.Control.Default}" />
+        <Setter Property="FontFamily" Value="{StaticResource Vellum.Font.Family}" />
+        <Setter Property="FontSize" Value="{StaticResource Vellum.Font.Size.Body}" />
         <Setter Property="VerticalContentAlignment" Value="Center" />
         <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Auto" />
         <Setter Property="ScrollViewer.VerticalScrollBarVisibility" Value="Auto" />
@@ -126,7 +126,7 @@
                                       Focusable="False"
                                       IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}"
                                       ClickMode="Press"
-                                      Template="{StaticResource Zen.Template.ComboBoxToggleButton}" />
+                                      Template="{StaticResource Vellum.Template.ComboBoxToggleButton}" />
 
                         <!-- Selected Content -->
                         <ContentPresenter x:Name="contentPresenter"
@@ -148,10 +148,10 @@
                             <Border x:Name="dropDownBorder"
                                     MinWidth="{Binding ActualWidth, ElementName=toggleButton}"
                                     MaxHeight="{TemplateBinding MaxDropDownHeight}"
-                                    Background="{StaticResource Zen.Brush.Background.Popup}"
-                                    BorderBrush="{StaticResource Zen.Brush.Border.Default}"
-                                    BorderThickness="{StaticResource Zen.Thickness.Border}"
-                                    CornerRadius="{StaticResource Zen.CornerRadius.Default}"
+                                    Background="{StaticResource Vellum.Brush.Background.Popup}"
+                                    BorderBrush="{StaticResource Vellum.Brush.Border.Default}"
+                                    BorderThickness="{StaticResource Vellum.Thickness.Border}"
+                                    CornerRadius="{StaticResource Vellum.CornerRadius.Default}"
                                     Padding="1"
                                     Margin="0,2,0,4"
                                     SnapsToDevicePixels="True">
@@ -167,10 +167,10 @@
                             <Setter TargetName="dropDownBorder" Property="MinHeight" Value="30" />
                         </Trigger>
                         <Trigger Property="IsKeyboardFocused" Value="True">
-                            <Setter TargetName="toggleButton" Property="BorderBrush" Value="{StaticResource Zen.Brush.Border.Focus}" />
+                            <Setter TargetName="toggleButton" Property="BorderBrush" Value="{StaticResource Vellum.Brush.Border.Focus}" />
                         </Trigger>
                         <Trigger Property="IsEnabled" Value="False">
-                            <Setter Property="Foreground" Value="{StaticResource Zen.Brush.Foreground.Disabled}" />
+                            <Setter Property="Foreground" Value="{StaticResource Vellum.Brush.Foreground.Disabled}" />
                         </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
@@ -178,6 +178,6 @@
         </Setter>
     </Style>
 
-    <Style TargetType="{x:Type ComboBox}" BasedOn="{StaticResource Zen.Style.ComboBox}" />
+    <Style TargetType="{x:Type ComboBox}" BasedOn="{StaticResource Vellum.Style.ComboBox}" />
 
 </ResourceDictionary>

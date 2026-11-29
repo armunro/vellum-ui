@@ -10,22 +10,22 @@
     </ResourceDictionary.MergedDictionaries>
 
     <!-- ================================================================= -->
-    <!-- ZEN UI TOGGLESWITCH STYLE                                         -->
+    <!-- VELLUM UI TOGGLESWITCH STYLE                                         -->
     <!-- ================================================================= -->
 
-    <Style x:Key="Zen.Style.ToggleSwitch" TargetType="{x:Type controls:ZenToggleSwitch}">
-        <Setter Property="Foreground" Value="{StaticResource Zen.Brush.Foreground.Primary}" />
-        <Setter Property="Background" Value="{StaticResource Zen.Brush.Background.Input}" />
-        <Setter Property="BorderBrush" Value="{StaticResource Zen.Brush.Border.Default}" />
-        <Setter Property="BorderThickness" Value="{StaticResource Zen.Thickness.Border}" />
+    <Style x:Key="Vellum.Style.ToggleSwitch" TargetType="{x:Type controls:VellumToggleSwitch}">
+        <Setter Property="Foreground" Value="{StaticResource Vellum.Brush.Foreground.Primary}" />
+        <Setter Property="Background" Value="{StaticResource Vellum.Brush.Background.Input}" />
+        <Setter Property="BorderBrush" Value="{StaticResource Vellum.Brush.Border.Default}" />
+        <Setter Property="BorderThickness" Value="{StaticResource Vellum.Thickness.Border}" />
         <Setter Property="Padding" Value="6,0,0,0" />
-        <Setter Property="FontFamily" Value="{StaticResource Zen.Font.Family}" />
-        <Setter Property="FontSize" Value="{StaticResource Zen.Font.Size.Body}" />
+        <Setter Property="FontFamily" Value="{StaticResource Vellum.Font.Family}" />
+        <Setter Property="FontSize" Value="{StaticResource Vellum.Font.Size.Body}" />
         <Setter Property="Cursor" Value="Hand" />
         <Setter Property="SnapsToDevicePixels" Value="True" />
         <Setter Property="Template">
             <Setter.Value>
-                <ControlTemplate TargetType="{x:Type controls:ZenToggleSwitch}">
+                <ControlTemplate TargetType="{x:Type controls:VellumToggleSwitch}">
                     <Grid VerticalAlignment="Center">
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="Auto" />
@@ -47,7 +47,7 @@
                                          Height="12"
                                          Canvas.Left="2"
                                          Canvas.Top="2"
-                                         Fill="{StaticResource Zen.Brush.Foreground.Secondary}" />
+                                         Fill="{StaticResource Vellum.Brush.Foreground.Secondary}" />
                             </Canvas>
                         </Border>
 
@@ -58,8 +58,8 @@
                                               RecognizesAccessKey="True" />
                             <TextBlock x:Name="stateText"
                                        Text="{TemplateBinding OffContent}"
-                                       Foreground="{StaticResource Zen.Brush.Foreground.Muted}"
-                                       FontSize="{StaticResource Zen.Font.Size.Caption}"
+                                       Foreground="{StaticResource Vellum.Brush.Foreground.Muted}"
+                                       FontSize="{StaticResource Vellum.Font.Size.Caption}"
                                        Margin="4,0,0,0"
                                        VerticalAlignment="Center">
                                 <TextBlock.Style>
@@ -77,21 +77,21 @@
                     </Grid>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsChecked" Value="True">
-                            <Setter TargetName="track" Property="Background" Value="{StaticResource Zen.Brush.Primary}" />
-                            <Setter TargetName="track" Property="BorderBrush" Value="{StaticResource Zen.Brush.Primary.Hover}" />
+                            <Setter TargetName="track" Property="Background" Value="{StaticResource Vellum.Brush.Primary}" />
+                            <Setter TargetName="track" Property="BorderBrush" Value="{StaticResource Vellum.Brush.Primary.Hover}" />
                             <Setter TargetName="thumb" Property="Canvas.Left" Value="18" />
-                            <Setter TargetName="thumb" Property="Fill" Value="{StaticResource Zen.Brush.Primary.Foreground}" />
+                            <Setter TargetName="thumb" Property="Fill" Value="{StaticResource Vellum.Brush.Primary.Foreground}" />
                             <Setter TargetName="stateText" Property="Text" Value="{Binding OnContent, RelativeSource={RelativeSource TemplatedParent}}" />
-                            <Setter TargetName="stateText" Property="Foreground" Value="{StaticResource Zen.Brush.Foreground.VibrantCyan}" />
+                            <Setter TargetName="stateText" Property="Foreground" Value="{StaticResource Vellum.Brush.Foreground.VibrantCyan}" />
                         </Trigger>
                         <Trigger Property="IsMouseOver" Value="True">
-                            <Setter TargetName="track" Property="BorderBrush" Value="{StaticResource Zen.Brush.Primary.Hover}" />
+                            <Setter TargetName="track" Property="BorderBrush" Value="{StaticResource Vellum.Brush.Primary.Hover}" />
                         </Trigger>
                         <Trigger Property="IsEnabled" Value="False">
-                            <Setter TargetName="track" Property="Background" Value="{StaticResource Zen.Brush.Background.Canvas}" />
-                            <Setter TargetName="track" Property="BorderBrush" Value="{StaticResource Zen.Brush.Border.Subtle}" />
-                            <Setter Property="Foreground" Value="{StaticResource Zen.Brush.Foreground.Disabled}" />
-                            <Setter TargetName="thumb" Property="Fill" Value="{StaticResource Zen.Brush.Foreground.Disabled}" />
+                            <Setter TargetName="track" Property="Background" Value="{StaticResource Vellum.Brush.Background.Canvas}" />
+                            <Setter TargetName="track" Property="BorderBrush" Value="{StaticResource Vellum.Brush.Border.Subtle}" />
+                            <Setter Property="Foreground" Value="{StaticResource Vellum.Brush.Foreground.Disabled}" />
+                            <Setter TargetName="thumb" Property="Fill" Value="{StaticResource Vellum.Brush.Foreground.Disabled}" />
                             <Setter Property="Cursor" Value="Arrow" />
                         </Trigger>
                     </ControlTemplate.Triggers>
@@ -100,6 +100,6 @@
         </Setter>
     </Style>
 
-    <Style TargetType="{x:Type controls:ZenToggleSwitch}" BasedOn="{StaticResource Zen.Style.ToggleSwitch}" />
+    <Style TargetType="{x:Type controls:VellumToggleSwitch}" BasedOn="{StaticResource Vellum.Style.ToggleSwitch}" />
 
 </ResourceDictionary>

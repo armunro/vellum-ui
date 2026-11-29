@@ -5,15 +5,15 @@ using System.Windows.Media;
 
 namespace VellumUI.Controls
 {
-    public class ZenSegmentedItem : RadioButton
+    public class VellumSegmentedItem : RadioButton
     {
-        static ZenSegmentedItem()
+        static VellumSegmentedItem()
         {
-            DefaultStyleKeyProperty.OverrideMetadata(typeof(ZenSegmentedItem), new FrameworkPropertyMetadata(typeof(ZenSegmentedItem)));
+            DefaultStyleKeyProperty.OverrideMetadata(typeof(VellumSegmentedItem), new FrameworkPropertyMetadata(typeof(VellumSegmentedItem)));
         }
 
         public static readonly DependencyProperty IconProperty =
-            DependencyProperty.Register(nameof(Icon), typeof(Geometry), typeof(ZenSegmentedItem), new PropertyMetadata(null));
+            DependencyProperty.Register(nameof(Icon), typeof(Geometry), typeof(VellumSegmentedItem), new PropertyMetadata(null));
 
         public Geometry Icon
         {
@@ -25,7 +25,7 @@ namespace VellumUI.Controls
             DependencyProperty.Register(
                 nameof(CornerRadius),
                 typeof(CornerRadius),
-                typeof(ZenSegmentedItem),
+                typeof(VellumSegmentedItem),
                 new FrameworkPropertyMetadata(new CornerRadius(2), FrameworkPropertyMetadataOptions.AffectsMeasure | FrameworkPropertyMetadataOptions.AffectsRender));
 
         public CornerRadius CornerRadius
@@ -35,7 +35,7 @@ namespace VellumUI.Controls
         }
 
         public static readonly DependencyProperty BadgeTextProperty =
-            DependencyProperty.Register(nameof(BadgeText), typeof(string), typeof(ZenSegmentedItem), new PropertyMetadata(null));
+            DependencyProperty.Register(nameof(BadgeText), typeof(string), typeof(VellumSegmentedItem), new PropertyMetadata(null));
 
         public string BadgeText
         {
@@ -44,18 +44,18 @@ namespace VellumUI.Controls
         }
     }
 
-    public class ZenSegmentedControl : ListBox
+    public class VellumSegmentedControl : ListBox
     {
-        static ZenSegmentedControl()
+        static VellumSegmentedControl()
         {
-            DefaultStyleKeyProperty.OverrideMetadata(typeof(ZenSegmentedControl), new FrameworkPropertyMetadata(typeof(ZenSegmentedControl)));
+            DefaultStyleKeyProperty.OverrideMetadata(typeof(VellumSegmentedControl), new FrameworkPropertyMetadata(typeof(VellumSegmentedControl)));
         }
 
         public static readonly DependencyProperty CornerRadiusProperty =
             DependencyProperty.Register(
                 nameof(CornerRadius),
                 typeof(CornerRadius),
-                typeof(ZenSegmentedControl),
+                typeof(VellumSegmentedControl),
                 new FrameworkPropertyMetadata(new CornerRadius(2), FrameworkPropertyMetadataOptions.AffectsMeasure | FrameworkPropertyMetadataOptions.AffectsRender));
 
         public CornerRadius CornerRadius
@@ -66,12 +66,12 @@ namespace VellumUI.Controls
 
         protected override bool IsItemItsOwnContainerOverride(object item)
         {
-            return item is ZenSegmentedItem;
+            return item is VellumSegmentedItem;
         }
 
         protected override DependencyObject GetContainerForItemOverride()
         {
-            return new ZenSegmentedItem();
+            return new VellumSegmentedItem();
         }
     }
 }

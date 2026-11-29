@@ -9,19 +9,19 @@
     </ResourceDictionary.MergedDictionaries>
 
     <!-- ================================================================= -->
-    <!-- ZEN UI LISTBOX, LISTVIEW & TREEVIEW STYLES                        -->
+    <!-- VELLUM UI LISTBOX, LISTVIEW & TREEVIEW STYLES                        -->
     <!-- ================================================================= -->
 
     <!-- ListBoxItem Style -->
-    <Style x:Key="Zen.Style.ListBoxItem" TargetType="{x:Type ListBoxItem}">
+    <Style x:Key="Vellum.Style.ListBoxItem" TargetType="{x:Type ListBoxItem}">
         <Setter Property="Background" Value="Transparent" />
-        <Setter Property="Foreground" Value="{StaticResource Zen.Brush.Foreground.Primary}" />
+        <Setter Property="Foreground" Value="{StaticResource Vellum.Brush.Foreground.Primary}" />
         <Setter Property="BorderBrush" Value="Transparent" />
         <Setter Property="BorderThickness" Value="2,0,0,0" />
-        <Setter Property="Padding" Value="{StaticResource Zen.Padding.Dense}" />
-        <Setter Property="MinHeight" Value="{StaticResource Zen.Height.Control.Dense}" />
-        <Setter Property="FontFamily" Value="{StaticResource Zen.Font.Family}" />
-        <Setter Property="FontSize" Value="{StaticResource Zen.Font.Size.Body}" />
+        <Setter Property="Padding" Value="{StaticResource Vellum.Padding.Dense}" />
+        <Setter Property="MinHeight" Value="{StaticResource Vellum.Height.Control.Dense}" />
+        <Setter Property="FontFamily" Value="{StaticResource Vellum.Font.Family}" />
+        <Setter Property="FontSize" Value="{StaticResource Vellum.Font.Size.Body}" />
         <Setter Property="HorizontalContentAlignment" Value="Left" />
         <Setter Property="VerticalContentAlignment" Value="Center" />
         <Setter Property="Cursor" Value="Hand" />
@@ -41,17 +41,17 @@
                     </Border>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="True">
-                            <Setter TargetName="border" Property="Background" Value="{StaticResource Zen.Brush.Background.SurfaceHover}" />
-                            <Setter Property="Foreground" Value="{StaticResource Zen.Brush.Foreground.Primary}" />
+                            <Setter TargetName="border" Property="Background" Value="{StaticResource Vellum.Brush.Background.SurfaceHover}" />
+                            <Setter Property="Foreground" Value="{StaticResource Vellum.Brush.Foreground.Primary}" />
                         </Trigger>
                         <Trigger Property="IsSelected" Value="True">
-                            <Setter TargetName="border" Property="Background" Value="{StaticResource Zen.Brush.Primary.Muted}" />
-                            <Setter TargetName="border" Property="BorderBrush" Value="{StaticResource Zen.Brush.Primary}" />
-                            <Setter Property="Foreground" Value="{StaticResource Zen.Brush.Foreground.VibrantCyan}" />
-                            <Setter Property="FontWeight" Value="{StaticResource Zen.Font.Weight.Medium}" />
+                            <Setter TargetName="border" Property="Background" Value="{StaticResource Vellum.Brush.Primary.Muted}" />
+                            <Setter TargetName="border" Property="BorderBrush" Value="{StaticResource Vellum.Brush.Primary}" />
+                            <Setter Property="Foreground" Value="{StaticResource Vellum.Brush.Foreground.VibrantCyan}" />
+                            <Setter Property="FontWeight" Value="{StaticResource Vellum.Font.Weight.Medium}" />
                         </Trigger>
                         <Trigger Property="IsEnabled" Value="False">
-                            <Setter Property="Foreground" Value="{StaticResource Zen.Brush.Foreground.Disabled}" />
+                            <Setter Property="Foreground" Value="{StaticResource Vellum.Brush.Foreground.Disabled}" />
                             <Setter Property="Cursor" Value="Arrow" />
                         </Trigger>
                     </ControlTemplate.Triggers>
@@ -60,16 +60,16 @@
         </Setter>
     </Style>
 
-    <Style TargetType="{x:Type ListBoxItem}" BasedOn="{StaticResource Zen.Style.ListBoxItem}" />
+    <Style TargetType="{x:Type ListBoxItem}" BasedOn="{StaticResource Vellum.Style.ListBoxItem}" />
 
     <!-- ListBox Style -->
-    <Style x:Key="Zen.Style.ListBox" TargetType="{x:Type ListBox}">
-        <Setter Property="Background" Value="{StaticResource Zen.Brush.Background.Canvas}" />
-        <Setter Property="Foreground" Value="{StaticResource Zen.Brush.Foreground.Primary}" />
-        <Setter Property="BorderBrush" Value="{StaticResource Zen.Brush.Border.Default}" />
-        <Setter Property="BorderThickness" Value="{StaticResource Zen.Thickness.Border}" />
+    <Style x:Key="Vellum.Style.ListBox" TargetType="{x:Type ListBox}">
+        <Setter Property="Background" Value="{StaticResource Vellum.Brush.Background.Canvas}" />
+        <Setter Property="Foreground" Value="{StaticResource Vellum.Brush.Foreground.Primary}" />
+        <Setter Property="BorderBrush" Value="{StaticResource Vellum.Brush.Border.Default}" />
+        <Setter Property="BorderThickness" Value="{StaticResource Vellum.Thickness.Border}" />
         <Setter Property="Padding" Value="1" />
-        <Setter Property="ItemContainerStyle" Value="{StaticResource Zen.Style.ListBoxItem}" />
+        <Setter Property="ItemContainerStyle" Value="{StaticResource Vellum.Style.ListBoxItem}" />
         <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Auto" />
         <Setter Property="ScrollViewer.VerticalScrollBarVisibility" Value="Auto" />
         <Setter Property="ScrollViewer.CanContentScroll" Value="True" />
@@ -80,7 +80,7 @@
                     <Border Background="{TemplateBinding Background}"
                             BorderBrush="{TemplateBinding BorderBrush}"
                             BorderThickness="{TemplateBinding BorderThickness}"
-                            CornerRadius="{StaticResource Zen.CornerRadius.Default}"
+                            CornerRadius="{StaticResource Vellum.CornerRadius.Default}"
                             SnapsToDevicePixels="True">
                         <ScrollViewer Focusable="False" Padding="{TemplateBinding Padding}">
                             <ItemsPresenter SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
@@ -91,14 +91,14 @@
         </Setter>
     </Style>
 
-    <Style TargetType="{x:Type ListBox}" BasedOn="{StaticResource Zen.Style.ListBox}" />
+    <Style TargetType="{x:Type ListBox}" BasedOn="{StaticResource Vellum.Style.ListBox}" />
 
     <!-- ListViewItem Style -->
-    <Style x:Key="Zen.Style.ListViewItem" TargetType="{x:Type ListViewItem}" BasedOn="{StaticResource Zen.Style.ListBoxItem}" />
-    <Style TargetType="{x:Type ListViewItem}" BasedOn="{StaticResource Zen.Style.ListViewItem}" />
+    <Style x:Key="Vellum.Style.ListViewItem" TargetType="{x:Type ListViewItem}" BasedOn="{StaticResource Vellum.Style.ListBoxItem}" />
+    <Style TargetType="{x:Type ListViewItem}" BasedOn="{StaticResource Vellum.Style.ListViewItem}" />
 
     <!-- ListView Style -->
-    <Style x:Key="Zen.Style.ListView" TargetType="{x:Type ListView}" BasedOn="{StaticResource Zen.Style.ListBox}" />
-    <Style TargetType="{x:Type ListView}" BasedOn="{StaticResource Zen.Style.ListView}" />
+    <Style x:Key="Vellum.Style.ListView" TargetType="{x:Type ListView}" BasedOn="{StaticResource Vellum.Style.ListBox}" />
+    <Style TargetType="{x:Type ListView}" BasedOn="{StaticResource Vellum.Style.ListView}" />
 
 </ResourceDictionary>

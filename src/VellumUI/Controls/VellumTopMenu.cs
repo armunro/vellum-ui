@@ -5,15 +5,15 @@ using System.Windows.Media;
 
 namespace VellumUI.Controls
 {
-    public class ZenTopMenuItem : MenuItem
+    public class VellumTopMenuItem : MenuItem
     {
-        static ZenTopMenuItem()
+        static VellumTopMenuItem()
         {
-            DefaultStyleKeyProperty.OverrideMetadata(typeof(ZenTopMenuItem), new FrameworkPropertyMetadata(typeof(ZenTopMenuItem)));
+            DefaultStyleKeyProperty.OverrideMetadata(typeof(VellumTopMenuItem), new FrameworkPropertyMetadata(typeof(VellumTopMenuItem)));
         }
 
         public static readonly DependencyProperty IconGeometryProperty =
-            DependencyProperty.Register(nameof(IconGeometry), typeof(Geometry), typeof(ZenTopMenuItem), new PropertyMetadata(null));
+            DependencyProperty.Register(nameof(IconGeometry), typeof(Geometry), typeof(VellumTopMenuItem), new PropertyMetadata(null));
 
         public Geometry? IconGeometry
         {
@@ -22,7 +22,7 @@ namespace VellumUI.Controls
         }
 
         public static readonly DependencyProperty BadgeProperty =
-            DependencyProperty.Register(nameof(Badge), typeof(object), typeof(ZenTopMenuItem), new PropertyMetadata(null));
+            DependencyProperty.Register(nameof(Badge), typeof(object), typeof(VellumTopMenuItem), new PropertyMetadata(null));
 
         public object? Badge
         {
@@ -31,7 +31,7 @@ namespace VellumUI.Controls
         }
 
         public static readonly DependencyProperty IsActiveProperty =
-            DependencyProperty.Register(nameof(IsActive), typeof(bool), typeof(ZenTopMenuItem), new PropertyMetadata(false));
+            DependencyProperty.Register(nameof(IsActive), typeof(bool), typeof(VellumTopMenuItem), new PropertyMetadata(false));
 
         public bool IsActive
         {
@@ -40,15 +40,15 @@ namespace VellumUI.Controls
         }
     }
 
-    public class ZenTopMenu : Menu
+    public class VellumTopMenu : Menu
     {
-        static ZenTopMenu()
+        static VellumTopMenu()
         {
-            DefaultStyleKeyProperty.OverrideMetadata(typeof(ZenTopMenu), new FrameworkPropertyMetadata(typeof(ZenTopMenu)));
+            DefaultStyleKeyProperty.OverrideMetadata(typeof(VellumTopMenu), new FrameworkPropertyMetadata(typeof(VellumTopMenu)));
         }
 
         public static readonly DependencyProperty BrandContentProperty =
-            DependencyProperty.Register(nameof(BrandContent), typeof(object), typeof(ZenTopMenu), new PropertyMetadata(null));
+            DependencyProperty.Register(nameof(BrandContent), typeof(object), typeof(VellumTopMenu), new PropertyMetadata(null));
 
         public object? BrandContent
         {
@@ -57,7 +57,7 @@ namespace VellumUI.Controls
         }
 
         public static readonly DependencyProperty ActionsContentProperty =
-            DependencyProperty.Register(nameof(ActionsContent), typeof(object), typeof(ZenTopMenu), new PropertyMetadata(null));
+            DependencyProperty.Register(nameof(ActionsContent), typeof(object), typeof(VellumTopMenu), new PropertyMetadata(null));
 
         public object? ActionsContent
         {
@@ -66,7 +66,7 @@ namespace VellumUI.Controls
         }
 
         public static readonly DependencyProperty RightContentProperty =
-            DependencyProperty.Register(nameof(RightContent), typeof(object), typeof(ZenTopMenu), new PropertyMetadata(null));
+            DependencyProperty.Register(nameof(RightContent), typeof(object), typeof(VellumTopMenu), new PropertyMetadata(null));
 
         public object? RightContent
         {

@@ -6,7 +6,7 @@ using System.Windows.Media;
 
 namespace VellumUI.Controls
 {
-    public enum ZenTabStyle
+    public enum VellumTabStyle
     {
         Underline,
         Pill,
@@ -14,28 +14,28 @@ namespace VellumUI.Controls
         Segmented
     }
 
-    public class ZenTabCloseEventArgs : RoutedEventArgs
+    public class VellumTabCloseEventArgs : RoutedEventArgs
     {
         public TabItem TabItem { get; }
         public bool Cancel { get; set; }
 
-        public ZenTabCloseEventArgs(RoutedEvent routedEvent, object source, TabItem tabItem)
+        public VellumTabCloseEventArgs(RoutedEvent routedEvent, object source, TabItem tabItem)
             : base(routedEvent, source)
         {
             TabItem = tabItem;
         }
     }
 
-    public delegate void ZenTabCloseEventHandler(object sender, ZenTabCloseEventArgs e);
+    public delegate void VellumTabCloseEventHandler(object sender, VellumTabCloseEventArgs e);
 
-    public class ZenTabPage : TabItem
+    public class VellumTabPage : TabItem
     {
-        static ZenTabPage()
+        static VellumTabPage()
         {
-            DefaultStyleKeyProperty.OverrideMetadata(typeof(ZenTabPage), new FrameworkPropertyMetadata(typeof(ZenTabPage)));
+            DefaultStyleKeyProperty.OverrideMetadata(typeof(VellumTabPage), new FrameworkPropertyMetadata(typeof(VellumTabPage)));
         }
 
-        public ZenTabPage()
+        public VellumTabPage()
         {
             InternalCloseCommand = new RelayCommand(_ => Close());
         }
@@ -43,7 +43,7 @@ namespace VellumUI.Controls
         public ICommand InternalCloseCommand { get; }
 
         public static readonly DependencyProperty IconProperty =
-            DependencyProperty.Register(nameof(Icon), typeof(Geometry), typeof(ZenTabPage), new PropertyMetadata(null));
+            DependencyProperty.Register(nameof(Icon), typeof(Geometry), typeof(VellumTabPage), new PropertyMetadata(null));
 
         public Geometry? Icon
         {
@@ -52,7 +52,7 @@ namespace VellumUI.Controls
         }
 
         public static readonly DependencyProperty BadgeTextProperty =
-            DependencyProperty.Register(nameof(BadgeText), typeof(string), typeof(ZenTabPage), new PropertyMetadata(null));
+            DependencyProperty.Register(nameof(BadgeText), typeof(string), typeof(VellumTabPage), new PropertyMetadata(null));
 
         public string? BadgeText
         {
@@ -61,7 +61,7 @@ namespace VellumUI.Controls
         }
 
         public static readonly DependencyProperty IsClosableProperty =
-            DependencyProperty.Register(nameof(IsClosable), typeof(bool), typeof(ZenTabPage), new PropertyMetadata(false));
+            DependencyProperty.Register(nameof(IsClosable), typeof(bool), typeof(VellumTabPage), new PropertyMetadata(false));
 
         public bool IsClosable
         {
@@ -70,7 +70,7 @@ namespace VellumUI.Controls
         }
 
         public static readonly DependencyProperty CloseCommandProperty =
-            DependencyProperty.Register(nameof(CloseCommand), typeof(ICommand), typeof(ZenTabPage), new PropertyMetadata(null));
+            DependencyProperty.Register(nameof(CloseCommand), typeof(ICommand), typeof(VellumTabPage), new PropertyMetadata(null));
 
         public ICommand? CloseCommand
         {
@@ -79,7 +79,7 @@ namespace VellumUI.Controls
         }
 
         public static readonly DependencyProperty CloseCommandParameterProperty =
-            DependencyProperty.Register(nameof(CloseCommandParameter), typeof(object), typeof(ZenTabPage), new PropertyMetadata(null));
+            DependencyProperty.Register(nameof(CloseCommandParameter), typeof(object), typeof(VellumTabPage), new PropertyMetadata(null));
 
         public object? CloseCommandParameter
         {
@@ -91,7 +91,7 @@ namespace VellumUI.Controls
             DependencyProperty.Register(
                 nameof(CornerRadius),
                 typeof(CornerRadius),
-                typeof(ZenTabPage),
+                typeof(VellumTabPage),
                 new FrameworkPropertyMetadata(new CornerRadius(2), FrameworkPropertyMetadataOptions.AffectsMeasure | FrameworkPropertyMetadataOptions.AffectsRender));
 
         public CornerRadius CornerRadius
@@ -101,7 +101,7 @@ namespace VellumUI.Controls
         }
 
         public static readonly DependencyProperty AccentBrushProperty =
-            DependencyProperty.Register(nameof(AccentBrush), typeof(Brush), typeof(ZenTabPage), new PropertyMetadata(null));
+            DependencyProperty.Register(nameof(AccentBrush), typeof(Brush), typeof(VellumTabPage), new PropertyMetadata(null));
 
         public Brush? AccentBrush
         {
@@ -110,16 +110,16 @@ namespace VellumUI.Controls
         }
 
         public static readonly RoutedEvent CloseRequestedEvent =
-            EventManager.RegisterRoutedEvent(nameof(CloseRequested), RoutingStrategy.Bubble, typeof(ZenTabCloseEventHandler), typeof(ZenTabPage));
+            EventManager.RegisterRoutedEvent(nameof(CloseRequested), RoutingStrategy.Bubble, typeof(VellumTabCloseEventHandler), typeof(VellumTabPage));
 
-        public event ZenTabCloseEventHandler CloseRequested
+        public event VellumTabCloseEventHandler CloseRequested
         {
             add => AddHandler(CloseRequestedEvent, value);
             remove => RemoveHandler(CloseRequestedEvent, value);
         }
 
         public static readonly RoutedEvent ClosedEvent =
-            EventManager.RegisterRoutedEvent(nameof(Closed), RoutingStrategy.Bubble, typeof(RoutedEventHandler), typeof(ZenTabPage));
+            EventManager.RegisterRoutedEvent(nameof(Closed), RoutingStrategy.Bubble, typeof(RoutedEventHandler), typeof(VellumTabPage));
 
         public event RoutedEventHandler Closed
         {
@@ -129,7 +129,7 @@ namespace VellumUI.Controls
 
         public void Close()
         {
-            var requestArgs = new ZenTabCloseEventArgs(CloseRequestedEvent, this, this);
+            var requestArgs = new VellumTabCloseEventArgs(CloseRequestedEvent, this, this);
             RaiseEvent(requestArgs);
 
             if (requestArgs.Cancel)
@@ -166,26 +166,26 @@ namespace VellumUI.Controls
         }
     }
 
-    public class ZenTabItem : ZenTabPage
+    public class VellumTabItem : VellumTabPage
     {
-        static ZenTabItem()
+        static VellumTabItem()
         {
-            DefaultStyleKeyProperty.OverrideMetadata(typeof(ZenTabItem), new FrameworkPropertyMetadata(typeof(ZenTabItem)));
+            DefaultStyleKeyProperty.OverrideMetadata(typeof(VellumTabItem), new FrameworkPropertyMetadata(typeof(VellumTabItem)));
         }
     }
 
-    public class ZenTabControl : TabControl
+    public class VellumTabControl : TabControl
     {
-        static ZenTabControl()
+        static VellumTabControl()
         {
-            DefaultStyleKeyProperty.OverrideMetadata(typeof(ZenTabControl), new FrameworkPropertyMetadata(typeof(ZenTabControl)));
+            DefaultStyleKeyProperty.OverrideMetadata(typeof(VellumTabControl), new FrameworkPropertyMetadata(typeof(VellumTabControl)));
 
-            EventManager.RegisterClassHandler(typeof(ZenTabControl), ZenTabPage.ClosedEvent, new RoutedEventHandler(OnTabPageClosed));
+            EventManager.RegisterClassHandler(typeof(VellumTabControl), VellumTabPage.ClosedEvent, new RoutedEventHandler(OnTabPageClosed));
         }
 
         private static void OnTabPageClosed(object sender, RoutedEventArgs e)
         {
-            if (sender is ZenTabControl tabControl && e.OriginalSource is TabItem tabItem)
+            if (sender is VellumTabControl tabControl && e.OriginalSource is TabItem tabItem)
             {
                 if (tabControl.ItemsSource == null && tabControl.Items.Contains(tabItem))
                 {
@@ -199,7 +199,7 @@ namespace VellumUI.Controls
             DependencyProperty.Register(
                 nameof(CornerRadius),
                 typeof(CornerRadius),
-                typeof(ZenTabControl),
+                typeof(VellumTabControl),
                 new FrameworkPropertyMetadata(new CornerRadius(2), FrameworkPropertyMetadataOptions.AffectsMeasure | FrameworkPropertyMetadataOptions.AffectsRender));
 
         public CornerRadius CornerRadius
@@ -211,13 +211,13 @@ namespace VellumUI.Controls
         public static readonly DependencyProperty TabStyleProperty =
             DependencyProperty.Register(
                 nameof(TabStyle),
-                typeof(ZenTabStyle),
-                typeof(ZenTabControl),
-                new PropertyMetadata(ZenTabStyle.Underline));
+                typeof(VellumTabStyle),
+                typeof(VellumTabControl),
+                new PropertyMetadata(VellumTabStyle.Underline));
 
-        public ZenTabStyle TabStyle
+        public VellumTabStyle TabStyle
         {
-            get => (ZenTabStyle)GetValue(TabStyleProperty);
+            get => (VellumTabStyle)GetValue(TabStyleProperty);
             set => SetValue(TabStyleProperty, value);
         }
 
@@ -225,7 +225,7 @@ namespace VellumUI.Controls
             DependencyProperty.Register(
                 nameof(HeaderBackground),
                 typeof(Brush),
-                typeof(ZenTabControl),
+                typeof(VellumTabControl),
                 new PropertyMetadata(null));
 
         public Brush? HeaderBackground
@@ -238,7 +238,7 @@ namespace VellumUI.Controls
             DependencyProperty.Register(
                 nameof(HeaderPadding),
                 typeof(Thickness),
-                typeof(ZenTabControl),
+                typeof(VellumTabControl),
                 new PropertyMetadata(new Thickness(2, 0, 2, 0)));
 
         public Thickness HeaderPadding
@@ -251,7 +251,7 @@ namespace VellumUI.Controls
             DependencyProperty.Register(
                 nameof(ShowAddButton),
                 typeof(bool),
-                typeof(ZenTabControl),
+                typeof(VellumTabControl),
                 new PropertyMetadata(false));
 
         public bool ShowAddButton
@@ -264,7 +264,7 @@ namespace VellumUI.Controls
             DependencyProperty.Register(
                 nameof(AddTabCommand),
                 typeof(ICommand),
-                typeof(ZenTabControl),
+                typeof(VellumTabControl),
                 new PropertyMetadata(null));
 
         public ICommand? AddTabCommand
@@ -277,7 +277,7 @@ namespace VellumUI.Controls
             DependencyProperty.Register(
                 nameof(AddTabToolTip),
                 typeof(string),
-                typeof(ZenTabControl),
+                typeof(VellumTabControl),
                 new PropertyMetadata("New Tab"));
 
         public string AddTabToolTip
@@ -293,7 +293,7 @@ namespace VellumUI.Controls
 
         protected override DependencyObject GetContainerForItemOverride()
         {
-            return new ZenTabPage();
+            return new VellumTabPage();
         }
     }
 }

@@ -10,17 +10,17 @@
     </ResourceDictionary.MergedDictionaries>
 
     <!-- ================================================================= -->
-    <!-- ZEN UI STATUS INDICATOR & ICON STYLES                             -->
+    <!-- VELLUM UI STATUS INDICATOR & ICON STYLES                             -->
     <!-- ================================================================= -->
 
-    <!-- ZenIcon Style -->
-    <Style x:Key="Zen.Style.Icon" TargetType="{x:Type controls:ZenIcon}">
-        <Setter Property="Fill" Value="{StaticResource Zen.Brush.Foreground.Primary}" />
-        <Setter Property="Size" Value="{StaticResource Zen.Icon.Size.Default}" />
+    <!-- VellumIcon Style -->
+    <Style x:Key="Vellum.Style.Icon" TargetType="{x:Type controls:VellumIcon}">
+        <Setter Property="Fill" Value="{StaticResource Vellum.Brush.Foreground.Primary}" />
+        <Setter Property="Size" Value="{StaticResource Vellum.Icon.Size.Default}" />
         <Setter Property="SnapsToDevicePixels" Value="True" />
         <Setter Property="Template">
             <Setter.Value>
-                <ControlTemplate TargetType="{x:Type controls:ZenIcon}">
+                <ControlTemplate TargetType="{x:Type controls:VellumIcon}">
                     <Path Data="{TemplateBinding Data}"
                           Fill="{TemplateBinding Fill}"
                           Width="{TemplateBinding Size}"
@@ -32,21 +32,21 @@
         </Setter>
     </Style>
 
-    <Style TargetType="{x:Type controls:ZenIcon}" BasedOn="{StaticResource Zen.Style.Icon}" />
+    <Style TargetType="{x:Type controls:VellumIcon}" BasedOn="{StaticResource Vellum.Style.Icon}" />
 
-    <!-- ZenStatusIndicator Style -->
-    <Style x:Key="Zen.Style.StatusIndicator" TargetType="{x:Type controls:ZenStatusIndicator}">
+    <!-- VellumStatusIndicator Style -->
+    <Style x:Key="Vellum.Style.StatusIndicator" TargetType="{x:Type controls:VellumStatusIndicator}">
         <Setter Property="Size" Value="8" />
         <Setter Property="SnapsToDevicePixels" Value="True" />
         <Setter Property="Template">
             <Setter.Value>
-                <ControlTemplate TargetType="{x:Type controls:ZenStatusIndicator}">
+                <ControlTemplate TargetType="{x:Type controls:VellumStatusIndicator}">
                     <Grid Width="{TemplateBinding Size}" Height="{TemplateBinding Size}">
                         <!-- Pulsing Glow (Optional) -->
                         <Ellipse x:Name="glow"
                                  Width="{TemplateBinding Size}"
                                  Height="{TemplateBinding Size}"
-                                 Fill="{StaticResource Zen.Brush.Success}"
+                                 Fill="{StaticResource Vellum.Brush.Success}"
                                  Opacity="0.4"
                                  Visibility="Collapsed" />
 
@@ -54,29 +54,29 @@
                         <Ellipse x:Name="dot"
                                  Width="{TemplateBinding Size}"
                                  Height="{TemplateBinding Size}"
-                                 Fill="{StaticResource Zen.Brush.Success}" />
+                                 Fill="{StaticResource Vellum.Brush.Success}" />
                     </Grid>
                     <ControlTemplate.Triggers>
                         <!-- Status Variants -->
                         <Trigger Property="Status" Value="Online">
-                            <Setter TargetName="dot" Property="Fill" Value="{StaticResource Zen.Brush.Success}" />
-                            <Setter TargetName="glow" Property="Fill" Value="{StaticResource Zen.Brush.Success}" />
+                            <Setter TargetName="dot" Property="Fill" Value="{StaticResource Vellum.Brush.Success}" />
+                            <Setter TargetName="glow" Property="Fill" Value="{StaticResource Vellum.Brush.Success}" />
                         </Trigger>
                         <Trigger Property="Status" Value="Offline">
-                            <Setter TargetName="dot" Property="Fill" Value="{StaticResource Zen.Brush.Foreground.Disabled}" />
-                            <Setter TargetName="glow" Property="Fill" Value="{StaticResource Zen.Brush.Foreground.Disabled}" />
+                            <Setter TargetName="dot" Property="Fill" Value="{StaticResource Vellum.Brush.Foreground.Disabled}" />
+                            <Setter TargetName="glow" Property="Fill" Value="{StaticResource Vellum.Brush.Foreground.Disabled}" />
                         </Trigger>
                         <Trigger Property="Status" Value="Busy">
-                            <Setter TargetName="dot" Property="Fill" Value="{StaticResource Zen.Brush.Danger}" />
-                            <Setter TargetName="glow" Property="Fill" Value="{StaticResource Zen.Brush.Danger}" />
+                            <Setter TargetName="dot" Property="Fill" Value="{StaticResource Vellum.Brush.Danger}" />
+                            <Setter TargetName="glow" Property="Fill" Value="{StaticResource Vellum.Brush.Danger}" />
                         </Trigger>
                         <Trigger Property="Status" Value="Away">
-                            <Setter TargetName="dot" Property="Fill" Value="{StaticResource Zen.Brush.Warning}" />
-                            <Setter TargetName="glow" Property="Fill" Value="{StaticResource Zen.Brush.Warning}" />
+                            <Setter TargetName="dot" Property="Fill" Value="{StaticResource Vellum.Brush.Warning}" />
+                            <Setter TargetName="glow" Property="Fill" Value="{StaticResource Vellum.Brush.Warning}" />
                         </Trigger>
                         <Trigger Property="Status" Value="Warning">
-                            <Setter TargetName="dot" Property="Fill" Value="{StaticResource Zen.Brush.Warning}" />
-                            <Setter TargetName="glow" Property="Fill" Value="{StaticResource Zen.Brush.Warning}" />
+                            <Setter TargetName="dot" Property="Fill" Value="{StaticResource Vellum.Brush.Warning}" />
+                            <Setter TargetName="glow" Property="Fill" Value="{StaticResource Vellum.Brush.Warning}" />
                         </Trigger>
                         <Trigger Property="Status" Value="Custom">
                             <Setter TargetName="dot" Property="Fill" Value="{Binding CustomBrush, RelativeSource={RelativeSource TemplatedParent}}" />
@@ -91,6 +91,6 @@
         </Setter>
     </Style>
 
-    <Style TargetType="{x:Type controls:ZenStatusIndicator}" BasedOn="{StaticResource Zen.Style.StatusIndicator}" />
+    <Style TargetType="{x:Type controls:VellumStatusIndicator}" BasedOn="{StaticResource Vellum.Style.StatusIndicator}" />
 
 </ResourceDictionary>

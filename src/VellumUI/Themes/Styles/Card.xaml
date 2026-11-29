@@ -14,22 +14,22 @@
     <converters:NullToVisibilityConverter x:Key="NullToVisConverter" />
 
     <!-- ================================================================= -->
-    <!-- ZEN UI CARD & CONTAINER STYLES                                    -->
+    <!-- VELLUM UI CARD & CONTAINER STYLES                                    -->
     <!-- ================================================================= -->
 
-    <!-- ZenCard Style -->
-    <Style x:Key="Zen.Style.Card" TargetType="{x:Type controls:ZenCard}">
-        <Setter Property="Background" Value="{StaticResource Zen.Brush.Background.Surface}" />
-        <Setter Property="Foreground" Value="{StaticResource Zen.Brush.Foreground.Primary}" />
-        <Setter Property="BorderBrush" Value="{StaticResource Zen.Brush.Border.Default}" />
-        <Setter Property="BorderThickness" Value="{StaticResource Zen.Thickness.Border}" />
-        <Setter Property="CornerRadius" Value="{StaticResource Zen.CornerRadius.Default}" />
-        <Setter Property="Padding" Value="{StaticResource Zen.Padding.Card}" />
+    <!-- VellumCard Style -->
+    <Style x:Key="Vellum.Style.Card" TargetType="{x:Type controls:VellumCard}">
+        <Setter Property="Background" Value="{StaticResource Vellum.Brush.Background.Surface}" />
+        <Setter Property="Foreground" Value="{StaticResource Vellum.Brush.Foreground.Primary}" />
+        <Setter Property="BorderBrush" Value="{StaticResource Vellum.Brush.Border.Default}" />
+        <Setter Property="BorderThickness" Value="{StaticResource Vellum.Thickness.Border}" />
+        <Setter Property="CornerRadius" Value="{StaticResource Vellum.CornerRadius.Default}" />
+        <Setter Property="Padding" Value="{StaticResource Vellum.Padding.Card}" />
         <Setter Property="Margin" Value="0" />
         <Setter Property="SnapsToDevicePixels" Value="True" />
         <Setter Property="Template">
             <Setter.Value>
-                <ControlTemplate TargetType="{x:Type controls:ZenCard}">
+                <ControlTemplate TargetType="{x:Type controls:VellumCard}">
                     <Border Background="{TemplateBinding Background}"
                             BorderBrush="{TemplateBinding BorderBrush}"
                             BorderThickness="{TemplateBinding BorderThickness}"
@@ -53,7 +53,7 @@
                             <!-- Header Bar (if Header or Subtitle or HeaderAction is set) -->
                             <Border x:Name="headerArea"
                                     Grid.Row="1"
-                                    BorderBrush="{StaticResource Zen.Brush.Border.Subtle}"
+                                    BorderBrush="{StaticResource Vellum.Brush.Border.Subtle}"
                                     BorderThickness="0,0,0,1"
                                     Padding="8,6"
                                     Visibility="{Binding Header, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource NullToVisConverter}}">
@@ -68,15 +68,15 @@
                                         <ContentPresenter ContentSource="Header"
                                                           RecognizesAccessKey="True">
                                             <ContentPresenter.Resources>
-                                                <Style TargetType="{x:Type TextBlock}" BasedOn="{StaticResource Zen.Style.TextBlock}">
-                                                    <Setter Property="FontWeight" Value="{StaticResource Zen.Font.Weight.Medium}" />
-                                                    <Setter Property="FontSize" Value="{StaticResource Zen.Font.Size.Subheading}" />
-                                                    <Setter Property="Foreground" Value="{StaticResource Zen.Brush.Foreground.Primary}" />
+                                                <Style TargetType="{x:Type TextBlock}" BasedOn="{StaticResource Vellum.Style.TextBlock}">
+                                                    <Setter Property="FontWeight" Value="{StaticResource Vellum.Font.Weight.Medium}" />
+                                                    <Setter Property="FontSize" Value="{StaticResource Vellum.Font.Size.Subheading}" />
+                                                    <Setter Property="Foreground" Value="{StaticResource Vellum.Brush.Foreground.Primary}" />
                                                 </Style>
                                             </ContentPresenter.Resources>
                                         </ContentPresenter>
                                         <TextBlock Text="{TemplateBinding Subtitle}"
-                                                   Style="{StaticResource Zen.Style.TextBlock.Muted}"
+                                                   Style="{StaticResource Vellum.Style.TextBlock.Muted}"
                                                    Margin="0,2,0,0"
                                                    Visibility="{Binding Subtitle, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource NullToVisConverter}}" />
                                     </StackPanel>
@@ -102,17 +102,17 @@
         </Setter>
     </Style>
 
-    <Style TargetType="{x:Type controls:ZenCard}" BasedOn="{StaticResource Zen.Style.Card}" />
+    <Style TargetType="{x:Type controls:VellumCard}" BasedOn="{StaticResource Vellum.Style.Card}" />
 
     <!-- GroupBox Style -->
-    <Style x:Key="Zen.Style.GroupBox" TargetType="{x:Type GroupBox}">
-        <Setter Property="Background" Value="{StaticResource Zen.Brush.Background.Surface}" />
-        <Setter Property="Foreground" Value="{StaticResource Zen.Brush.Foreground.Primary}" />
-        <Setter Property="BorderBrush" Value="{StaticResource Zen.Brush.Border.Default}" />
-        <Setter Property="BorderThickness" Value="{StaticResource Zen.Thickness.Border}" />
-        <Setter Property="Padding" Value="{StaticResource Zen.Padding.Card}" />
-        <Setter Property="FontFamily" Value="{StaticResource Zen.Font.Family}" />
-        <Setter Property="FontSize" Value="{StaticResource Zen.Font.Size.Body}" />
+    <Style x:Key="Vellum.Style.GroupBox" TargetType="{x:Type GroupBox}">
+        <Setter Property="Background" Value="{StaticResource Vellum.Brush.Background.Surface}" />
+        <Setter Property="Foreground" Value="{StaticResource Vellum.Brush.Foreground.Primary}" />
+        <Setter Property="BorderBrush" Value="{StaticResource Vellum.Brush.Border.Default}" />
+        <Setter Property="BorderThickness" Value="{StaticResource Vellum.Thickness.Border}" />
+        <Setter Property="Padding" Value="{StaticResource Vellum.Padding.Card}" />
+        <Setter Property="FontFamily" Value="{StaticResource Vellum.Font.Family}" />
+        <Setter Property="FontSize" Value="{StaticResource Vellum.Font.Size.Body}" />
         <Setter Property="SnapsToDevicePixels" Value="True" />
         <Setter Property="Template">
             <Setter.Value>
@@ -123,7 +123,7 @@
                             <RowDefinition Height="*" />
                         </Grid.RowDefinitions>
                         <Border Grid.Row="0"
-                                Background="{StaticResource Zen.Brush.Background.Header}"
+                                Background="{StaticResource Vellum.Brush.Background.Header}"
                                 BorderBrush="{TemplateBinding BorderBrush}"
                                 BorderThickness="1,1,1,0"
                                 CornerRadius="2,2,0,0"
@@ -132,9 +132,9 @@
                                               RecognizesAccessKey="True"
                                               SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}">
                                 <ContentPresenter.Resources>
-                                    <Style TargetType="{x:Type TextBlock}" BasedOn="{StaticResource Zen.Style.TextBlock}">
-                                        <Setter Property="FontWeight" Value="{StaticResource Zen.Font.Weight.Medium}" />
-                                        <Setter Property="Foreground" Value="{StaticResource Zen.Brush.Foreground.VibrantCyan}" />
+                                    <Style TargetType="{x:Type TextBlock}" BasedOn="{StaticResource Vellum.Style.TextBlock}">
+                                        <Setter Property="FontWeight" Value="{StaticResource Vellum.Font.Weight.Medium}" />
+                                        <Setter Property="Foreground" Value="{StaticResource Vellum.Brush.Foreground.VibrantCyan}" />
                                     </Style>
                                 </ContentPresenter.Resources>
                             </ContentPresenter>
@@ -155,6 +155,6 @@
         </Setter>
     </Style>
 
-    <Style TargetType="{x:Type GroupBox}" BasedOn="{StaticResource Zen.Style.GroupBox}" />
+    <Style TargetType="{x:Type GroupBox}" BasedOn="{StaticResource Vellum.Style.GroupBox}" />
 
 </ResourceDictionary>

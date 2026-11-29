@@ -4,15 +4,15 @@ using System.Windows.Media;
 
 namespace VellumUI.Controls
 {
-    public class ZenIcon : Control
+    public class VellumIcon : Control
     {
-        static ZenIcon()
+        static VellumIcon()
         {
-            DefaultStyleKeyProperty.OverrideMetadata(typeof(ZenIcon), new FrameworkPropertyMetadata(typeof(ZenIcon)));
+            DefaultStyleKeyProperty.OverrideMetadata(typeof(VellumIcon), new FrameworkPropertyMetadata(typeof(VellumIcon)));
         }
 
         public static readonly DependencyProperty DataProperty =
-            DependencyProperty.Register(nameof(Data), typeof(Geometry), typeof(ZenIcon), new PropertyMetadata(null));
+            DependencyProperty.Register(nameof(Data), typeof(Geometry), typeof(VellumIcon), new PropertyMetadata(null));
 
         public Geometry? Data
         {
@@ -21,7 +21,7 @@ namespace VellumUI.Controls
         }
 
         public static readonly DependencyProperty SizeProperty =
-            DependencyProperty.Register(nameof(Size), typeof(double), typeof(ZenIcon), new PropertyMetadata(14.0));
+            DependencyProperty.Register(nameof(Size), typeof(double), typeof(VellumIcon), new PropertyMetadata(14.0));
 
         public double Size
         {
@@ -30,7 +30,7 @@ namespace VellumUI.Controls
         }
 
         public static readonly DependencyProperty FillProperty =
-            DependencyProperty.Register(nameof(Fill), typeof(Brush), typeof(ZenIcon), new PropertyMetadata(null));
+            DependencyProperty.Register(nameof(Fill), typeof(Brush), typeof(VellumIcon), new PropertyMetadata(null));
 
         public Brush? Fill
         {

@@ -9,23 +9,23 @@
         <ResourceDictionary Source="pack://application:,,,/VellumUI;component/Themes/Icons.xaml" />
     </ResourceDictionary.MergedDictionaries>
 
-    <!-- ZenSegmentedItem Style -->
-    <Style x:Key="Zen.Style.SegmentedItem" TargetType="{x:Type controls:ZenSegmentedItem}">
+    <!-- VellumSegmentedItem Style -->
+    <Style x:Key="Vellum.Style.SegmentedItem" TargetType="{x:Type controls:VellumSegmentedItem}">
         <Setter Property="Background" Value="Transparent" />
         <Setter Property="BorderBrush" Value="Transparent" />
         <Setter Property="BorderThickness" Value="0" />
-        <Setter Property="Foreground" Value="{StaticResource Zen.Brush.Foreground.Muted}" />
-        <Setter Property="FontFamily" Value="{StaticResource Zen.Font.Family}" />
-        <Setter Property="FontSize" Value="{StaticResource Zen.Font.Size.Caption}" />
+        <Setter Property="Foreground" Value="{StaticResource Vellum.Brush.Foreground.Muted}" />
+        <Setter Property="FontFamily" Value="{StaticResource Vellum.Font.Family}" />
+        <Setter Property="FontSize" Value="{StaticResource Vellum.Font.Size.Caption}" />
         <Setter Property="FontWeight" Value="SemiBold" />
         <Setter Property="Height" Value="26" />
         <Setter Property="Padding" Value="10,0,10,0" />
         <Setter Property="Cursor" Value="Hand" />
-        <Setter Property="CornerRadius" Value="{StaticResource Zen.CornerRadius.Default}" />
+        <Setter Property="CornerRadius" Value="{StaticResource Vellum.CornerRadius.Default}" />
         <Setter Property="SnapsToDevicePixels" Value="True" />
         <Setter Property="Template">
             <Setter.Value>
-                <ControlTemplate TargetType="{x:Type controls:ZenSegmentedItem}">
+                <ControlTemplate TargetType="{x:Type controls:VellumSegmentedItem}">
                     <Border x:Name="border"
                             Background="{TemplateBinding Background}"
                             BorderBrush="{TemplateBinding BorderBrush}"
@@ -55,7 +55,7 @@
 
                             <!-- Optional Badge -->
                             <Border x:Name="badgeBorder"
-                                    Background="{StaticResource Zen.Brush.Background.SurfaceAlt}"
+                                    Background="{StaticResource Vellum.Brush.Background.SurfaceAlt}"
                                     CornerRadius="2"
                                     Padding="4,0,4,0"
                                     Margin="6,0,0,0"
@@ -86,17 +86,17 @@
                                 <Condition Property="IsMouseOver" Value="True" />
                                 <Condition Property="IsChecked" Value="False" />
                             </MultiTrigger.Conditions>
-                            <Setter TargetName="border" Property="Background" Value="{StaticResource Zen.Brush.Background.SurfaceHover}" />
-                            <Setter Property="Foreground" Value="{StaticResource Zen.Brush.Foreground.Primary}" />
+                            <Setter TargetName="border" Property="Background" Value="{StaticResource Vellum.Brush.Background.SurfaceHover}" />
+                            <Setter Property="Foreground" Value="{StaticResource Vellum.Brush.Foreground.Primary}" />
                         </MultiTrigger>
                         <!-- Checked / Active -->
                         <Trigger Property="IsChecked" Value="True">
-                            <Setter TargetName="border" Property="Background" Value="{StaticResource Zen.Brush.Background.SurfacePressed}" />
-                            <Setter TargetName="border" Property="BorderBrush" Value="{StaticResource Zen.Brush.Border.Subtle}" />
+                            <Setter TargetName="border" Property="Background" Value="{StaticResource Vellum.Brush.Background.SurfacePressed}" />
+                            <Setter TargetName="border" Property="BorderBrush" Value="{StaticResource Vellum.Brush.Border.Subtle}" />
                             <Setter TargetName="border" Property="BorderThickness" Value="1" />
-                            <Setter Property="Foreground" Value="{StaticResource Zen.Brush.Foreground.VibrantCyan}" />
-                            <Setter TargetName="iconPath" Property="Fill" Value="{StaticResource Zen.Brush.Foreground.VibrantCyan}" />
-                            <Setter TargetName="badgeBorder" Property="Background" Value="{StaticResource Zen.Brush.Primary.Muted}" />
+                            <Setter Property="Foreground" Value="{StaticResource Vellum.Brush.Foreground.VibrantCyan}" />
+                            <Setter TargetName="iconPath" Property="Fill" Value="{StaticResource Vellum.Brush.Foreground.VibrantCyan}" />
+                            <Setter TargetName="badgeBorder" Property="Background" Value="{StaticResource Vellum.Brush.Primary.Muted}" />
                         </Trigger>
                         <Trigger Property="IsEnabled" Value="False">
                             <Setter Property="Opacity" Value="0.4" />
@@ -107,20 +107,20 @@
         </Setter>
     </Style>
 
-    <Style TargetType="{x:Type controls:ZenSegmentedItem}" BasedOn="{StaticResource Zen.Style.SegmentedItem}" />
+    <Style TargetType="{x:Type controls:VellumSegmentedItem}" BasedOn="{StaticResource Vellum.Style.SegmentedItem}" />
 
-    <!-- ZenSegmentedControl Style -->
-    <Style x:Key="Zen.Style.SegmentedControl" TargetType="{x:Type controls:ZenSegmentedControl}">
-        <Setter Property="Background" Value="{StaticResource Zen.Brush.Background.Canvas}" />
-        <Setter Property="BorderBrush" Value="{StaticResource Zen.Brush.Border.Subtle}" />
+    <!-- VellumSegmentedControl Style -->
+    <Style x:Key="Vellum.Style.SegmentedControl" TargetType="{x:Type controls:VellumSegmentedControl}">
+        <Setter Property="Background" Value="{StaticResource Vellum.Brush.Background.Canvas}" />
+        <Setter Property="BorderBrush" Value="{StaticResource Vellum.Brush.Border.Subtle}" />
         <Setter Property="BorderThickness" Value="1" />
         <Setter Property="Padding" Value="2" />
         <Setter Property="Height" Value="32" />
-        <Setter Property="CornerRadius" Value="{StaticResource Zen.CornerRadius.Default}" />
+        <Setter Property="CornerRadius" Value="{StaticResource Vellum.CornerRadius.Default}" />
         <Setter Property="SnapsToDevicePixels" Value="True" />
         <Setter Property="Template">
             <Setter.Value>
-                <ControlTemplate TargetType="{x:Type controls:ZenSegmentedControl}">
+                <ControlTemplate TargetType="{x:Type controls:VellumSegmentedControl}">
                     <Border Background="{TemplateBinding Background}"
                             BorderBrush="{TemplateBinding BorderBrush}"
                             BorderThickness="{TemplateBinding BorderThickness}"
@@ -135,6 +135,6 @@
         </Setter>
     </Style>
 
-    <Style TargetType="{x:Type controls:ZenSegmentedControl}" BasedOn="{StaticResource Zen.Style.SegmentedControl}" />
+    <Style TargetType="{x:Type controls:VellumSegmentedControl}" BasedOn="{StaticResource Vellum.Style.SegmentedControl}" />
 
 </ResourceDictionary>

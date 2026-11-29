@@ -11,7 +11,7 @@
         <converters:NullToVisibilityConverter x:Key="NullToVisConverter" />
     </UserControl.Resources>
 
-    <Grid x:Name="RootGrid" Background="{StaticResource Zen.Brush.Background.Canvas}" Margin="6,4,6,6">
+    <Grid x:Name="RootGrid" Background="{StaticResource Vellum.Brush.Background.Canvas}" Margin="6,4,6,6">
         <Grid.DataContext>
             <viewmodels:EmailClientViewModel />
         </Grid.DataContext>
@@ -26,8 +26,8 @@
 
         <!-- TOP TOOLBAR: Quick Actions, Global Search, Status -->
         <Border Grid.Row="0"
-                Background="{StaticResource Zen.Brush.Background.Surface}"
-                BorderBrush="{StaticResource Zen.Brush.Border.Subtle}"
+                Background="{StaticResource Vellum.Brush.Background.Surface}"
+                BorderBrush="{StaticResource Vellum.Brush.Border.Subtle}"
                 BorderThickness="1"
                 CornerRadius="2"
                 Padding="8,6"
@@ -41,47 +41,47 @@
 
                 <!-- Left: Application Brand & Sync Status -->
                 <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
-                    <Path Data="{StaticResource Zen.Icon.Geometry.Mail}" Width="15" Height="15" Fill="{StaticResource Zen.Brush.Foreground.VibrantCyan}" Stretch="Uniform" Margin="0,0,6,0" VerticalAlignment="Center" />
-                    <TextBlock Text="Vellum Mail" Style="{StaticResource Zen.Style.TextBlock.Heading}" FontSize="{StaticResource Zen.Font.Size.Subheading}" VerticalAlignment="Center" Margin="0,0,8,0" />
-                    <controls:ZenBadge Content="v1.2" Variant="Primary" VerticalAlignment="Center" Margin="0,0,8,0" />
-                    <controls:ZenStatusIndicator Status="Online" IsPulsing="True" VerticalAlignment="Center" ToolTip="Connected to Exchange / IMAP" Margin="0,0,4,0" />
-                    <TextBlock Text="Synced" Style="{StaticResource Zen.Style.TextBlock.Muted}" VerticalAlignment="Center" FontSize="{StaticResource Zen.Font.Size.Micro}" />
+                    <Path Data="{StaticResource Vellum.Icon.Geometry.Mail}" Width="15" Height="15" Fill="{StaticResource Vellum.Brush.Foreground.VibrantCyan}" Stretch="Uniform" Margin="0,0,6,0" VerticalAlignment="Center" />
+                    <TextBlock Text="Vellum Mail" Style="{StaticResource Vellum.Style.TextBlock.Heading}" FontSize="{StaticResource Vellum.Font.Size.Subheading}" VerticalAlignment="Center" Margin="0,0,8,0" />
+                    <controls:VellumBadge Content="v1.2" Variant="Primary" VerticalAlignment="Center" Margin="0,0,8,0" />
+                    <controls:VellumStatusIndicator Status="Online" IsPulsing="True" VerticalAlignment="Center" ToolTip="Connected to Exchange / IMAP" Margin="0,0,4,0" />
+                    <TextBlock Text="Synced" Style="{StaticResource Vellum.Style.TextBlock.Muted}" VerticalAlignment="Center" FontSize="{StaticResource Vellum.Font.Size.Micro}" />
                 </StackPanel>
 
                 <!-- Middle: Search Box -->
                 <StackPanel Grid.Column="1" HorizontalAlignment="Center" Orientation="Horizontal" VerticalAlignment="Center">
-                    <controls:ZenSearchBox Text="{Binding SearchQuery, UpdateSourceTrigger=PropertyChanged}"
+                    <controls:VellumSearchBox Text="{Binding SearchQuery, UpdateSourceTrigger=PropertyChanged}"
                                            Placeholder="Search mail, senders, keywords (Ctrl+K)..."
                                            Width="280" Height="26" />
                 </StackPanel>
 
                 <!-- Right: Action Buttons -->
                 <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
-                    <Button Command="{Binding RefreshCommand}" Style="{StaticResource Zen.Style.Button.Surface}" Margin="0,0,4,0" ToolTip="Check for new messages">
+                    <Button Command="{Binding RefreshCommand}" Style="{StaticResource Vellum.Style.Button.Surface}" Margin="0,0,4,0" ToolTip="Check for new messages">
                         <Button.ContentTemplate>
                             <DataTemplate>
                                 <StackPanel Orientation="Horizontal">
-                                    <Path Data="{StaticResource Zen.Icon.Geometry.Refresh}" Width="11" Height="11" Fill="{StaticResource Zen.Brush.Foreground.VibrantCyan}" Stretch="Uniform" Margin="0,0,4,0" VerticalAlignment="Center" />
+                                    <Path Data="{StaticResource Vellum.Icon.Geometry.Refresh}" Width="11" Height="11" Fill="{StaticResource Vellum.Brush.Foreground.VibrantCyan}" Stretch="Uniform" Margin="0,0,4,0" VerticalAlignment="Center" />
                                     <TextBlock Text="Sync" VerticalAlignment="Center" />
                                 </StackPanel>
                             </DataTemplate>
                         </Button.ContentTemplate>
                     </Button>
-                    <Button Command="{Binding MarkAllReadCommand}" Style="{StaticResource Zen.Style.Button.Outline}" Margin="0,0,4,0" ToolTip="Mark all messages in view as read">
+                    <Button Command="{Binding MarkAllReadCommand}" Style="{StaticResource Vellum.Style.Button.Outline}" Margin="0,0,4,0" ToolTip="Mark all messages in view as read">
                         <Button.ContentTemplate>
                             <DataTemplate>
                                 <StackPanel Orientation="Horizontal">
-                                    <Path Data="{StaticResource Zen.Icon.Geometry.Check}" Width="11" Height="11" Fill="{StaticResource Zen.Brush.Foreground.Primary}" Stretch="Uniform" Margin="0,0,4,0" VerticalAlignment="Center" />
+                                    <Path Data="{StaticResource Vellum.Icon.Geometry.Check}" Width="11" Height="11" Fill="{StaticResource Vellum.Brush.Foreground.Primary}" Stretch="Uniform" Margin="0,0,4,0" VerticalAlignment="Center" />
                                     <TextBlock Text="Mark Read" VerticalAlignment="Center" />
                                 </StackPanel>
                             </DataTemplate>
                         </Button.ContentTemplate>
                     </Button>
-                    <Button Style="{StaticResource Zen.Style.Button.Primary}" ToolTip="Compose New Message">
+                    <Button Style="{StaticResource Vellum.Style.Button.Primary}" ToolTip="Compose New Message">
                         <Button.ContentTemplate>
                             <DataTemplate>
                                 <StackPanel Orientation="Horizontal">
-                                    <Path Data="{StaticResource Zen.Icon.Geometry.Plus}" Width="11" Height="11" Fill="#FFFFFF" Stretch="Uniform" Margin="0,0,4,0" VerticalAlignment="Center" />
+                                    <Path Data="{StaticResource Vellum.Icon.Geometry.Plus}" Width="11" Height="11" Fill="#FFFFFF" Stretch="Uniform" Margin="0,0,4,0" VerticalAlignment="Center" />
                                     <TextBlock Text="Compose" VerticalAlignment="Center" />
                                 </StackPanel>
                             </DataTemplate>
@@ -92,14 +92,14 @@
         </Border>
 
         <!-- STATUS / NOTIFICATION CALLOUT BANNER -->
-        <controls:ZenCallout Grid.Row="1"
+        <controls:VellumCallout Grid.Row="1"
                              Title="Mailbox Notification"
                              Severity="Info"
                              IsDismissible="True"
                              Margin="0,0,0,6"
                              Visibility="{Binding IsStatusBannerVisible, Converter={StaticResource BoolToVisConverter}}">
-            <TextBlock Text="{Binding StatusBanner}" Foreground="{StaticResource Zen.Brush.Foreground.Primary}" />
-        </controls:ZenCallout>
+            <TextBlock Text="{Binding StatusBanner}" Foreground="{StaticResource Vellum.Brush.Foreground.Primary}" />
+        </controls:VellumCallout>
 
         <!-- 3-PANE WORKSPACE: Folders & Quota | Conversations List | Message Detail & Reply -->
         <Grid Grid.Row="2">
@@ -121,7 +121,7 @@
                     <RowDefinition Height="Auto" />
                 </Grid.RowDefinitions>
 
-                <controls:ZenCard Grid.Row="0" Header="MAILBOXES" Subtitle="Folders &amp; Labels" Padding="0">
+                <controls:VellumCard Grid.Row="0" Header="MAILBOXES" Subtitle="Folders &amp; Labels" Padding="0">
                     <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
                         <StackPanel Margin="4">
                             <!-- Folders List -->
@@ -130,7 +130,7 @@
                                     <DataTemplate>
                                         <Button Command="{Binding DataContext.SelectFolderCommand, ElementName=RootGrid}"
                                                 CommandParameter="{Binding}"
-                                                Style="{StaticResource Zen.Style.Button.Ghost}"
+                                                Style="{StaticResource Vellum.Style.Button.Ghost}"
                                                 HorizontalContentAlignment="Stretch"
                                                 Padding="6,4" Margin="0,1">
                                             <Grid>
@@ -139,9 +139,9 @@
                                                     <ColumnDefinition Width="*" />
                                                     <ColumnDefinition Width="Auto" />
                                                 </Grid.ColumnDefinitions>
-                                                <Path Grid.Column="0" Data="{StaticResource Zen.Icon.Geometry.Folder}" Width="12" Height="12" Fill="{StaticResource Zen.Brush.Foreground.VibrantCyan}" Stretch="Uniform" Margin="0,0,6,0" VerticalAlignment="Center" />
-                                                <TextBlock Grid.Column="1" Text="{Binding DisplayName}" VerticalAlignment="Center" FontSize="{StaticResource Zen.Font.Size.Caption}" Foreground="{StaticResource Zen.Brush.Foreground.Primary}" TextTrimming="CharacterEllipsis" />
-                                                <controls:ZenBadge Grid.Column="2" Content="{Binding UnreadCountString}" Variant="{Binding BadgeVariant}" Visibility="{Binding HasUnread, Converter={StaticResource BoolToVisConverter}}" VerticalAlignment="Center" />
+                                                <Path Grid.Column="0" Data="{StaticResource Vellum.Icon.Geometry.Folder}" Width="12" Height="12" Fill="{StaticResource Vellum.Brush.Foreground.VibrantCyan}" Stretch="Uniform" Margin="0,0,6,0" VerticalAlignment="Center" />
+                                                <TextBlock Grid.Column="1" Text="{Binding DisplayName}" VerticalAlignment="Center" FontSize="{StaticResource Vellum.Font.Size.Caption}" Foreground="{StaticResource Vellum.Brush.Foreground.Primary}" TextTrimming="CharacterEllipsis" />
+                                                <controls:VellumBadge Grid.Column="2" Content="{Binding UnreadCountString}" Variant="{Binding BadgeVariant}" Visibility="{Binding HasUnread, Converter={StaticResource BoolToVisConverter}}" VerticalAlignment="Center" />
                                             </Grid>
                                         </Button>
                                     </DataTemplate>
@@ -149,52 +149,52 @@
                             </ItemsControl>
 
                             <!-- Tags Section Header -->
-                            <Separator Background="{StaticResource Zen.Brush.Border.Subtle}" Margin="0,8,0,6" />
-                            <TextBlock Text="CATEGORIES &amp; TAGS" Style="{StaticResource Zen.Style.TextBlock.Muted}" FontSize="{StaticResource Zen.Font.Size.Micro}" FontWeight="Bold" Margin="4,0,0,4" />
+                            <Separator Background="{StaticResource Vellum.Brush.Border.Subtle}" Margin="0,8,0,6" />
+                            <TextBlock Text="CATEGORIES &amp; TAGS" Style="{StaticResource Vellum.Style.TextBlock.Muted}" FontSize="{StaticResource Vellum.Font.Size.Micro}" FontWeight="Bold" Margin="4,0,0,4" />
 
                             <WrapPanel Margin="2,0,2,4">
-                                <controls:ZenTag Content="DevOps" IsSelectable="True" IsSelected="True" Margin="2" />
-                                <controls:ZenTag Content="Design" IsSelectable="True" Margin="2" />
-                                <controls:ZenTag Content="Security" IsSelectable="True" Margin="2" />
-                                <controls:ZenTag Content="Work" IsSelectable="True" Margin="2" />
-                                <controls:ZenTag Content="GitHub" IsSelectable="True" Margin="2" />
+                                <controls:VellumTag Content="DevOps" IsSelectable="True" IsSelected="True" Margin="2" />
+                                <controls:VellumTag Content="Design" IsSelectable="True" Margin="2" />
+                                <controls:VellumTag Content="Security" IsSelectable="True" Margin="2" />
+                                <controls:VellumTag Content="Work" IsSelectable="True" Margin="2" />
+                                <controls:VellumTag Content="GitHub" IsSelectable="True" Margin="2" />
                             </WrapPanel>
                         </StackPanel>
                     </ScrollViewer>
-                </controls:ZenCard>
+                </controls:VellumCard>
 
                 <!-- Storage Quota Footer Card -->
-                <controls:ZenCard Grid.Row="1" Header="STORAGE QUOTA" Subtitle="Cloud Mailbox" Margin="0,6,0,0" Padding="8,6">
+                <controls:VellumCard Grid.Row="1" Header="STORAGE QUOTA" Subtitle="Cloud Mailbox" Margin="0,6,0,0" Padding="8,6">
                     <StackPanel>
                         <Grid Margin="0,0,0,4">
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="*" />
                                 <ColumnDefinition Width="Auto" />
                             </Grid.ColumnDefinitions>
-                            <TextBlock Grid.Column="0" Text="7.4 GB / 15 GB" Style="{StaticResource Zen.Style.TextBlock.Caption}" Foreground="{StaticResource Zen.Brush.Foreground.Secondary}" />
-                            <TextBlock Grid.Column="1" Text="49%" Style="{StaticResource Zen.Style.TextBlock.Code}" Foreground="{StaticResource Zen.Brush.Foreground.VibrantCyan}" FontWeight="Bold" />
+                            <TextBlock Grid.Column="0" Text="7.4 GB / 15 GB" Style="{StaticResource Vellum.Style.TextBlock.Caption}" Foreground="{StaticResource Vellum.Brush.Foreground.Secondary}" />
+                            <TextBlock Grid.Column="1" Text="49%" Style="{StaticResource Vellum.Style.TextBlock.Code}" Foreground="{StaticResource Vellum.Brush.Foreground.VibrantCyan}" FontWeight="Bold" />
                         </Grid>
-                        <ProgressBar Value="{Binding StoragePercentage, Mode=OneWay}" Maximum="100" Height="6" Foreground="{StaticResource Zen.Brush.Primary}" Background="{StaticResource Zen.Brush.Background.Input}" BorderThickness="0" Margin="0,0,0,4" />
-                        <TextBlock Text="Encrypted storage active" Style="{StaticResource Zen.Style.TextBlock.Micro}" Foreground="{StaticResource Zen.Brush.Foreground.Muted}" />
+                        <ProgressBar Value="{Binding StoragePercentage, Mode=OneWay}" Maximum="100" Height="6" Foreground="{StaticResource Vellum.Brush.Primary}" Background="{StaticResource Vellum.Brush.Background.Input}" BorderThickness="0" Margin="0,0,0,4" />
+                        <TextBlock Text="Encrypted storage active" Style="{StaticResource Vellum.Style.TextBlock.Micro}" Foreground="{StaticResource Vellum.Brush.Foreground.Muted}" />
                     </StackPanel>
-                </controls:ZenCard>
+                </controls:VellumCard>
             </Grid>
 
             <!-- ========================================================= -->
             <!-- PANE 2: CONVERSATION LIST (MASTER VIEW)                   -->
             <!-- ========================================================= -->
-            <controls:ZenCard Grid.Column="1" Header="CONVERSATIONS" Subtitle="{Binding SelectedFolder.DisplayName, FallbackValue='Inbox'}" Margin="0,0,6,0" Padding="0">
-                <controls:ZenCard.HeaderAction>
+            <controls:VellumCard Grid.Column="1" Header="CONVERSATIONS" Subtitle="{Binding SelectedFolder.DisplayName, FallbackValue='Inbox'}" Margin="0,0,6,0" Padding="0">
+                <controls:VellumCard.HeaderAction>
                     <!-- Filter Quick Switches -->
                     <StackPanel Orientation="Horizontal">
-                        <Button Command="{Binding SelectFilterCommand}" CommandParameter="All" Content="All" Style="{StaticResource Zen.Style.Button.Ghost}" Padding="4,2" FontSize="{StaticResource Zen.Font.Size.Micro}" />
-                        <Button Command="{Binding SelectFilterCommand}" CommandParameter="Unread" Content="Unread" Style="{StaticResource Zen.Style.Button.Ghost}" Padding="4,2" FontSize="{StaticResource Zen.Font.Size.Micro}" />
-                        <Button Command="{Binding SelectFilterCommand}" CommandParameter="Starred" Content="★" Style="{StaticResource Zen.Style.Button.Ghost}" Padding="4,2" FontSize="{StaticResource Zen.Font.Size.Micro}" ToolTip="Starred only" />
-                        <Button Command="{Binding SelectFilterCommand}" CommandParameter="Attachments" Style="{StaticResource Zen.Style.Button.Ghost}" Padding="4,2" ToolTip="Has Attachments">
-                            <Path Data="{StaticResource Zen.Icon.Geometry.Attachment}" Width="10" Height="10" Fill="{StaticResource Zen.Brush.Foreground.Muted}" Stretch="Uniform" />
+                        <Button Command="{Binding SelectFilterCommand}" CommandParameter="All" Content="All" Style="{StaticResource Vellum.Style.Button.Ghost}" Padding="4,2" FontSize="{StaticResource Vellum.Font.Size.Micro}" />
+                        <Button Command="{Binding SelectFilterCommand}" CommandParameter="Unread" Content="Unread" Style="{StaticResource Vellum.Style.Button.Ghost}" Padding="4,2" FontSize="{StaticResource Vellum.Font.Size.Micro}" />
+                        <Button Command="{Binding SelectFilterCommand}" CommandParameter="Starred" Content="★" Style="{StaticResource Vellum.Style.Button.Ghost}" Padding="4,2" FontSize="{StaticResource Vellum.Font.Size.Micro}" ToolTip="Starred only" />
+                        <Button Command="{Binding SelectFilterCommand}" CommandParameter="Attachments" Style="{StaticResource Vellum.Style.Button.Ghost}" Padding="4,2" ToolTip="Has Attachments">
+                            <Path Data="{StaticResource Vellum.Icon.Geometry.Attachment}" Width="10" Height="10" Fill="{StaticResource Vellum.Brush.Foreground.Muted}" Stretch="Uniform" />
                         </Button>
                     </StackPanel>
-                </controls:ZenCard.HeaderAction>
+                </controls:VellumCard.HeaderAction>
 
                 <ListBox ItemsSource="{Binding FilteredEmails}"
                          SelectedItem="{Binding SelectedEmail, Mode=TwoWay}"
@@ -208,7 +208,7 @@
                             <Setter Property="Padding" Value="6,6" />
                             <Setter Property="Margin" Value="0,1" />
                             <Setter Property="Background" Value="Transparent" />
-                            <Setter Property="BorderBrush" Value="{StaticResource Zen.Brush.Border.Subtle}" />
+                            <Setter Property="BorderBrush" Value="{StaticResource Vellum.Brush.Border.Subtle}" />
                             <Setter Property="BorderThickness" Value="0,0,0,1" />
                             <Setter Property="Template">
                                 <Setter.Value>
@@ -223,11 +223,11 @@
                                         </Border>
                                         <ControlTemplate.Triggers>
                                             <Trigger Property="IsMouseOver" Value="True">
-                                                <Setter TargetName="ItemBorder" Property="Background" Value="{StaticResource Zen.Brush.Background.SurfaceHover}" />
+                                                <Setter TargetName="ItemBorder" Property="Background" Value="{StaticResource Vellum.Brush.Background.SurfaceHover}" />
                                             </Trigger>
                                             <Trigger Property="IsSelected" Value="True">
-                                                <Setter TargetName="ItemBorder" Property="Background" Value="{StaticResource Zen.Brush.Background.SurfacePressed}" />
-                                                <Setter TargetName="ItemBorder" Property="BorderBrush" Value="{StaticResource Zen.Brush.Primary}" />
+                                                <Setter TargetName="ItemBorder" Property="Background" Value="{StaticResource Vellum.Brush.Background.SurfacePressed}" />
+                                                <Setter TargetName="ItemBorder" Property="BorderBrush" Value="{StaticResource Vellum.Brush.Primary}" />
                                                 <Setter TargetName="ItemBorder" Property="BorderThickness" Value="2,0,0,1" />
                                             </Trigger>
                                         </ControlTemplate.Triggers>
@@ -255,30 +255,30 @@
                                     </Grid.ColumnDefinitions>
 
                                     <!-- Sender Avatar Circle -->
-                                    <Border Grid.Column="0" Width="20" Height="20" CornerRadius="10" Background="{StaticResource Zen.Brush.Background.Input}" BorderBrush="{StaticResource Zen.Brush.Border.Default}" BorderThickness="1" Margin="0,0,6,0">
-                                        <TextBlock Text="{Binding SenderInitials}" FontSize="9" FontWeight="Bold" Foreground="{StaticResource Zen.Brush.Foreground.VibrantCyan}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                    <Border Grid.Column="0" Width="20" Height="20" CornerRadius="10" Background="{StaticResource Vellum.Brush.Background.Input}" BorderBrush="{StaticResource Vellum.Brush.Border.Default}" BorderThickness="1" Margin="0,0,6,0">
+                                        <TextBlock Text="{Binding SenderInitials}" FontSize="9" FontWeight="Bold" Foreground="{StaticResource Vellum.Brush.Foreground.VibrantCyan}" HorizontalAlignment="Center" VerticalAlignment="Center" />
                                     </Border>
 
                                     <!-- Sender Name (Bold if unread) -->
-                                    <TextBlock Grid.Column="1" Text="{Binding SenderName}" FontWeight="{Binding FontWeightString}" FontSize="{StaticResource Zen.Font.Size.Caption}" Foreground="{StaticResource Zen.Brush.Foreground.Primary}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                                    <TextBlock Grid.Column="1" Text="{Binding SenderName}" FontWeight="{Binding FontWeightString}" FontSize="{StaticResource Vellum.Font.Size.Caption}" Foreground="{StaticResource Vellum.Brush.Foreground.Primary}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
 
                                     <!-- Date -->
-                                    <TextBlock Grid.Column="2" Text="{Binding FormattedDate}" Style="{StaticResource Zen.Style.TextBlock.Micro}" Foreground="{StaticResource Zen.Brush.Foreground.Muted}" VerticalAlignment="Center" Margin="4,0" />
+                                    <TextBlock Grid.Column="2" Text="{Binding FormattedDate}" Style="{StaticResource Vellum.Style.TextBlock.Micro}" Foreground="{StaticResource Vellum.Brush.Foreground.Muted}" VerticalAlignment="Center" Margin="4,0" />
 
                                     <!-- Star Toggle Button -->
                                     <Button Grid.Column="3"
                                             Command="{Binding DataContext.ToggleStarCommand, ElementName=RootGrid}"
                                             CommandParameter="{Binding}"
-                                            Style="{StaticResource Zen.Style.Button.Icon}"
+                                            Style="{StaticResource Vellum.Style.Button.Icon}"
                                             Width="16" Height="16" Margin="2,0,0,0" ToolTip="Star this conversation">
                                         <Path Width="11" Height="11" Stretch="Uniform">
                                             <Path.Style>
                                                 <Style TargetType="Path">
-                                                    <Setter Property="Data" Value="{StaticResource Zen.Icon.Geometry.StarOutline}" />
-                                                    <Setter Property="Fill" Value="{StaticResource Zen.Brush.Foreground.Muted}" />
+                                                    <Setter Property="Data" Value="{StaticResource Vellum.Icon.Geometry.StarOutline}" />
+                                                    <Setter Property="Fill" Value="{StaticResource Vellum.Brush.Foreground.Muted}" />
                                                     <Style.Triggers>
                                                         <DataTrigger Binding="{Binding IsStarred}" Value="True">
-                                                            <Setter Property="Data" Value="{StaticResource Zen.Icon.Geometry.Star}" />
+                                                            <Setter Property="Data" Value="{StaticResource Vellum.Icon.Geometry.Star}" />
                                                             <Setter Property="Fill" Value="#FFB300" />
                                                         </DataTrigger>
                                                     </Style.Triggers>
@@ -289,7 +289,7 @@
                                 </Grid>
 
                                 <!-- Middle row: Subject line -->
-                                <TextBlock Grid.Row="1" Text="{Binding Subject}" FontWeight="{Binding FontWeightString}" FontSize="{StaticResource Zen.Font.Size.Caption}" Foreground="{StaticResource Zen.Brush.Foreground.Primary}" TextTrimming="CharacterEllipsis" Margin="0,2,0,1" />
+                                <TextBlock Grid.Row="1" Text="{Binding Subject}" FontWeight="{Binding FontWeightString}" FontSize="{StaticResource Vellum.Font.Size.Caption}" Foreground="{StaticResource Vellum.Brush.Foreground.Primary}" TextTrimming="CharacterEllipsis" Margin="0,2,0,1" />
 
                                 <!-- Bottom row: Snippet snippet & badges -->
                                 <Grid Grid.Row="2" Margin="0,1,0,0">
@@ -300,48 +300,48 @@
                                     </Grid.ColumnDefinitions>
 
                                     <!-- Preview snippet -->
-                                    <TextBlock Grid.Column="0" Text="{Binding Snippet}" Style="{StaticResource Zen.Style.TextBlock.Secondary}" FontSize="{StaticResource Zen.Font.Size.Micro}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
+                                    <TextBlock Grid.Column="0" Text="{Binding Snippet}" Style="{StaticResource Vellum.Style.TextBlock.Secondary}" FontSize="{StaticResource Vellum.Font.Size.Micro}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
 
                                     <!-- Attachment icon indicator -->
-                                    <Path Grid.Column="1" Data="{StaticResource Zen.Icon.Geometry.Attachment}" Width="10" Height="10" Fill="{StaticResource Zen.Brush.Foreground.Muted}" Stretch="Uniform" Margin="4,0" VerticalAlignment="Center" Visibility="{Binding HasAttachments, Converter={StaticResource BoolToVisConverter}}" />
+                                    <Path Grid.Column="1" Data="{StaticResource Vellum.Icon.Geometry.Attachment}" Width="10" Height="10" Fill="{StaticResource Vellum.Brush.Foreground.Muted}" Stretch="Uniform" Margin="4,0" VerticalAlignment="Center" Visibility="{Binding HasAttachments, Converter={StaticResource BoolToVisConverter}}" />
 
                                     <!-- Category Badge -->
-                                    <controls:ZenBadge Grid.Column="2" Content="{Binding Category}" Variant="{Binding CategoryVariant}" VerticalAlignment="Center" Margin="2,0,0,0" />
+                                    <controls:VellumBadge Grid.Column="2" Content="{Binding Category}" Variant="{Binding CategoryVariant}" VerticalAlignment="Center" Margin="2,0,0,0" />
                                 </Grid>
                             </Grid>
                         </DataTemplate>
                     </ListBox.ItemTemplate>
                 </ListBox>
-            </controls:ZenCard>
+            </controls:VellumCard>
 
             <!-- ========================================================= -->
             <!-- PANE 3: READING PANE & COMPOSER (DETAIL VIEW)             -->
             <!-- ========================================================= -->
-            <controls:ZenCard Grid.Column="2" Header="MESSAGE PREVIEW" Subtitle="Conversation Details &amp; Actions" Padding="0">
-                <controls:ZenCard.HeaderAction>
+            <controls:VellumCard Grid.Column="2" Header="MESSAGE PREVIEW" Subtitle="Conversation Details &amp; Actions" Padding="0">
+                <controls:VellumCard.HeaderAction>
                     <!-- Action Toolbar on Top Right of Card -->
                     <StackPanel Orientation="Horizontal" Visibility="{Binding HasSelectedEmail, Converter={StaticResource BoolToVisConverter}}">
-                        <Button Command="{Binding ToggleUnreadCommand}" Style="{StaticResource Zen.Style.Button.Icon}" Width="24" Height="24" ToolTip="Toggle Unread" Margin="1,0">
-                            <Path Data="{StaticResource Zen.Icon.Geometry.Mail}" Width="11" Height="11" Fill="{StaticResource Zen.Brush.Foreground.Primary}" Stretch="Uniform" />
+                        <Button Command="{Binding ToggleUnreadCommand}" Style="{StaticResource Vellum.Style.Button.Icon}" Width="24" Height="24" ToolTip="Toggle Unread" Margin="1,0">
+                            <Path Data="{StaticResource Vellum.Icon.Geometry.Mail}" Width="11" Height="11" Fill="{StaticResource Vellum.Brush.Foreground.Primary}" Stretch="Uniform" />
                         </Button>
-                        <Button Command="{Binding ToggleStarCommand}" Style="{StaticResource Zen.Style.Button.Icon}" Width="24" Height="24" ToolTip="Star Conversation" Margin="1,0">
-                            <Path Data="{StaticResource Zen.Icon.Geometry.Star}" Width="11" Height="11" Fill="{StaticResource Zen.Brush.Foreground.Primary}" Stretch="Uniform" />
+                        <Button Command="{Binding ToggleStarCommand}" Style="{StaticResource Vellum.Style.Button.Icon}" Width="24" Height="24" ToolTip="Star Conversation" Margin="1,0">
+                            <Path Data="{StaticResource Vellum.Icon.Geometry.Star}" Width="11" Height="11" Fill="{StaticResource Vellum.Brush.Foreground.Primary}" Stretch="Uniform" />
                         </Button>
-                        <Button Command="{Binding ArchiveCommand}" Style="{StaticResource Zen.Style.Button.Icon}" Width="24" Height="24" ToolTip="Archive Conversation" Margin="1,0">
-                            <Path Data="{StaticResource Zen.Icon.Geometry.Archive}" Width="11" Height="11" Fill="{StaticResource Zen.Brush.Foreground.Primary}" Stretch="Uniform" />
+                        <Button Command="{Binding ArchiveCommand}" Style="{StaticResource Vellum.Style.Button.Icon}" Width="24" Height="24" ToolTip="Archive Conversation" Margin="1,0">
+                            <Path Data="{StaticResource Vellum.Icon.Geometry.Archive}" Width="11" Height="11" Fill="{StaticResource Vellum.Brush.Foreground.Primary}" Stretch="Uniform" />
                         </Button>
-                        <Button Command="{Binding DeleteCommand}" Style="{StaticResource Zen.Style.Button.Icon}" Width="24" Height="24" ToolTip="Move to Trash" Margin="1,0">
-                            <Path Data="{StaticResource Zen.Icon.Geometry.Trash}" Width="11" Height="11" Fill="{StaticResource Zen.Brush.Foreground.VibrantRose}" Stretch="Uniform" />
+                        <Button Command="{Binding DeleteCommand}" Style="{StaticResource Vellum.Style.Button.Icon}" Width="24" Height="24" ToolTip="Move to Trash" Margin="1,0">
+                            <Path Data="{StaticResource Vellum.Icon.Geometry.Trash}" Width="11" Height="11" Fill="{StaticResource Vellum.Brush.Foreground.VibrantRose}" Stretch="Uniform" />
                         </Button>
                     </StackPanel>
-                </controls:ZenCard.HeaderAction>
+                </controls:VellumCard.HeaderAction>
 
                 <Grid>
                     <!-- Empty State placeholder when no email is selected -->
                     <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="{Binding HasSelectedEmail, Converter={StaticResource InverseBoolToVisConverter}}">
-                        <Path Data="{StaticResource Zen.Icon.Geometry.Mail}" Width="36" Height="36" Fill="{StaticResource Zen.Brush.Foreground.Muted}" Stretch="Uniform" HorizontalAlignment="Center" Margin="0,0,0,12" />
-                        <TextBlock Text="No message selected" Style="{StaticResource Zen.Style.TextBlock.Secondary}" HorizontalAlignment="Center" />
-                        <TextBlock Text="Select a conversation from the list to view details and reply" Style="{StaticResource Zen.Style.TextBlock.Muted}" FontSize="{StaticResource Zen.Font.Size.Caption}" HorizontalAlignment="Center" Margin="0,4,0,0" />
+                        <Path Data="{StaticResource Vellum.Icon.Geometry.Mail}" Width="36" Height="36" Fill="{StaticResource Vellum.Brush.Foreground.Muted}" Stretch="Uniform" HorizontalAlignment="Center" Margin="0,0,0,12" />
+                        <TextBlock Text="No message selected" Style="{StaticResource Vellum.Style.TextBlock.Secondary}" HorizontalAlignment="Center" />
+                        <TextBlock Text="Select a conversation from the list to view details and reply" Style="{StaticResource Vellum.Style.TextBlock.Muted}" FontSize="{StaticResource Vellum.Font.Size.Caption}" HorizontalAlignment="Center" Margin="0,4,0,0" />
                     </StackPanel>
 
                     <!-- Active Email Content & Reply Area -->
@@ -356,35 +356,35 @@
                                 </Grid.ColumnDefinitions>
 
                                 <!-- Big Avatar Circle -->
-                                <Border Grid.Column="0" Width="36" Height="36" CornerRadius="18" Background="{StaticResource Zen.Brush.Background.Input}" BorderBrush="{StaticResource Zen.Brush.Primary}" BorderThickness="1.5" Margin="0,0,10,0" VerticalAlignment="Top">
-                                    <TextBlock Text="{Binding SelectedEmail.SenderInitials}" FontWeight="Bold" FontSize="{StaticResource Zen.Font.Size.Body}" Foreground="{StaticResource Zen.Brush.Foreground.VibrantCyan}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                <Border Grid.Column="0" Width="36" Height="36" CornerRadius="18" Background="{StaticResource Vellum.Brush.Background.Input}" BorderBrush="{StaticResource Vellum.Brush.Primary}" BorderThickness="1.5" Margin="0,0,10,0" VerticalAlignment="Top">
+                                    <TextBlock Text="{Binding SelectedEmail.SenderInitials}" FontWeight="Bold" FontSize="{StaticResource Vellum.Font.Size.Body}" Foreground="{StaticResource Vellum.Brush.Foreground.VibrantCyan}" HorizontalAlignment="Center" VerticalAlignment="Center" />
                                 </Border>
 
                                 <!-- Sender & Recipient Details -->
                                 <StackPanel Grid.Column="1" VerticalAlignment="Center">
                                     <StackPanel Orientation="Horizontal">
-                                        <TextBlock Text="{Binding SelectedEmail.SenderName}" FontWeight="Bold" FontSize="{StaticResource Zen.Font.Size.Body}" Foreground="{StaticResource Zen.Brush.Foreground.Primary}" />
-                                        <TextBlock Text="{Binding SelectedEmail.SenderEmail, StringFormat='{} &lt;{0}&gt;'}" Style="{StaticResource Zen.Style.TextBlock.Secondary}" FontSize="{StaticResource Zen.Font.Size.Caption}" VerticalAlignment="Center" Margin="4,0,0,0" />
+                                        <TextBlock Text="{Binding SelectedEmail.SenderName}" FontWeight="Bold" FontSize="{StaticResource Vellum.Font.Size.Body}" Foreground="{StaticResource Vellum.Brush.Foreground.Primary}" />
+                                        <TextBlock Text="{Binding SelectedEmail.SenderEmail, StringFormat='{} &lt;{0}&gt;'}" Style="{StaticResource Vellum.Style.TextBlock.Secondary}" FontSize="{StaticResource Vellum.Font.Size.Caption}" VerticalAlignment="Center" Margin="4,0,0,0" />
                                     </StackPanel>
-                                    <TextBlock Text="{Binding SelectedEmail.Recipients, StringFormat='{}To: {0}'}" Style="{StaticResource Zen.Style.TextBlock.Muted}" FontSize="{StaticResource Zen.Font.Size.Micro}" Margin="0,2,0,0" />
+                                    <TextBlock Text="{Binding SelectedEmail.Recipients, StringFormat='{}To: {0}'}" Style="{StaticResource Vellum.Style.TextBlock.Muted}" FontSize="{StaticResource Vellum.Font.Size.Micro}" Margin="0,2,0,0" />
                                 </StackPanel>
 
                                 <!-- Date & Security Badge -->
                                 <StackPanel Grid.Column="2" HorizontalAlignment="Right" VerticalAlignment="Top">
-                                    <TextBlock Text="{Binding SelectedEmail.DateTime, StringFormat='{}{0:MMM dd, yyyy  HH:mm}'}" Style="{StaticResource Zen.Style.TextBlock.Code}" Foreground="{StaticResource Zen.Brush.Foreground.Muted}" HorizontalAlignment="Right" />
+                                    <TextBlock Text="{Binding SelectedEmail.DateTime, StringFormat='{}{0:MMM dd, yyyy  HH:mm}'}" Style="{StaticResource Vellum.Style.TextBlock.Code}" Foreground="{StaticResource Vellum.Brush.Foreground.Muted}" HorizontalAlignment="Right" />
                                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,4,0,0">
-                                        <controls:ZenBadge Content="DKIM VERIFIED" Variant="Success" Margin="0,0,4,0" />
-                                        <controls:ZenBadge Content="{Binding SelectedEmail.Category}" Variant="{Binding SelectedEmail.CategoryVariant}" />
+                                        <controls:VellumBadge Content="DKIM VERIFIED" Variant="Success" Margin="0,0,4,0" />
+                                        <controls:VellumBadge Content="{Binding SelectedEmail.Category}" Variant="{Binding SelectedEmail.CategoryVariant}" />
                                     </StackPanel>
                                 </StackPanel>
                             </Grid>
 
                             <!-- Email Subject Heading -->
-                            <TextBlock Text="{Binding SelectedEmail.Subject}" Style="{StaticResource Zen.Style.TextBlock.Heading}" FontSize="15" Margin="0,0,0,8" TextWrapping="Wrap" />
+                            <TextBlock Text="{Binding SelectedEmail.Subject}" Style="{StaticResource Vellum.Style.TextBlock.Heading}" FontSize="15" Margin="0,0,0,8" TextWrapping="Wrap" />
 
                             <!-- Attachment Banner (if email has attachments) -->
-                            <Border Background="{StaticResource Zen.Brush.Background.SurfaceHover}"
-                                    BorderBrush="{StaticResource Zen.Brush.Border.Subtle}"
+                            <Border Background="{StaticResource Vellum.Brush.Background.SurfaceHover}"
+                                    BorderBrush="{StaticResource Vellum.Brush.Border.Subtle}"
                                     BorderThickness="1"
                                     CornerRadius="2"
                                     Padding="8,6"
@@ -392,13 +392,13 @@
                                     Visibility="{Binding SelectedEmail.HasAttachments, Converter={StaticResource BoolToVisConverter}}">
                                 <StackPanel>
                                     <StackPanel Orientation="Horizontal" Margin="0,0,0,4">
-                                        <Path Data="{StaticResource Zen.Icon.Geometry.Attachment}" Width="12" Height="12" Fill="{StaticResource Zen.Brush.Foreground.VibrantCyan}" Stretch="Uniform" Margin="0,0,6,0" VerticalAlignment="Center" />
-                                        <TextBlock Text="ATTACHMENTS" FontWeight="Bold" FontSize="{StaticResource Zen.Font.Size.Micro}" Foreground="{StaticResource Zen.Brush.Foreground.Secondary}" VerticalAlignment="Center" />
+                                        <Path Data="{StaticResource Vellum.Icon.Geometry.Attachment}" Width="12" Height="12" Fill="{StaticResource Vellum.Brush.Foreground.VibrantCyan}" Stretch="Uniform" Margin="0,0,6,0" VerticalAlignment="Center" />
+                                        <TextBlock Text="ATTACHMENTS" FontWeight="Bold" FontSize="{StaticResource Vellum.Font.Size.Micro}" Foreground="{StaticResource Vellum.Brush.Foreground.Secondary}" VerticalAlignment="Center" />
                                     </StackPanel>
                                     <ItemsControl ItemsSource="{Binding SelectedEmail.Attachments}">
                                         <ItemsControl.ItemTemplate>
                                             <DataTemplate>
-                                                <Border Background="{StaticResource Zen.Brush.Background.Canvas}" BorderBrush="{StaticResource Zen.Brush.Border.Default}" BorderThickness="1" CornerRadius="2" Padding="6,4" Margin="0,2">
+                                                <Border Background="{StaticResource Vellum.Brush.Background.Canvas}" BorderBrush="{StaticResource Vellum.Brush.Border.Default}" BorderThickness="1" CornerRadius="2" Padding="6,4" Margin="0,2">
                                                     <Grid>
                                                         <Grid.ColumnDefinitions>
                                                             <ColumnDefinition Width="Auto" />
@@ -406,13 +406,13 @@
                                                             <ColumnDefinition Width="Auto" />
                                                             <ColumnDefinition Width="Auto" />
                                                         </Grid.ColumnDefinitions>
-                                                        <Path Grid.Column="0" Data="{StaticResource Zen.Icon.Geometry.File}" Width="12" Height="12" Fill="{StaticResource Zen.Brush.Foreground.VibrantCyan}" Stretch="Uniform" Margin="0,0,6,0" VerticalAlignment="Center" />
-                                                        <TextBlock Grid.Column="1" Text="{Binding FileName}" Foreground="{StaticResource Zen.Brush.Foreground.Primary}" FontSize="{StaticResource Zen.Font.Size.Caption}" VerticalAlignment="Center" />
-                                                        <controls:ZenBadge Grid.Column="2" Content="{Binding FileSize}" Variant="{Binding BadgeVariant}" Margin="6,0" VerticalAlignment="Center" />
-                                                        <Button Grid.Column="3" Style="{StaticResource Zen.Style.Button.Surface}" Padding="6,2" ToolTip="Download Attachment">
+                                                        <Path Grid.Column="0" Data="{StaticResource Vellum.Icon.Geometry.File}" Width="12" Height="12" Fill="{StaticResource Vellum.Brush.Foreground.VibrantCyan}" Stretch="Uniform" Margin="0,0,6,0" VerticalAlignment="Center" />
+                                                        <TextBlock Grid.Column="1" Text="{Binding FileName}" Foreground="{StaticResource Vellum.Brush.Foreground.Primary}" FontSize="{StaticResource Vellum.Font.Size.Caption}" VerticalAlignment="Center" />
+                                                        <controls:VellumBadge Grid.Column="2" Content="{Binding FileSize}" Variant="{Binding BadgeVariant}" Margin="6,0" VerticalAlignment="Center" />
+                                                        <Button Grid.Column="3" Style="{StaticResource Vellum.Style.Button.Surface}" Padding="6,2" ToolTip="Download Attachment">
                                                             <StackPanel Orientation="Horizontal">
-                                                                <Path Data="{StaticResource Zen.Icon.Geometry.Download}" Width="10" Height="10" Fill="{StaticResource Zen.Brush.Foreground.Primary}" Stretch="Uniform" Margin="0,0,4,0" VerticalAlignment="Center" />
-                                                                <TextBlock Text="Download" FontSize="{StaticResource Zen.Font.Size.Micro}" VerticalAlignment="Center" />
+                                                                <Path Data="{StaticResource Vellum.Icon.Geometry.Download}" Width="10" Height="10" Fill="{StaticResource Vellum.Brush.Foreground.Primary}" Stretch="Uniform" Margin="0,0,4,0" VerticalAlignment="Center" />
+                                                                <TextBlock Text="Download" FontSize="{StaticResource Vellum.Font.Size.Micro}" VerticalAlignment="Center" />
                                                             </StackPanel>
                                                         </Button>
                                                     </Grid>
@@ -424,23 +424,23 @@
                             </Border>
 
                             <!-- Email Body Display -->
-                            <Border Background="{StaticResource Zen.Brush.Background.Surface}"
-                                    BorderBrush="{StaticResource Zen.Brush.Border.Subtle}"
+                            <Border Background="{StaticResource Vellum.Brush.Background.Surface}"
+                                    BorderBrush="{StaticResource Vellum.Brush.Border.Subtle}"
                                     BorderThickness="1"
                                     CornerRadius="2"
                                     Padding="10,8"
                                     Margin="0,0,0,10">
                                 <TextBlock Text="{Binding SelectedEmail.Body}"
-                                           Foreground="{StaticResource Zen.Brush.Foreground.Primary}"
-                                           FontSize="{StaticResource Zen.Font.Size.Body}"
+                                           Foreground="{StaticResource Vellum.Brush.Foreground.Primary}"
+                                           FontSize="{StaticResource Vellum.Font.Size.Body}"
                                            LineHeight="20"
                                            TextWrapping="Wrap" />
                             </Border>
 
-                            <!-- Interactive Response Box (ZenTabControl) -->
-                            <controls:ZenCard Header="REPLY / FORWARD MESSAGE" Subtitle="Compose response inline" Margin="0,0,0,4" Padding="8">
-                                <controls:ZenTabControl TabStyle="Pill" MinHeight="160">
-                                    <controls:ZenTabPage Header="Quick Reply" Icon="{StaticResource Zen.Icon.Geometry.Reply}">
+                            <!-- Interactive Response Box (VellumTabControl) -->
+                            <controls:VellumCard Header="REPLY / FORWARD MESSAGE" Subtitle="Compose response inline" Margin="0,0,0,4" Padding="8">
+                                <controls:VellumTabControl TabStyle="Pill" MinHeight="160">
+                                    <controls:VellumTabPage Header="Quick Reply" Icon="{StaticResource Vellum.Icon.Geometry.Reply}">
                                         <StackPanel Margin="0,6,0,0">
                                             <!-- Response Controls Header -->
                                             <Grid Margin="0,0,0,6">
@@ -448,10 +448,10 @@
                                                     <ColumnDefinition Width="*" />
                                                     <ColumnDefinition Width="Auto" />
                                                 </Grid.ColumnDefinitions>
-                                                <TextBlock Grid.Column="0" Text="{Binding SelectedEmail.SenderName, StringFormat='{}Replying to {0}'}" Style="{StaticResource Zen.Style.TextBlock.Caption}" Foreground="{StaticResource Zen.Brush.Foreground.Secondary}" VerticalAlignment="Center" />
+                                                <TextBlock Grid.Column="0" Text="{Binding SelectedEmail.SenderName, StringFormat='{}Replying to {0}'}" Style="{StaticResource Vellum.Style.TextBlock.Caption}" Foreground="{StaticResource Vellum.Brush.Foreground.Secondary}" VerticalAlignment="Center" />
                                                 <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
-                                                    <TextBlock Text="Markdown formatting:" Style="{StaticResource Zen.Style.TextBlock.Micro}" Foreground="{StaticResource Zen.Brush.Foreground.Muted}" VerticalAlignment="Center" Margin="0,0,6,0" />
-                                                    <controls:ZenToggleSwitch IsChecked="{Binding IsMarkdownEnabled}" VerticalAlignment="Center" />
+                                                    <TextBlock Text="Markdown formatting:" Style="{StaticResource Vellum.Style.TextBlock.Micro}" Foreground="{StaticResource Vellum.Brush.Foreground.Muted}" VerticalAlignment="Center" Margin="0,0,6,0" />
+                                                    <controls:VellumToggleSwitch IsChecked="{Binding IsMarkdownEnabled}" VerticalAlignment="Center" />
                                                 </StackPanel>
                                             </Grid>
 
@@ -471,11 +471,11 @@
                                                 </Grid.ColumnDefinitions>
 
                                                 <!-- Send Button -->
-                                                <Button Grid.Column="0" Command="{Binding SendReplyCommand}" Style="{StaticResource Zen.Style.Button.Primary}">
+                                                <Button Grid.Column="0" Command="{Binding SendReplyCommand}" Style="{StaticResource Vellum.Style.Button.Primary}">
                                                     <Button.ContentTemplate>
                                                         <DataTemplate>
                                                             <StackPanel Orientation="Horizontal">
-                                                                <Path Data="{StaticResource Zen.Icon.Geometry.Send}" Width="11" Height="11" Fill="#FFFFFF" Stretch="Uniform" Margin="0,0,4,0" VerticalAlignment="Center" />
+                                                                <Path Data="{StaticResource Vellum.Icon.Geometry.Send}" Width="11" Height="11" Fill="#FFFFFF" Stretch="Uniform" Margin="0,0,4,0" VerticalAlignment="Center" />
                                                                 <TextBlock Text="Send Reply" VerticalAlignment="Center" />
                                                             </StackPanel>
                                                         </DataTemplate>
@@ -484,7 +484,7 @@
 
                                                 <!-- Priority selector -->
                                                 <StackPanel Grid.Column="1" Orientation="Horizontal" Margin="8,0,0,0" VerticalAlignment="Center">
-                                                    <TextBlock Text="Priority:" Style="{StaticResource Zen.Style.TextBlock.Micro}" Foreground="{StaticResource Zen.Brush.Foreground.Muted}" VerticalAlignment="Center" Margin="0,0,4,0" />
+                                                    <TextBlock Text="Priority:" Style="{StaticResource Vellum.Style.TextBlock.Micro}" Foreground="{StaticResource Vellum.Brush.Foreground.Muted}" VerticalAlignment="Center" Margin="0,0,4,0" />
                                                     <ComboBox SelectedIndex="0" Width="100" Height="22">
                                                         <ComboBoxItem Content="Normal" />
                                                         <ComboBoxItem Content="High" />
@@ -494,31 +494,31 @@
                                                 </StackPanel>
 
                                                 <!-- Discard button -->
-                                                <Button Grid.Column="2" Content="Discard Draft" Style="{StaticResource Zen.Style.Button.Ghost}" />
+                                                <Button Grid.Column="2" Content="Discard Draft" Style="{StaticResource Vellum.Style.Button.Ghost}" />
                                             </Grid>
                                         </StackPanel>
-                                    </controls:ZenTabPage>
+                                    </controls:VellumTabPage>
 
-                                    <controls:ZenTabPage Header="Forward" Icon="{StaticResource Zen.Icon.Geometry.Forward}">
+                                    <controls:VellumTabPage Header="Forward" Icon="{StaticResource Vellum.Icon.Geometry.Forward}">
                                         <StackPanel Margin="0,6,0,0">
                                             <Grid Margin="0,0,0,4">
                                                 <Grid.ColumnDefinitions>
                                                     <ColumnDefinition Width="Auto" />
                                                     <ColumnDefinition Width="*" />
                                                 </Grid.ColumnDefinitions>
-                                                <TextBlock Grid.Column="0" Text="To:" Style="{StaticResource Zen.Style.TextBlock.Caption}" Foreground="{StaticResource Zen.Brush.Foreground.Secondary}" VerticalAlignment="Center" Margin="0,0,8,0" />
+                                                <TextBlock Grid.Column="0" Text="To:" Style="{StaticResource Vellum.Style.TextBlock.Caption}" Foreground="{StaticResource Vellum.Brush.Foreground.Secondary}" VerticalAlignment="Center" Margin="0,0,8,0" />
                                                 <TextBox Grid.Column="1" Text="engineering-leads@vellumui.io" Height="24" />
                                             </Grid>
                                             <TextBox Text="FYI - Forwarding proposal and benchmarks for review." AcceptsReturn="True" MinHeight="60" Margin="0,0,0,6" />
-                                            <Button Content="Forward Conversation" Style="{StaticResource Zen.Style.Button.Secondary}" HorizontalAlignment="Left" />
+                                            <Button Content="Forward Conversation" Style="{StaticResource Vellum.Style.Button.Secondary}" HorizontalAlignment="Left" />
                                         </StackPanel>
-                                    </controls:ZenTabPage>
-                                </controls:ZenTabControl>
-                            </controls:ZenCard>
+                                    </controls:VellumTabPage>
+                                </controls:VellumTabControl>
+                            </controls:VellumCard>
                         </StackPanel>
                     </ScrollViewer>
                 </Grid>
-            </controls:ZenCard>
+            </controls:VellumCard>
         </Grid>
     </Grid>
 </UserControl>

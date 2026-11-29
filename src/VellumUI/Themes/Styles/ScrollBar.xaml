@@ -9,11 +9,11 @@
     </ResourceDictionary.MergedDictionaries>
 
     <!-- ================================================================= -->
-    <!-- ZEN UI SLIM SCROLLBAR STYLE                                       -->
+    <!-- VELLUM UI SLIM SCROLLBAR STYLE                                       -->
     <!-- ================================================================= -->
 
     <!-- ScrollBar Thumb -->
-    <Style x:Key="Zen.Style.ScrollBarThumb" TargetType="{x:Type Thumb}">
+    <Style x:Key="Vellum.Style.ScrollBarThumb" TargetType="{x:Type Thumb}">
         <Setter Property="SnapsToDevicePixels" Value="True" />
         <Setter Property="OverridesDefaultStyle" Value="True" />
         <Setter Property="IsTabStop" Value="False" />
@@ -22,15 +22,15 @@
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type Thumb}">
                     <Border x:Name="thumbBorder"
-                            Background="{StaticResource Zen.Brush.Border.Default}"
+                            Background="{StaticResource Vellum.Brush.Border.Default}"
                             CornerRadius="3"
                             Margin="1" />
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="True">
-                            <Setter TargetName="thumbBorder" Property="Background" Value="{StaticResource Zen.Brush.Primary.Hover}" />
+                            <Setter TargetName="thumbBorder" Property="Background" Value="{StaticResource Vellum.Brush.Primary.Hover}" />
                         </Trigger>
                         <Trigger Property="IsDragging" Value="True">
-                            <Setter TargetName="thumbBorder" Property="Background" Value="{StaticResource Zen.Brush.Primary}" />
+                            <Setter TargetName="thumbBorder" Property="Background" Value="{StaticResource Vellum.Brush.Primary}" />
                         </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
@@ -39,7 +39,7 @@
     </Style>
 
     <!-- Base ScrollBar Style -->
-    <Style x:Key="Zen.Style.ScrollBar" TargetType="{x:Type ScrollBar}">
+    <Style x:Key="Vellum.Style.ScrollBar" TargetType="{x:Type ScrollBar}">
         <Setter Property="SnapsToDevicePixels" Value="True" />
         <Setter Property="OverridesDefaultStyle" Value="True" />
         <Style.Triggers>
@@ -53,7 +53,7 @@
                             <Grid Background="Transparent">
                                 <Track x:Name="PART_Track" IsDirectionReversed="True">
                                     <Track.Thumb>
-                                        <Thumb Style="{StaticResource Zen.Style.ScrollBarThumb}" />
+                                        <Thumb Style="{StaticResource Vellum.Style.ScrollBarThumb}" />
                                     </Track.Thumb>
                                 </Track>
                             </Grid>
@@ -72,7 +72,7 @@
                             <Grid Background="Transparent">
                                 <Track x:Name="PART_Track" IsDirectionReversed="False">
                                     <Track.Thumb>
-                                        <Thumb Style="{StaticResource Zen.Style.ScrollBarThumb}" />
+                                        <Thumb Style="{StaticResource Vellum.Style.ScrollBarThumb}" />
                                     </Track.Thumb>
                                 </Track>
                             </Grid>
@@ -83,10 +83,10 @@
         </Style.Triggers>
     </Style>
 
-    <Style TargetType="{x:Type ScrollBar}" BasedOn="{StaticResource Zen.Style.ScrollBar}" />
+    <Style TargetType="{x:Type ScrollBar}" BasedOn="{StaticResource Vellum.Style.ScrollBar}" />
 
-    <!-- ScrollViewer Style with Zen ScrollBars -->
-    <Style x:Key="Zen.Style.ScrollViewer" TargetType="{x:Type ScrollViewer}">
+    <!-- ScrollViewer Style with Vellum ScrollBars -->
+    <Style x:Key="Vellum.Style.ScrollViewer" TargetType="{x:Type ScrollViewer}">
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type ScrollViewer}">
@@ -115,7 +115,7 @@
                                    Maximum="{TemplateBinding ScrollableHeight}"
                                    ViewportSize="{TemplateBinding ViewportHeight}"
                                    Visibility="{TemplateBinding ComputedVerticalScrollBarVisibility}"
-                                   Style="{StaticResource Zen.Style.ScrollBar}" />
+                                   Style="{StaticResource Vellum.Style.ScrollBar}" />
 
                         <ScrollBar x:Name="PART_HorizontalScrollBar"
                                    Grid.Column="0"
@@ -125,13 +125,13 @@
                                    Maximum="{TemplateBinding ScrollableWidth}"
                                    ViewportSize="{TemplateBinding ViewportWidth}"
                                    Visibility="{TemplateBinding ComputedHorizontalScrollBarVisibility}"
-                                   Style="{StaticResource Zen.Style.ScrollBar}" />
+                                   Style="{StaticResource Vellum.Style.ScrollBar}" />
                     </Grid>
                 </ControlTemplate>
             </Setter.Value>
         </Setter>
     </Style>
 
-    <Style TargetType="{x:Type ScrollViewer}" BasedOn="{StaticResource Zen.Style.ScrollViewer}" />
+    <Style TargetType="{x:Type ScrollViewer}" BasedOn="{StaticResource Vellum.Style.ScrollViewer}" />
 
 </ResourceDictionary>

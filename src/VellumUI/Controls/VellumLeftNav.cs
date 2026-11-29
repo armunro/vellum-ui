@@ -5,15 +5,15 @@ using System.Windows.Media;
 
 namespace VellumUI.Controls
 {
-    public class ZenNavItem : HeaderedItemsControl
+    public class VellumNavItem : HeaderedItemsControl
     {
-        static ZenNavItem()
+        static VellumNavItem()
         {
-            DefaultStyleKeyProperty.OverrideMetadata(typeof(ZenNavItem), new FrameworkPropertyMetadata(typeof(ZenNavItem)));
+            DefaultStyleKeyProperty.OverrideMetadata(typeof(VellumNavItem), new FrameworkPropertyMetadata(typeof(VellumNavItem)));
         }
 
         public static readonly DependencyProperty IconProperty =
-            DependencyProperty.Register(nameof(Icon), typeof(Geometry), typeof(ZenNavItem), new PropertyMetadata(null));
+            DependencyProperty.Register(nameof(Icon), typeof(Geometry), typeof(VellumNavItem), new PropertyMetadata(null));
 
         public Geometry? Icon
         {
@@ -22,7 +22,7 @@ namespace VellumUI.Controls
         }
 
         public static readonly DependencyProperty BadgeProperty =
-            DependencyProperty.Register(nameof(Badge), typeof(object), typeof(ZenNavItem), new PropertyMetadata(null));
+            DependencyProperty.Register(nameof(Badge), typeof(object), typeof(VellumNavItem), new PropertyMetadata(null));
 
         public object? Badge
         {
@@ -31,16 +31,16 @@ namespace VellumUI.Controls
         }
 
         public static readonly DependencyProperty BadgeVariantProperty =
-            DependencyProperty.Register(nameof(BadgeVariant), typeof(ZenBadgeVariant), typeof(ZenNavItem), new PropertyMetadata(ZenBadgeVariant.Primary));
+            DependencyProperty.Register(nameof(BadgeVariant), typeof(VellumBadgeVariant), typeof(VellumNavItem), new PropertyMetadata(VellumBadgeVariant.Primary));
 
-        public ZenBadgeVariant BadgeVariant
+        public VellumBadgeVariant BadgeVariant
         {
-            get => (ZenBadgeVariant)GetValue(BadgeVariantProperty);
+            get => (VellumBadgeVariant)GetValue(BadgeVariantProperty);
             set => SetValue(BadgeVariantProperty, value);
         }
 
         public static readonly DependencyProperty IsSelectedProperty =
-            DependencyProperty.Register(nameof(IsSelected), typeof(bool), typeof(ZenNavItem),
+            DependencyProperty.Register(nameof(IsSelected), typeof(bool), typeof(VellumNavItem),
                 new FrameworkPropertyMetadata(false, FrameworkPropertyMetadataOptions.BindsTwoWayByDefault, OnIsSelectedChanged));
 
         public bool IsSelected
@@ -51,14 +51,14 @@ namespace VellumUI.Controls
 
         private static void OnIsSelectedChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
         {
-            if (d is ZenNavItem item && (bool)e.NewValue)
+            if (d is VellumNavItem item && (bool)e.NewValue)
             {
                 item.RaiseEvent(new RoutedEventArgs(SelectedEvent, item));
             }
         }
 
         public static readonly RoutedEvent SelectedEvent =
-            EventManager.RegisterRoutedEvent(nameof(Selected), RoutingStrategy.Bubble, typeof(RoutedEventHandler), typeof(ZenNavItem));
+            EventManager.RegisterRoutedEvent(nameof(Selected), RoutingStrategy.Bubble, typeof(RoutedEventHandler), typeof(VellumNavItem));
 
         public event RoutedEventHandler Selected
         {
@@ -67,7 +67,7 @@ namespace VellumUI.Controls
         }
 
         public static readonly DependencyProperty CommandProperty =
-            DependencyProperty.Register(nameof(Command), typeof(ICommand), typeof(ZenNavItem), new PropertyMetadata(null));
+            DependencyProperty.Register(nameof(Command), typeof(ICommand), typeof(VellumNavItem), new PropertyMetadata(null));
 
         public ICommand? Command
         {
@@ -76,7 +76,7 @@ namespace VellumUI.Controls
         }
 
         public static readonly DependencyProperty CommandParameterProperty =
-            DependencyProperty.Register(nameof(CommandParameter), typeof(object), typeof(ZenNavItem), new PropertyMetadata(null));
+            DependencyProperty.Register(nameof(CommandParameter), typeof(object), typeof(VellumNavItem), new PropertyMetadata(null));
 
         public object? CommandParameter
         {
@@ -85,7 +85,7 @@ namespace VellumUI.Controls
         }
 
         public static readonly DependencyProperty IsExpandedProperty =
-            DependencyProperty.Register(nameof(IsExpanded), typeof(bool), typeof(ZenNavItem), new PropertyMetadata(false));
+            DependencyProperty.Register(nameof(IsExpanded), typeof(bool), typeof(VellumNavItem), new PropertyMetadata(false));
 
         public bool IsExpanded
         {
@@ -94,7 +94,7 @@ namespace VellumUI.Controls
         }
 
         public static readonly DependencyProperty IsCompactProperty =
-            DependencyProperty.Register(nameof(IsCompact), typeof(bool), typeof(ZenNavItem), new PropertyMetadata(false));
+            DependencyProperty.Register(nameof(IsCompact), typeof(bool), typeof(VellumNavItem), new PropertyMetadata(false));
 
         public bool IsCompact
         {
@@ -103,7 +103,7 @@ namespace VellumUI.Controls
         }
 
         public static readonly DependencyProperty NavigationKeyProperty =
-            DependencyProperty.Register(nameof(NavigationKey), typeof(string), typeof(ZenNavItem), new PropertyMetadata(null));
+            DependencyProperty.Register(nameof(NavigationKey), typeof(string), typeof(VellumNavItem), new PropertyMetadata(null));
 
         public string? NavigationKey
         {
@@ -130,15 +130,15 @@ namespace VellumUI.Controls
         }
     }
 
-    public class ZenNavSection : HeaderedContentControl
+    public class VellumNavSection : HeaderedContentControl
     {
-        static ZenNavSection()
+        static VellumNavSection()
         {
-            DefaultStyleKeyProperty.OverrideMetadata(typeof(ZenNavSection), new FrameworkPropertyMetadata(typeof(ZenNavSection)));
+            DefaultStyleKeyProperty.OverrideMetadata(typeof(VellumNavSection), new FrameworkPropertyMetadata(typeof(VellumNavSection)));
         }
 
         public static readonly DependencyProperty IsCompactProperty =
-            DependencyProperty.Register(nameof(IsCompact), typeof(bool), typeof(ZenNavSection), new PropertyMetadata(false));
+            DependencyProperty.Register(nameof(IsCompact), typeof(bool), typeof(VellumNavSection), new PropertyMetadata(false));
 
         public bool IsCompact
         {
@@ -147,15 +147,15 @@ namespace VellumUI.Controls
         }
     }
 
-    public class ZenLeftNav : HeaderedItemsControl
+    public class VellumLeftNav : HeaderedItemsControl
     {
-        static ZenLeftNav()
+        static VellumLeftNav()
         {
-            DefaultStyleKeyProperty.OverrideMetadata(typeof(ZenLeftNav), new FrameworkPropertyMetadata(typeof(ZenLeftNav)));
+            DefaultStyleKeyProperty.OverrideMetadata(typeof(VellumLeftNav), new FrameworkPropertyMetadata(typeof(VellumLeftNav)));
         }
 
         public static readonly DependencyProperty FooterProperty =
-            DependencyProperty.Register(nameof(Footer), typeof(object), typeof(ZenLeftNav), new PropertyMetadata(null));
+            DependencyProperty.Register(nameof(Footer), typeof(object), typeof(VellumLeftNav), new PropertyMetadata(null));
 
         public object? Footer
         {
@@ -164,7 +164,7 @@ namespace VellumUI.Controls
         }
 
         public static readonly DependencyProperty IsCompactProperty =
-            DependencyProperty.Register(nameof(IsCompact), typeof(bool), typeof(ZenLeftNav),
+            DependencyProperty.Register(nameof(IsCompact), typeof(bool), typeof(VellumLeftNav),
                 new FrameworkPropertyMetadata(false, FrameworkPropertyMetadataOptions.BindsTwoWayByDefault));
 
         public bool IsCompact
@@ -174,7 +174,7 @@ namespace VellumUI.Controls
         }
 
         public static readonly DependencyProperty CompactWidthProperty =
-            DependencyProperty.Register(nameof(CompactWidth), typeof(double), typeof(ZenLeftNav), new PropertyMetadata(48.0));
+            DependencyProperty.Register(nameof(CompactWidth), typeof(double), typeof(VellumLeftNav), new PropertyMetadata(48.0));
 
         public double CompactWidth
         {
@@ -183,7 +183,7 @@ namespace VellumUI.Controls
         }
 
         public static readonly DependencyProperty ExpandedWidthProperty =
-            DependencyProperty.Register(nameof(ExpandedWidth), typeof(double), typeof(ZenLeftNav), new PropertyMetadata(220.0));
+            DependencyProperty.Register(nameof(ExpandedWidth), typeof(double), typeof(VellumLeftNav), new PropertyMetadata(220.0));
 
         public double ExpandedWidth
         {
@@ -192,7 +192,7 @@ namespace VellumUI.Controls
         }
 
         public static readonly DependencyProperty SelectedItemProperty =
-            DependencyProperty.Register(nameof(SelectedItem), typeof(object), typeof(ZenLeftNav),
+            DependencyProperty.Register(nameof(SelectedItem), typeof(object), typeof(VellumLeftNav),
                 new FrameworkPropertyMetadata(null, FrameworkPropertyMetadataOptions.BindsTwoWayByDefault, OnSelectedItemChanged));
 
         public object? SelectedItem
@@ -203,7 +203,7 @@ namespace VellumUI.Controls
 
         private static void OnSelectedItemChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
         {
-            if (d is ZenLeftNav nav)
+            if (d is VellumLeftNav nav)
             {
                 nav.UpdateSelection(e.NewValue);
                 nav.RaiseEvent(new RoutedPropertyChangedEventArgs<object?>(e.OldValue, e.NewValue, SelectedItemChangedEvent));
@@ -212,7 +212,7 @@ namespace VellumUI.Controls
 
         public static readonly RoutedEvent SelectedItemChangedEvent =
             EventManager.RegisterRoutedEvent(nameof(SelectedItemChanged), RoutingStrategy.Bubble,
-                typeof(RoutedPropertyChangedEventHandler<object?>), typeof(ZenLeftNav));
+                typeof(RoutedPropertyChangedEventHandler<object?>), typeof(VellumLeftNav));
 
         public event RoutedPropertyChangedEventHandler<object?> SelectedItemChanged
         {
@@ -220,14 +220,14 @@ namespace VellumUI.Controls
             remove => RemoveHandler(SelectedItemChangedEvent, value);
         }
 
-        public ZenLeftNav()
+        public VellumLeftNav()
         {
-            AddHandler(ZenNavItem.SelectedEvent, new RoutedEventHandler(OnChildItemSelected));
+            AddHandler(VellumNavItem.SelectedEvent, new RoutedEventHandler(OnChildItemSelected));
         }
 
         private void OnChildItemSelected(object sender, RoutedEventArgs e)
         {
-            if (e.OriginalSource is ZenNavItem item)
+            if (e.OriginalSource is VellumNavItem item)
             {
                 SelectedItem = item;
                 UpdateSelection(item);
@@ -243,7 +243,7 @@ namespace VellumUI.Controls
         {
             foreach (var item in parent.Items)
             {
-                if (item is ZenNavItem navItem)
+                if (item is VellumNavItem navItem)
                 {
                     if (navItem != selected && navItem.DataContext != selected)
                     {
@@ -257,7 +257,7 @@ namespace VellumUI.Controls
                 }
                 else
                 {
-                    var container = parent.ItemContainerGenerator.ContainerFromItem(item) as ZenNavItem;
+                    var container = parent.ItemContainerGenerator.ContainerFromItem(item) as VellumNavItem;
                     if (container != null)
                     {
                         container.IsSelected = (item == selected);

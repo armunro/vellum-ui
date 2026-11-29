@@ -12,7 +12,7 @@ namespace VellumUI.Demo.Models
         public string FileName { get; set; } = string.Empty;
         public string FileSize { get; set; } = string.Empty;
         public string FileType { get; set; } = "FILE";
-        public ZenBadgeVariant BadgeVariant { get; set; } = ZenBadgeVariant.Secondary;
+        public VellumBadgeVariant BadgeVariant { get; set; } = VellumBadgeVariant.Secondary;
     }
 
     public class MailFolderModel : INotifyPropertyChanged
@@ -21,8 +21,8 @@ namespace VellumUI.Demo.Models
 
         public string Name { get; set; } = string.Empty;
         public string DisplayName { get; set; } = string.Empty;
-        public string IconKey { get; set; } = "Zen.Icon.Geometry.Folder";
-        public ZenBadgeVariant BadgeVariant { get; set; } = ZenBadgeVariant.Primary;
+        public string IconKey { get; set; } = "Vellum.Icon.Geometry.Folder";
+        public VellumBadgeVariant BadgeVariant { get; set; } = VellumBadgeVariant.Primary;
 
         public int UnreadCount
         {
@@ -67,7 +67,7 @@ namespace VellumUI.Demo.Models
         public DateTime DateTime { get; set; } = DateTime.Now;
         public string Folder { get; set; } = "Inbox";
         public string Category { get; set; } = "General";
-        public ZenBadgeVariant CategoryVariant { get; set; } = ZenBadgeVariant.Primary;
+        public VellumBadgeVariant CategoryVariant { get; set; } = VellumBadgeVariant.Primary;
         public bool HasAttachments { get; set; }
         public List<EmailAttachment> Attachments { get; set; } = new();
         public ObservableCollection<string> Tags { get; set; } = new();

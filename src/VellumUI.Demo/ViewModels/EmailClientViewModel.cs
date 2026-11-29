@@ -275,7 +275,7 @@ namespace VellumUI.Demo.ViewModels
                         DateTime = DateTime.Now,
                         Folder = "Sent",
                         Category = "Work",
-                        CategoryVariant = ZenBadgeVariant.Primary,
+                        CategoryVariant = VellumBadgeVariant.Primary,
                         IsUnread = false
                     };
                     AllEmails.Insert(0, sentEmail);
@@ -311,12 +311,12 @@ namespace VellumUI.Demo.ViewModels
 
         private void InitializeData()
         {
-            Folders.Add(new MailFolderModel { Name = "Inbox", DisplayName = "Inbox", IconKey = "Zen.Icon.Geometry.Inbox", BadgeVariant = ZenBadgeVariant.Primary, UnreadCount = 3 });
-            Folders.Add(new MailFolderModel { Name = "Starred", DisplayName = "Starred", IconKey = "Zen.Icon.Geometry.Star", BadgeVariant = ZenBadgeVariant.Warning, UnreadCount = 0 });
-            Folders.Add(new MailFolderModel { Name = "Sent", DisplayName = "Sent Mail", IconKey = "Zen.Icon.Geometry.Send", BadgeVariant = ZenBadgeVariant.Secondary, UnreadCount = 0 });
-            Folders.Add(new MailFolderModel { Name = "Drafts", DisplayName = "Drafts", IconKey = "Zen.Icon.Geometry.Drafts", BadgeVariant = ZenBadgeVariant.Muted, UnreadCount = 1 });
-            Folders.Add(new MailFolderModel { Name = "Archive", DisplayName = "Archive", IconKey = "Zen.Icon.Geometry.Archive", BadgeVariant = ZenBadgeVariant.Secondary, UnreadCount = 0 });
-            Folders.Add(new MailFolderModel { Name = "Trash", DisplayName = "Trash", IconKey = "Zen.Icon.Geometry.Trash", BadgeVariant = ZenBadgeVariant.Danger, UnreadCount = 0 });
+            Folders.Add(new MailFolderModel { Name = "Inbox", DisplayName = "Inbox", IconKey = "Vellum.Icon.Geometry.Inbox", BadgeVariant = VellumBadgeVariant.Primary, UnreadCount = 3 });
+            Folders.Add(new MailFolderModel { Name = "Starred", DisplayName = "Starred", IconKey = "Vellum.Icon.Geometry.Star", BadgeVariant = VellumBadgeVariant.Warning, UnreadCount = 0 });
+            Folders.Add(new MailFolderModel { Name = "Sent", DisplayName = "Sent Mail", IconKey = "Vellum.Icon.Geometry.Send", BadgeVariant = VellumBadgeVariant.Secondary, UnreadCount = 0 });
+            Folders.Add(new MailFolderModel { Name = "Drafts", DisplayName = "Drafts", IconKey = "Vellum.Icon.Geometry.Drafts", BadgeVariant = VellumBadgeVariant.Muted, UnreadCount = 1 });
+            Folders.Add(new MailFolderModel { Name = "Archive", DisplayName = "Archive", IconKey = "Vellum.Icon.Geometry.Archive", BadgeVariant = VellumBadgeVariant.Secondary, UnreadCount = 0 });
+            Folders.Add(new MailFolderModel { Name = "Trash", DisplayName = "Trash", IconKey = "Vellum.Icon.Geometry.Trash", BadgeVariant = VellumBadgeVariant.Danger, UnreadCount = 0 });
 
             AvailableTags.Add("DevOps");
             AvailableTags.Add("Design");
@@ -334,19 +334,19 @@ namespace VellumUI.Demo.ViewModels
                 Recipients = "Andrew Munro <a.munro@vellumui.io>, Core Team <dev@vellumui.io>",
                 Subject = "VellumUI v1.2 Architecture Proposal & Rendering Benchmarks",
                 Snippet = "Hey Andrew, I've finished the preliminary benchmarks comparing the DirectWrite text stack with default WPF rendering...",
-                Body = "Hi Andrew,\n\nI have completed the preliminary benchmarks comparing the DirectWrite text layout stack against standard WPF layout metrics across 10,000 continuous data grid updates.\n\nKey Findings:\n- Frame rendering time reduced from 14.2ms to 4.1ms (71% boost).\n- Memory allocation per row dropped by 38% using ZenCard view caching.\n- Slate Dark contrast ratios meet WCAG 2.1 AAA accessibility thresholds.\n\nAttached is the comprehensive architecture specification document and the raw metrics CSV. Please review and let me know if we can schedule the RFC review for Thursday at 14:00 UTC.\n\nBest regards,\nSarah Jenkins\nPrincipal Architect, VellumUI Team",
+                Body = "Hi Andrew,\n\nI have completed the preliminary benchmarks comparing the DirectWrite text layout stack against standard WPF layout metrics across 10,000 continuous data grid updates.\n\nKey Findings:\n- Frame rendering time reduced from 14.2ms to 4.1ms (71% boost).\n- Memory allocation per row dropped by 38% using VellumCard view caching.\n- Slate Dark contrast ratios meet WCAG 2.1 AAA accessibility thresholds.\n\nAttached is the comprehensive architecture specification document and the raw metrics CSV. Please review and let me know if we can schedule the RFC review for Thursday at 14:00 UTC.\n\nBest regards,\nSarah Jenkins\nPrincipal Architect, VellumUI Team",
                 FormattedDate = "10:42 AM",
                 DateTime = DateTime.Now.AddHours(-1),
                 Folder = "Inbox",
                 Category = "Architecture",
-                CategoryVariant = ZenBadgeVariant.Primary,
+                CategoryVariant = VellumBadgeVariant.Primary,
                 IsUnread = true,
                 IsStarred = true,
                 HasAttachments = true,
                 Attachments = new List<EmailAttachment>
                 {
-                    new() { FileName = "VellumUI_v1.2_RFC.pdf", FileSize = "2.4 MB", FileType = "PDF", BadgeVariant = ZenBadgeVariant.Danger },
-                    new() { FileName = "benchmark_metrics_raw.csv", FileSize = "340 KB", FileType = "CSV", BadgeVariant = ZenBadgeVariant.Success }
+                    new() { FileName = "VellumUI_v1.2_RFC.pdf", FileSize = "2.4 MB", FileType = "PDF", BadgeVariant = VellumBadgeVariant.Danger },
+                    new() { FileName = "benchmark_metrics_raw.csv", FileSize = "340 KB", FileType = "CSV", BadgeVariant = VellumBadgeVariant.Success }
                 },
                 Tags = { "DevOps", "Design" }
             };
@@ -358,14 +358,14 @@ namespace VellumUI.Demo.ViewModels
                 SenderInitials = "GH",
                 SenderAvatarColor = "#7A4DFF",
                 Recipients = "Andrew Munro <a.munro@vellumui.io>",
-                Subject = "[VellumUI/ZenFramework] Pull Request #128 Merged: High-Density Layout Polish",
+                Subject = "[VellumUI/VellumFramework] Pull Request #128 Merged: High-Density Layout Polish",
                 Snippet = "PR #128 'Refactor high density layout tokens, minimal scrollbars and compact margins' was merged into main by armunro...",
-                Body = "GitHub Actions: Build & Tests Passed [29/29]\n\nPull Request #128 has been successfully merged into 'main' by @armunro.\n\nCommit: 4f8b91a\nAuthor: Andrew Munro <a.munro@vellumui.io>\nBranch: feature/high-density-compact-views\n\nChanges:\n- 12 files changed, +480 lines, -112 lines\n- Automated STA Dispatcher test coverage for ZenTabControl, ZenCallout, ZenStatCard\n\nAll continuous integration checks passed.",
+                Body = "GitHub Actions: Build & Tests Passed [29/29]\n\nPull Request #128 has been successfully merged into 'main' by @armunro.\n\nCommit: 4f8b91a\nAuthor: Andrew Munro <a.munro@vellumui.io>\nBranch: feature/high-density-compact-views\n\nChanges:\n- 12 files changed, +480 lines, -112 lines\n- Automated STA Dispatcher test coverage for VellumTabControl, VellumCallout, VellumStatCard\n\nAll continuous integration checks passed.",
                 FormattedDate = "09:15 AM",
                 DateTime = DateTime.Now.AddHours(-3),
                 Folder = "Inbox",
                 Category = "GitHub",
-                CategoryVariant = ZenBadgeVariant.Secondary,
+                CategoryVariant = VellumBadgeVariant.Secondary,
                 IsUnread = true,
                 IsStarred = false,
                 HasAttachments = false,
@@ -386,7 +386,7 @@ namespace VellumUI.Demo.ViewModels
                 DateTime = DateTime.Now.AddDays(-1),
                 Folder = "Inbox",
                 Category = "Client",
-                CategoryVariant = ZenBadgeVariant.Success,
+                CategoryVariant = VellumBadgeVariant.Success,
                 IsUnread = true,
                 IsStarred = true,
                 HasAttachments = false,
@@ -407,7 +407,7 @@ namespace VellumUI.Demo.ViewModels
                 DateTime = DateTime.Now.AddDays(-2),
                 Folder = "Inbox",
                 Category = "Security",
-                CategoryVariant = ZenBadgeVariant.Danger,
+                CategoryVariant = VellumBadgeVariant.Danger,
                 IsUnread = false,
                 IsStarred = false,
                 HasAttachments = false,
@@ -428,14 +428,14 @@ namespace VellumUI.Demo.ViewModels
                 DateTime = DateTime.Now.AddDays(-4),
                 Folder = "Inbox",
                 Category = "Design",
-                CategoryVariant = ZenBadgeVariant.Warning,
+                CategoryVariant = VellumBadgeVariant.Warning,
                 IsUnread = false,
                 IsStarred = false,
                 HasAttachments = true,
                 Attachments = new List<EmailAttachment>
                 {
-                    new() { FileName = "vellum_tokens_v2.json", FileSize = "48 KB", FileType = "JSON", BadgeVariant = ZenBadgeVariant.Primary },
-                    new() { FileName = "slate_palette_spec.png", FileSize = "1.8 MB", FileType = "PNG", BadgeVariant = ZenBadgeVariant.Warning }
+                    new() { FileName = "vellum_tokens_v2.json", FileSize = "48 KB", FileType = "JSON", BadgeVariant = VellumBadgeVariant.Primary },
+                    new() { FileName = "slate_palette_spec.png", FileSize = "1.8 MB", FileType = "PNG", BadgeVariant = VellumBadgeVariant.Warning }
                 },
                 Tags = { "Design" }
             };
@@ -448,13 +448,13 @@ namespace VellumUI.Demo.ViewModels
                 SenderAvatarColor = "#00D2FF",
                 Recipients = "Team <team@vellumui.io>",
                 Subject = "Draft: VellumUI Release 1.2 Notes & Upgrade Guide",
-                Snippet = "Draft notes summarizing all breaking changes, new controls (ZenCallout, ZenTabControl, ZenStatCard)...",
+                Snippet = "Draft notes summarizing all breaking changes, new controls (VellumCallout, VellumTabControl, VellumStatCard)...",
                 Body = "Hi Team,\n\nHere is the initial draft of our v1.2 release announcement.\n\nIncluded Features:\n- New high-density email client demo page showcasing full suite of controls\n- Vector icon geometries for email, stars, attachments, and navigation\n- Responsive sidebar drawer with compact toggle\n- Accessible high-contrast dark theme presets",
                 FormattedDate = "Nov 11",
                 DateTime = DateTime.Now.AddDays(-3),
                 Folder = "Drafts",
                 Category = "Draft",
-                CategoryVariant = ZenBadgeVariant.Muted,
+                CategoryVariant = VellumBadgeVariant.Muted,
                 IsUnread = false,
                 IsStarred = false,
                 HasAttachments = false,

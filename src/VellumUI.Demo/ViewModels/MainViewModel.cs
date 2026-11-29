@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
@@ -159,22 +159,22 @@ namespace VellumUI.Demo.ViewModels
 
         private void LoadSampleData()
         {
-            Servers.Add(new ServerMetric { ServerId = "SRV-US-01", Name = "US-East Production Primary", Region = "us-east-1", CpuUsage = 34.2, MemoryUsage = 68.5, Status = "Online", StatusVariant = ZenBadgeVariant.Success, Latency = "14ms" });
-            Servers.Add(new ServerMetric { ServerId = "SRV-US-02", Name = "US-West Database Cluster", Region = "us-west-2", CpuUsage = 82.0, MemoryUsage = 91.2, Status = "High Load", StatusVariant = ZenBadgeVariant.Warning, Latency = "32ms" });
-            Servers.Add(new ServerMetric { ServerId = "SRV-EU-01", Name = "EU-Central API Gateway", Region = "eu-central-1", CpuUsage = 18.7, MemoryUsage = 42.1, Status = "Online", StatusVariant = ZenBadgeVariant.Success, Latency = "88ms" });
-            Servers.Add(new ServerMetric { ServerId = "SRV-AP-01", Name = "AP-East Edge Cache", Region = "ap-east-1", CpuUsage = 55.4, MemoryUsage = 62.0, Status = "Online", StatusVariant = ZenBadgeVariant.Success, Latency = "124ms" });
-            Servers.Add(new ServerMetric { ServerId = "SRV-BACKUP", Name = "Cold Storage & Analytics", Region = "us-east-2", CpuUsage = 5.1, MemoryUsage = 14.8, Status = "Standby", StatusVariant = ZenBadgeVariant.Muted, Latency = "22ms" });
+            Servers.Add(new ServerMetric { ServerId = "SRV-US-01", Name = "US-East Production Primary", Region = "us-east-1", CpuUsage = 34.2, MemoryUsage = 68.5, Status = "Online", StatusVariant = VellumBadgeVariant.Success, Latency = "14ms" });
+            Servers.Add(new ServerMetric { ServerId = "SRV-US-02", Name = "US-West Database Cluster", Region = "us-west-2", CpuUsage = 82.0, MemoryUsage = 91.2, Status = "High Load", StatusVariant = VellumBadgeVariant.Warning, Latency = "32ms" });
+            Servers.Add(new ServerMetric { ServerId = "SRV-EU-01", Name = "EU-Central API Gateway", Region = "eu-central-1", CpuUsage = 18.7, MemoryUsage = 42.1, Status = "Online", StatusVariant = VellumBadgeVariant.Success, Latency = "88ms" });
+            Servers.Add(new ServerMetric { ServerId = "SRV-AP-01", Name = "AP-East Edge Cache", Region = "ap-east-1", CpuUsage = 55.4, MemoryUsage = 62.0, Status = "Online", StatusVariant = VellumBadgeVariant.Success, Latency = "124ms" });
+            Servers.Add(new ServerMetric { ServerId = "SRV-BACKUP", Name = "Cold Storage & Analytics", Region = "us-east-2", CpuUsage = 5.1, MemoryUsage = 14.8, Status = "Standby", StatusVariant = VellumBadgeVariant.Muted, Latency = "22ms" });
 
-            Tasks.Add(new ProjectTask { Id = "ZEN-101", Title = "Implement high density WPF framework", Assignee = "A. Munro", Priority = "Critical", PriorityVariant = ZenBadgeVariant.Danger, IsCompleted = true, DueDate = DateTime.Today.AddDays(1) });
-            Tasks.Add(new ProjectTask { Id = "ZEN-102", Title = "Design dark blue/slate color palette", Assignee = "A. Munro", Priority = "High", PriorityVariant = ZenBadgeVariant.Warning, IsCompleted = true, DueDate = DateTime.Today.AddDays(2) });
-            Tasks.Add(new ProjectTask { Id = "ZEN-103", Title = "Build top menu & left navigation controls", Assignee = "A. Munro", Priority = "High", PriorityVariant = ZenBadgeVariant.Primary, IsCompleted = true, DueDate = DateTime.Today.AddDays(3) });
-            Tasks.Add(new ProjectTask { Id = "ZEN-104", Title = "Minimal border radius & compact margin theme", Assignee = "A. Munro", Priority = "Medium", PriorityVariant = ZenBadgeVariant.Secondary, IsCompleted = true, DueDate = DateTime.Today.AddDays(4) });
-            Tasks.Add(new ProjectTask { Id = "ZEN-105", Title = "Demonstration showcase application", Assignee = "A. Munro", Priority = "High", PriorityVariant = ZenBadgeVariant.Primary, IsCompleted = true, DueDate = DateTime.Today.AddDays(5) });
+            Tasks.Add(new ProjectTask { Id = "VELLUM-101", Title = "Implement high density WPF framework", Assignee = "A. Munro", Priority = "Critical", PriorityVariant = VellumBadgeVariant.Danger, IsCompleted = true, DueDate = DateTime.Today.AddDays(1) });
+            Tasks.Add(new ProjectTask { Id = "VELLUM-102", Title = "Design dark blue/slate color palette", Assignee = "A. Munro", Priority = "High", PriorityVariant = VellumBadgeVariant.Warning, IsCompleted = true, DueDate = DateTime.Today.AddDays(2) });
+            Tasks.Add(new ProjectTask { Id = "VELLUM-103", Title = "Build top menu & left navigation controls", Assignee = "A. Munro", Priority = "High", PriorityVariant = VellumBadgeVariant.Primary, IsCompleted = true, DueDate = DateTime.Today.AddDays(3) });
+            Tasks.Add(new ProjectTask { Id = "VELLUM-104", Title = "Minimal border radius & compact margin theme", Assignee = "A. Munro", Priority = "Medium", PriorityVariant = VellumBadgeVariant.Secondary, IsCompleted = true, DueDate = DateTime.Today.AddDays(4) });
+            Tasks.Add(new ProjectTask { Id = "VELLUM-105", Title = "Demonstration showcase application", Assignee = "A. Munro", Priority = "High", PriorityVariant = VellumBadgeVariant.Primary, IsCompleted = true, DueDate = DateTime.Today.AddDays(5) });
 
-            Logs.Add(new LogMessage { Timestamp = "12:00:01", Level = "INFO", LevelVariant = ZenBadgeVariant.Info, Message = "VellumUI theme resources loaded successfully.", Source = "VellumUI.Core" });
-            Logs.Add(new LogMessage { Timestamp = "12:00:04", Level = "SUCCESS", LevelVariant = ZenBadgeVariant.Success, Message = "Primary & Secondary palettes registered (Cyan/Violet).", Source = "ZenTheme" });
-            Logs.Add(new LogMessage { Timestamp = "12:00:09", Level = "WARN", LevelVariant = ZenBadgeVariant.Warning, Message = "GPU acceleration fallback checked.", Source = "RenderEngine" });
-            Logs.Add(new LogMessage { Timestamp = "12:00:15", Level = "INFO", LevelVariant = ZenBadgeVariant.Info, Message = "High density layout metrics initialized.", Source = "LayoutSystem" });
+            Logs.Add(new LogMessage { Timestamp = "12:00:01", Level = "INFO", LevelVariant = VellumBadgeVariant.Info, Message = "VellumUI theme resources loaded successfully.", Source = "VellumUI.Core" });
+            Logs.Add(new LogMessage { Timestamp = "12:00:04", Level = "SUCCESS", LevelVariant = VellumBadgeVariant.Success, Message = "Primary & Secondary palettes registered (Cyan/Violet).", Source = "VellumTheme" });
+            Logs.Add(new LogMessage { Timestamp = "12:00:09", Level = "WARN", LevelVariant = VellumBadgeVariant.Warning, Message = "GPU acceleration fallback checked.", Source = "RenderEngine" });
+            Logs.Add(new LogMessage { Timestamp = "12:00:15", Level = "INFO", LevelVariant = VellumBadgeVariant.Info, Message = "High density layout metrics initialized.", Source = "LayoutSystem" });
 
             Tags.Add("WPF");
             Tags.Add("Dark Gray");

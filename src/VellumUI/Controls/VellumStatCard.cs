@@ -4,7 +4,7 @@ using System.Windows.Media;
 
 namespace VellumUI.Controls
 {
-    public enum ZenTrendDirection
+    public enum VellumTrendDirection
     {
         None,
         Up,
@@ -12,15 +12,15 @@ namespace VellumUI.Controls
         Neutral
     }
 
-    public class ZenStatCard : ContentControl
+    public class VellumStatCard : ContentControl
     {
-        static ZenStatCard()
+        static VellumStatCard()
         {
-            DefaultStyleKeyProperty.OverrideMetadata(typeof(ZenStatCard), new FrameworkPropertyMetadata(typeof(ZenStatCard)));
+            DefaultStyleKeyProperty.OverrideMetadata(typeof(VellumStatCard), new FrameworkPropertyMetadata(typeof(VellumStatCard)));
         }
 
         public static readonly DependencyProperty TitleProperty =
-            DependencyProperty.Register(nameof(Title), typeof(string), typeof(ZenStatCard), new PropertyMetadata(string.Empty));
+            DependencyProperty.Register(nameof(Title), typeof(string), typeof(VellumStatCard), new PropertyMetadata(string.Empty));
 
         public string Title
         {
@@ -29,7 +29,7 @@ namespace VellumUI.Controls
         }
 
         public static readonly DependencyProperty ValueProperty =
-            DependencyProperty.Register(nameof(Value), typeof(string), typeof(ZenStatCard), new PropertyMetadata(string.Empty));
+            DependencyProperty.Register(nameof(Value), typeof(string), typeof(VellumStatCard), new PropertyMetadata(string.Empty));
 
         public string Value
         {
@@ -38,7 +38,7 @@ namespace VellumUI.Controls
         }
 
         public static readonly DependencyProperty UnitProperty =
-            DependencyProperty.Register(nameof(Unit), typeof(string), typeof(ZenStatCard), new PropertyMetadata(string.Empty));
+            DependencyProperty.Register(nameof(Unit), typeof(string), typeof(VellumStatCard), new PropertyMetadata(string.Empty));
 
         public string Unit
         {
@@ -47,7 +47,7 @@ namespace VellumUI.Controls
         }
 
         public static readonly DependencyProperty TrendTextProperty =
-            DependencyProperty.Register(nameof(TrendText), typeof(string), typeof(ZenStatCard), new PropertyMetadata(string.Empty));
+            DependencyProperty.Register(nameof(TrendText), typeof(string), typeof(VellumStatCard), new PropertyMetadata(string.Empty));
 
         public string TrendText
         {
@@ -56,16 +56,16 @@ namespace VellumUI.Controls
         }
 
         public static readonly DependencyProperty TrendDirectionProperty =
-            DependencyProperty.Register(nameof(TrendDirection), typeof(ZenTrendDirection), typeof(ZenStatCard), new PropertyMetadata(ZenTrendDirection.None));
+            DependencyProperty.Register(nameof(TrendDirection), typeof(VellumTrendDirection), typeof(VellumStatCard), new PropertyMetadata(VellumTrendDirection.None));
 
-        public ZenTrendDirection TrendDirection
+        public VellumTrendDirection TrendDirection
         {
-            get => (ZenTrendDirection)GetValue(TrendDirectionProperty);
+            get => (VellumTrendDirection)GetValue(TrendDirectionProperty);
             set => SetValue(TrendDirectionProperty, value);
         }
 
         public static readonly DependencyProperty DescriptionProperty =
-            DependencyProperty.Register(nameof(Description), typeof(string), typeof(ZenStatCard), new PropertyMetadata(string.Empty));
+            DependencyProperty.Register(nameof(Description), typeof(string), typeof(VellumStatCard), new PropertyMetadata(string.Empty));
 
         public string Description
         {
@@ -74,7 +74,7 @@ namespace VellumUI.Controls
         }
 
         public static readonly DependencyProperty IconProperty =
-            DependencyProperty.Register(nameof(Icon), typeof(Geometry), typeof(ZenStatCard), new PropertyMetadata(null));
+            DependencyProperty.Register(nameof(Icon), typeof(Geometry), typeof(VellumStatCard), new PropertyMetadata(null));
 
         public Geometry Icon
         {
@@ -83,7 +83,7 @@ namespace VellumUI.Controls
         }
 
         public static readonly DependencyProperty AccentBrushProperty =
-            DependencyProperty.Register(nameof(AccentBrush), typeof(Brush), typeof(ZenStatCard), new PropertyMetadata(null));
+            DependencyProperty.Register(nameof(AccentBrush), typeof(Brush), typeof(VellumStatCard), new PropertyMetadata(null));
 
         public Brush AccentBrush
         {
@@ -95,7 +95,7 @@ namespace VellumUI.Controls
             DependencyProperty.Register(
                 nameof(CornerRadius),
                 typeof(CornerRadius),
-                typeof(ZenStatCard),
+                typeof(VellumStatCard),
                 new FrameworkPropertyMetadata(new CornerRadius(2), FrameworkPropertyMetadataOptions.AffectsMeasure | FrameworkPropertyMetadataOptions.AffectsRender));
 
         public CornerRadius CornerRadius
@@ -105,7 +105,7 @@ namespace VellumUI.Controls
         }
 
         public static readonly DependencyProperty ShowTopAccentProperty =
-            DependencyProperty.Register(nameof(ShowTopAccent), typeof(bool), typeof(ZenStatCard), new PropertyMetadata(false));
+            DependencyProperty.Register(nameof(ShowTopAccent), typeof(bool), typeof(VellumStatCard), new PropertyMetadata(false));
 
         public bool ShowTopAccent
         {

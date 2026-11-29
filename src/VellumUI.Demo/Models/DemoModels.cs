@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using VellumUI.Controls;
 
 namespace VellumUI.Demo.Models
@@ -11,7 +11,7 @@ namespace VellumUI.Demo.Models
         public double CpuUsage { get; set; }
         public double MemoryUsage { get; set; }
         public string Status { get; set; } = "Online";
-        public ZenBadgeVariant StatusVariant { get; set; } = ZenBadgeVariant.Success;
+        public VellumBadgeVariant StatusVariant { get; set; } = VellumBadgeVariant.Success;
         public string Latency { get; set; } = string.Empty;
     }
 
@@ -21,7 +21,7 @@ namespace VellumUI.Demo.Models
         public string Title { get; set; } = string.Empty;
         public string Assignee { get; set; } = string.Empty;
         public string Priority { get; set; } = "Medium";
-        public ZenBadgeVariant PriorityVariant { get; set; } = ZenBadgeVariant.Primary;
+        public VellumBadgeVariant PriorityVariant { get; set; } = VellumBadgeVariant.Primary;
         public bool IsCompleted { get; set; }
         public DateTime DueDate { get; set; }
     }
@@ -30,7 +30,7 @@ namespace VellumUI.Demo.Models
     {
         public string Timestamp { get; set; } = string.Empty;
         public string Level { get; set; } = "INFO";
-        public ZenBadgeVariant LevelVariant { get; set; } = ZenBadgeVariant.Info;
+        public VellumBadgeVariant LevelVariant { get; set; } = VellumBadgeVariant.Info;
         public string Message { get; set; } = string.Empty;
         public string Source { get; set; } = string.Empty;
     }

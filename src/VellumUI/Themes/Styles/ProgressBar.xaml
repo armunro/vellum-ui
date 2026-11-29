@@ -10,11 +10,11 @@
     </ResourceDictionary.MergedDictionaries>
 
     <!-- ================================================================= -->
-    <!-- ZEN UI PROGRESSBAR STYLES                                         -->
+    <!-- VELLUM UI PROGRESSBAR STYLES                                         -->
     <!-- ================================================================= -->
 
     <!-- Segmented / BarGraph Grid Mask Brush (6px block with 2px gap) -->
-    <DrawingBrush x:Key="Zen.Brush.ProgressBar.BarGraphMask"
+    <DrawingBrush x:Key="Vellum.Brush.ProgressBar.BarGraphMask"
                   TileMode="Tile"
                   Viewport="0,0,8,12"
                   ViewportUnits="Absolute"
@@ -32,7 +32,7 @@
     </DrawingBrush>
 
     <!-- Segmented Background Grid Pattern Brush -->
-    <DrawingBrush x:Key="Zen.Brush.ProgressBar.BarGraphTrack"
+    <DrawingBrush x:Key="Vellum.Brush.ProgressBar.BarGraphTrack"
                   TileMode="Tile"
                   Viewport="0,0,8,12"
                   ViewportUnits="Absolute"
@@ -40,7 +40,7 @@
                   ViewboxUnits="Absolute">
         <DrawingBrush.Drawing>
             <DrawingGroup>
-                <GeometryDrawing Brush="{StaticResource Zen.Brush.Background.Input}">
+                <GeometryDrawing Brush="{StaticResource Vellum.Brush.Background.Input}">
                     <GeometryDrawing.Geometry>
                         <RectangleGeometry Rect="0,0,6,12" />
                     </GeometryDrawing.Geometry>
@@ -50,10 +50,10 @@
     </DrawingBrush>
 
     <!-- Default / Slim ProgressBar Style -->
-    <Style x:Key="Zen.Style.ProgressBar" TargetType="{x:Type ProgressBar}">
-        <Setter Property="Background" Value="{StaticResource Zen.Brush.Background.Input}" />
-        <Setter Property="Foreground" Value="{StaticResource Zen.Brush.Primary}" />
-        <Setter Property="BorderBrush" Value="{StaticResource Zen.Brush.Border.Subtle}" />
+    <Style x:Key="Vellum.Style.ProgressBar" TargetType="{x:Type ProgressBar}">
+        <Setter Property="Background" Value="{StaticResource Vellum.Brush.Background.Input}" />
+        <Setter Property="Foreground" Value="{StaticResource Vellum.Brush.Primary}" />
+        <Setter Property="BorderBrush" Value="{StaticResource Vellum.Brush.Border.Subtle}" />
         <Setter Property="BorderThickness" Value="1" />
         <Setter Property="Height" Value="6" />
         <Setter Property="MinHeight" Value="4" />
@@ -65,7 +65,7 @@
                             Background="{TemplateBinding Background}"
                             BorderBrush="{TemplateBinding BorderBrush}"
                             BorderThickness="{TemplateBinding BorderThickness}"
-                            CornerRadius="{StaticResource Zen.CornerRadius.Default}"
+                            CornerRadius="{StaticResource Vellum.CornerRadius.Default}"
                             ClipToBounds="True"
                             SnapsToDevicePixels="True">
                         <Grid x:Name="TemplateRoot">
@@ -73,10 +73,10 @@
                             <Border x:Name="PART_Indicator"
                                     HorizontalAlignment="Left"
                                     Background="{TemplateBinding Foreground}"
-                                    CornerRadius="{StaticResource Zen.CornerRadius.Default}" />
+                                    CornerRadius="{StaticResource Vellum.CornerRadius.Default}" />
                             <Border x:Name="IndeterminateIndicator"
                                     HorizontalAlignment="Stretch"
-                                    CornerRadius="{StaticResource Zen.CornerRadius.Default}"
+                                    CornerRadius="{StaticResource Vellum.CornerRadius.Default}"
                                     Visibility="Collapsed">
                                 <Border.Background>
                                     <LinearGradientBrush StartPoint="0,0" EndPoint="0.5,0">
@@ -121,13 +121,13 @@
     </Style>
 
     <!-- Slim ProgressBar explicit alias -->
-    <Style x:Key="Zen.Style.ProgressBar.Slim" TargetType="{x:Type ProgressBar}" BasedOn="{StaticResource Zen.Style.ProgressBar}" />
+    <Style x:Key="Vellum.Style.ProgressBar.Slim" TargetType="{x:Type ProgressBar}" BasedOn="{StaticResource Vellum.Style.ProgressBar}" />
 
     <!-- Bar Graph / Segmented Meter ProgressBar Style -->
-    <Style x:Key="Zen.Style.ProgressBar.BarGraph" TargetType="{x:Type ProgressBar}">
-        <Setter Property="Background" Value="{StaticResource Zen.Brush.Background.Canvas}" />
-        <Setter Property="Foreground" Value="{StaticResource Zen.Brush.Primary}" />
-        <Setter Property="BorderBrush" Value="{StaticResource Zen.Brush.Border.Default}" />
+    <Style x:Key="Vellum.Style.ProgressBar.BarGraph" TargetType="{x:Type ProgressBar}">
+        <Setter Property="Background" Value="{StaticResource Vellum.Brush.Background.Canvas}" />
+        <Setter Property="Foreground" Value="{StaticResource Vellum.Brush.Primary}" />
+        <Setter Property="BorderBrush" Value="{StaticResource Vellum.Brush.Border.Default}" />
         <Setter Property="BorderThickness" Value="1" />
         <Setter Property="Height" Value="14" />
         <Setter Property="MinHeight" Value="10" />
@@ -140,14 +140,14 @@
                             Background="{TemplateBinding Background}"
                             BorderBrush="{TemplateBinding BorderBrush}"
                             BorderThickness="{TemplateBinding BorderThickness}"
-                            CornerRadius="{StaticResource Zen.CornerRadius.Default}"
+                            CornerRadius="{StaticResource Vellum.CornerRadius.Default}"
                             Padding="{TemplateBinding Padding}"
                             ClipToBounds="True"
                             SnapsToDevicePixels="True">
                         <Grid x:Name="TemplateRoot">
                             <!-- Background Segment Grid -->
                             <Rectangle x:Name="TrackBackgroundGrid"
-                                       Fill="{StaticResource Zen.Brush.ProgressBar.BarGraphTrack}"
+                                       Fill="{StaticResource Vellum.Brush.ProgressBar.BarGraphTrack}"
                                        Opacity="0.45"
                                        SnapsToDevicePixels="True" />
 
@@ -161,7 +161,7 @@
                                         HorizontalAlignment="Left"
                                         Background="{TemplateBinding Foreground}">
                                     <Border.OpacityMask>
-                                        <StaticResource ResourceKey="Zen.Brush.ProgressBar.BarGraphMask" />
+                                        <StaticResource ResourceKey="Vellum.Brush.ProgressBar.BarGraphMask" />
                                     </Border.OpacityMask>
                                 </Border>
                             </Grid>
@@ -171,7 +171,7 @@
                                     HorizontalAlignment="Stretch"
                                     Visibility="Collapsed">
                                 <Border.OpacityMask>
-                                    <StaticResource ResourceKey="Zen.Brush.ProgressBar.BarGraphMask" />
+                                    <StaticResource ResourceKey="Vellum.Brush.ProgressBar.BarGraphMask" />
                                 </Border.OpacityMask>
                                 <Border.Background>
                                     <LinearGradientBrush StartPoint="0,0" EndPoint="0.5,0">
@@ -215,32 +215,32 @@
         </Setter>
     </Style>
 
-    <Style x:Key="Zen.Style.ProgressBar.Segmented" TargetType="{x:Type ProgressBar}" BasedOn="{StaticResource Zen.Style.ProgressBar.BarGraph}" />
+    <Style x:Key="Vellum.Style.ProgressBar.Segmented" TargetType="{x:Type ProgressBar}" BasedOn="{StaticResource Vellum.Style.ProgressBar.BarGraph}" />
 
     <!-- Implicit Styles for ProgressBar -->
-    <Style TargetType="{x:Type ProgressBar}" BasedOn="{StaticResource Zen.Style.ProgressBar}" />
+    <Style TargetType="{x:Type ProgressBar}" BasedOn="{StaticResource Vellum.Style.ProgressBar}" />
 
-    <!-- ZenProgressBar Style -->
-    <Style x:Key="Zen.Style.ZenProgressBar" TargetType="{x:Type controls:ZenProgressBar}">
-        <Setter Property="Background" Value="{StaticResource Zen.Brush.Background.Input}" />
-        <Setter Property="Foreground" Value="{StaticResource Zen.Brush.Primary}" />
-        <Setter Property="BorderBrush" Value="{StaticResource Zen.Brush.Border.Subtle}" />
+    <!-- VellumProgressBar Style -->
+    <Style x:Key="Vellum.Style.VellumProgressBar" TargetType="{x:Type controls:VellumProgressBar}">
+        <Setter Property="Background" Value="{StaticResource Vellum.Brush.Background.Input}" />
+        <Setter Property="Foreground" Value="{StaticResource Vellum.Brush.Primary}" />
+        <Setter Property="BorderBrush" Value="{StaticResource Vellum.Brush.Border.Subtle}" />
         <Setter Property="BorderThickness" Value="1" />
         <Setter Property="Height" Value="6" />
         <Setter Property="SnapsToDevicePixels" Value="True" />
         <Setter Property="Template">
             <Setter.Value>
-                <ControlTemplate TargetType="{x:Type controls:ZenProgressBar}">
+                <ControlTemplate TargetType="{x:Type controls:VellumProgressBar}">
                     <Border x:Name="border"
                             Background="{TemplateBinding Background}"
                             BorderBrush="{TemplateBinding BorderBrush}"
                             BorderThickness="{TemplateBinding BorderThickness}"
-                            CornerRadius="{StaticResource Zen.CornerRadius.Default}"
+                            CornerRadius="{StaticResource Vellum.CornerRadius.Default}"
                             ClipToBounds="True"
                             SnapsToDevicePixels="True">
                         <Grid x:Name="TemplateRoot">
                             <Rectangle x:Name="TrackGrid"
-                                       Fill="{StaticResource Zen.Brush.ProgressBar.BarGraphTrack}"
+                                       Fill="{StaticResource Vellum.Brush.ProgressBar.BarGraphTrack}"
                                        Opacity="0.45"
                                        Visibility="Collapsed"
                                        SnapsToDevicePixels="True" />
@@ -248,10 +248,10 @@
                             <Border x:Name="PART_Indicator"
                                     HorizontalAlignment="Left"
                                     Background="{TemplateBinding Foreground}"
-                                    CornerRadius="{StaticResource Zen.CornerRadius.Default}" />
+                                    CornerRadius="{StaticResource Vellum.CornerRadius.Default}" />
                             <Border x:Name="IndeterminateIndicator"
                                     HorizontalAlignment="Stretch"
-                                    CornerRadius="{StaticResource Zen.CornerRadius.Default}"
+                                    CornerRadius="{StaticResource Vellum.CornerRadius.Default}"
                                     Visibility="Collapsed">
                                 <Border.Background>
                                     <LinearGradientBrush StartPoint="0,0" EndPoint="0.5,0">
@@ -272,19 +272,19 @@
                         <Trigger Property="ProgressStyle" Value="BarGraph">
                             <Setter Property="Height" Value="14" />
                             <Setter Property="Padding" Value="2" />
-                            <Setter Property="Background" Value="{StaticResource Zen.Brush.Background.Canvas}" />
-                            <Setter Property="BorderBrush" Value="{StaticResource Zen.Brush.Border.Default}" />
+                            <Setter Property="Background" Value="{StaticResource Vellum.Brush.Background.Canvas}" />
+                            <Setter Property="BorderBrush" Value="{StaticResource Vellum.Brush.Border.Default}" />
                             <Setter TargetName="TrackGrid" Property="Visibility" Value="Visible" />
                             <Setter TargetName="PART_Indicator" Property="CornerRadius" Value="0" />
-                            <Setter TargetName="PART_Indicator" Property="OpacityMask" Value="{StaticResource Zen.Brush.ProgressBar.BarGraphMask}" />
+                            <Setter TargetName="PART_Indicator" Property="OpacityMask" Value="{StaticResource Vellum.Brush.ProgressBar.BarGraphMask}" />
                             <Setter TargetName="IndeterminateIndicator" Property="CornerRadius" Value="0" />
-                            <Setter TargetName="IndeterminateIndicator" Property="OpacityMask" Value="{StaticResource Zen.Brush.ProgressBar.BarGraphMask}" />
+                            <Setter TargetName="IndeterminateIndicator" Property="OpacityMask" Value="{StaticResource Vellum.Brush.ProgressBar.BarGraphMask}" />
                         </Trigger>
                         <Trigger Property="IsIndeterminate" Value="True">
                             <Setter TargetName="PART_Indicator" Property="Visibility" Value="Collapsed" />
                             <Setter TargetName="IndeterminateIndicator" Property="Visibility" Value="Visible" />
                             <Trigger.EnterActions>
-                                <BeginStoryboard x:Name="ZenIndeterminateStoryboard">
+                                <BeginStoryboard x:Name="VellumIndeterminateStoryboard">
                                     <Storyboard RepeatBehavior="Forever">
                                         <DoubleAnimation Storyboard.TargetName="IndeterminateIndicator"
                                                          Storyboard.TargetProperty="(Border.Background).(LinearGradientBrush.RelativeTransform).(TranslateTransform.X)"
@@ -294,7 +294,7 @@
                                 </BeginStoryboard>
                             </Trigger.EnterActions>
                             <Trigger.ExitActions>
-                                <StopStoryboard BeginStoryboardName="ZenIndeterminateStoryboard" />
+                                <StopStoryboard BeginStoryboardName="VellumIndeterminateStoryboard" />
                             </Trigger.ExitActions>
                         </Trigger>
                         <Trigger Property="IsEnabled" Value="False">
@@ -306,6 +306,6 @@
         </Setter>
     </Style>
 
-    <Style TargetType="{x:Type controls:ZenProgressBar}" BasedOn="{StaticResource Zen.Style.ZenProgressBar}" />
+    <Style TargetType="{x:Type controls:VellumProgressBar}" BasedOn="{StaticResource Vellum.Style.VellumProgressBar}" />
 
 </ResourceDictionary>

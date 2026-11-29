@@ -1,4 +1,4 @@
-# Vellum UI — High-Density Dark Slate WPF UI Framework
+﻿# Vellum UI — High-Density Dark Slate WPF UI Framework
 
 Vellum UI (VellumUI) is a modern, high-density WPF UI framework designed for technical applications, developer tools, telemetry dashboards, and data-intensive interfaces.
 
@@ -56,7 +56,7 @@ Or reference `VellumUI.csproj` directly in your project.
                        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                        xmlns:controls="clr-namespace:VellumUI.Controls;assembly=VellumUI"
                        Title="My High Density App"
-                       WindowIcon="{StaticResource Zen.Icon.Geometry.Layers}"
+                       WindowIcon="{StaticResource Vellum.Icon.Geometry.Layers}"
                        Width="1100" Height="700">
     <controls:VellumWindow.TitleBarContent>
         <controls:VellumTopMenu>
@@ -79,15 +79,15 @@ Or reference `VellumUI.csproj` directly in your project.
         <!-- Left Navigation Sidebar -->
         <controls:VellumLeftNav Grid.Column="0">
             <controls:VellumNavSection Header="WORKSPACE" />
-            <controls:VellumNavItem Header="Dashboard" Icon="{StaticResource Zen.Icon.Geometry.Dashboard}" IsSelected="True" />
-            <controls:VellumNavItem Header="Data Tables" Icon="{StaticResource Zen.Icon.Geometry.Table}" />
-            <controls:VellumNavItem Header="Settings" Icon="{StaticResource Zen.Icon.Geometry.Settings}" />
+            <controls:VellumNavItem Header="Dashboard" Icon="{StaticResource Vellum.Icon.Geometry.Dashboard}" IsSelected="True" />
+            <controls:VellumNavItem Header="Data Tables" Icon="{StaticResource Vellum.Icon.Geometry.Table}" />
+            <controls:VellumNavItem Header="Settings" Icon="{StaticResource Vellum.Icon.Geometry.Settings}" />
         </controls:VellumLeftNav>
 
         <!-- Main Content -->
         <Border Grid.Column="1" Padding="8">
-            <controls:VellumCard Header="OVERVIEW" ShowTopAccent="True" HighlightBrush="{StaticResource Zen.Brush.Primary}">
-                <Button Content="Primary Action" Style="{StaticResource Zen.Style.Button.Primary}" />
+            <controls:VellumCard Header="OVERVIEW" ShowTopAccent="True" HighlightBrush="{StaticResource Vellum.Brush.Primary}">
+                <Button Content="Primary Action" Style="{StaticResource Vellum.Style.Button.Primary}" />
             </controls:VellumCard>
         </Border>
     </Grid>
@@ -102,7 +102,7 @@ Or reference `VellumUI.csproj` directly in your project.
 |---|---|
 | **Window & Layout** | `VellumWindow`, `VellumCard`, `VellumStatCard`, `VellumCallout`, `GroupBox`, `Border` |
 | **Navigation** | `VellumTopMenu`, `VellumTopMenuItem`, `VellumLeftNav`, `VellumNavItem`, `VellumNavSection`, `Menu`, `MenuItem`, `TabControl`, `TabItem` |
-| **Buttons** | `Zen.Style.Button.Primary`, `Zen.Style.Button.Secondary`, `Zen.Style.Button.Surface`, `Zen.Style.Button.Outline`, `Zen.Style.Button.Ghost`, `Zen.Style.Button.Success`, `Zen.Style.Button.Danger`, `Zen.Style.Button.Icon` |
+| **Buttons** | `Vellum.Style.Button.Primary`, `Vellum.Style.Button.Secondary`, `Vellum.Style.Button.Surface`, `Vellum.Style.Button.Outline`, `Vellum.Style.Button.Ghost`, `Vellum.Style.Button.Success`, `Vellum.Style.Button.Danger`, `Vellum.Style.Button.Icon` |
 | **Form Inputs** | `TextBox`, `PasswordBox`, `VellumSearchBox`, `VellumDatePicker`, `VellumColorPicker`, `ComboBox`, `ComboBoxItem` |
 | **Toggles & Selection** | `CheckBox`, `RadioButton`, `VellumToggleSwitch`, `VellumSegmentedControl`, `Slider` |
 | **Data & Tables** | `DataGrid`, `DataGridColumnHeader`, `DataGridCell`, `DataGridRow`, `ListView`, `ListBox`, `TreeView`, `VellumProgressBar` |
