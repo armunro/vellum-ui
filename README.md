@@ -23,10 +23,10 @@ Vellum UI (VellumUI) is a modern, high-density WPF UI framework designed for tec
 
 ### 1. Reference Vellum UI in your WPF Project
 
-Add a reference to `VellumUI` via NuGet package:
+Add a reference to `ARmunro.VellumUI` via NuGet package:
 
 ```powershell
-dotnet add package VellumUI
+dotnet add package ARmunro.VellumUI
 ```
 
 Or reference `VellumUI.csproj` directly in your project.
