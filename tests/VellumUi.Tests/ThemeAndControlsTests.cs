@@ -87,6 +87,51 @@ namespace VellumUi.Tests
                 Assert.Equal(0x8B, secondary.R);
                 Assert.Equal(0x5C, secondary.G);
                 Assert.Equal(0xF6, secondary.B);
+
+                // Verify Shared Colors and Aliases
+                Assert.True(dict.Contains("BackgroundColor"));
+                Assert.True(dict.Contains("SurfaceColor"));
+                Assert.True(dict.Contains("PrimaryColor"));
+                Assert.True(dict.Contains("ForegroundColor"));
+                Assert.True(dict.Contains("SecondaryForegroundColor"));
+                Assert.True(dict.Contains("BorderColor"));
+
+                Assert.True(dict.Contains("BackgroundBrush"));
+                Assert.True(dict.Contains("SurfaceBrush"));
+                Assert.True(dict.Contains("PrimaryBrush"));
+                Assert.True(dict.Contains("ForegroundBrush"));
+                Assert.True(dict.Contains("SecondaryForegroundBrush"));
+                Assert.True(dict.Contains("BorderBrush"));
+
+                Assert.True(dict.Contains("Vellum.Brush.Text.Primary"));
+                Assert.True(dict.Contains("Vellum.Brush.Text.Secondary"));
+                Assert.True(dict.Contains("Vellum.Brush.Text.Muted"));
+                Assert.True(dict.Contains("Vellum.Brush.Background.Card"));
+            });
+        }
+
+        [Fact]
+        public void Test_VellumTheme_SupplementaryIcons_Present()
+        {
+            RunInSta(() =>
+            {
+                var dict = new ResourceDictionary
+                {
+                    Source = new Uri("pack://application:,,,/VellumUI;component/Themes/Icons.xaml", UriKind.Absolute)
+                };
+
+                Assert.NotNull(dict);
+                Assert.True(dict.Contains("Vellum.Icon.Geometry.Camera"));
+                Assert.True(dict.Contains("Vellum.Icon.Geometry.Save"));
+                Assert.True(dict.Contains("Vellum.Icon.Geometry.RotateCcw"));
+
+                var cameraGeom = dict["Vellum.Icon.Geometry.Camera"] as Geometry;
+                var saveGeom = dict["Vellum.Icon.Geometry.Save"] as Geometry;
+                var rotateGeom = dict["Vellum.Icon.Geometry.RotateCcw"] as Geometry;
+
+                Assert.NotNull(cameraGeom);
+                Assert.NotNull(saveGeom);
+                Assert.NotNull(rotateGeom);
             });
         }
 

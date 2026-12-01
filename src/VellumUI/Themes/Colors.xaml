@@ -68,6 +68,14 @@
     <Color x:Key="Vellum.Color.Foreground.Disabled">#52525B</Color>
     <Color x:Key="Vellum.Color.Foreground.Inverse">#0C0C0E</Color>
 
+    <!-- General / Shared Color Aliases -->
+    <Color x:Key="BackgroundColor">#0F172A</Color>
+    <Color x:Key="SurfaceColor">#1E293B</Color>
+    <Color x:Key="PrimaryColor">#0EA5E9</Color>
+    <Color x:Key="ForegroundColor">#F8FAFC</Color>
+    <Color x:Key="SecondaryForegroundColor">#94A3B8</Color>
+    <Color x:Key="BorderColor">#334155</Color>
+
     <Color x:Key="Vellum.Color.Foreground.VibrantCyan">#38BDF8</Color>
     <Color x:Key="Vellum.Color.Foreground.VibrantGreen">#4ADE80</Color>
     <Color x:Key="Vellum.Color.Foreground.VibrantPurple">#C084FC</Color>
@@ -148,5 +156,19 @@
     <SolidColorBrush x:Key="Vellum.Brush.Foreground.VibrantYellow" Color="{StaticResource Vellum.Color.Foreground.VibrantYellow}" />
     <SolidColorBrush x:Key="Vellum.Brush.Foreground.VibrantRose" Color="{StaticResource Vellum.Color.Foreground.VibrantRose}" />
     <SolidColorBrush x:Key="Vellum.Brush.Foreground.VibrantOrange" Color="{StaticResource Vellum.Color.Foreground.VibrantOrange}" />
+
+    <!-- Shared Brushes -->
+    <SolidColorBrush x:Key="BackgroundBrush" Color="{StaticResource BackgroundColor}" />
+    <SolidColorBrush x:Key="SurfaceBrush" Color="{StaticResource SurfaceColor}" />
+    <SolidColorBrush x:Key="PrimaryBrush" Color="{StaticResource PrimaryColor}" />
+    <SolidColorBrush x:Key="ForegroundBrush" Color="{StaticResource ForegroundColor}" />
+    <SolidColorBrush x:Key="SecondaryForegroundBrush" Color="{StaticResource SecondaryForegroundColor}" />
+    <SolidColorBrush x:Key="BorderBrush" Color="{StaticResource BorderColor}" />
+
+    <!-- Vellum Theme Brush Aliases -->
+    <DynamicResourceExtension x:Key="Vellum.Brush.Text.Primary" ResourceKey="Vellum.Brush.Foreground.Primary" />
+    <DynamicResourceExtension x:Key="Vellum.Brush.Text.Secondary" ResourceKey="Vellum.Brush.Foreground.Secondary" />
+    <DynamicResourceExtension x:Key="Vellum.Brush.Text.Muted" ResourceKey="Vellum.Brush.Foreground.Muted" />
+    <DynamicResourceExtension x:Key="Vellum.Brush.Background.Card" ResourceKey="Vellum.Brush.Background.Surface" />
 
 </ResourceDictionary>
