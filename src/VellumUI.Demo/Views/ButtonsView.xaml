@@ -99,7 +99,7 @@
             </Grid>
 
             <!-- Row 3: Status Buttons & Icon Toolbars -->
-            <Grid>
+            <Grid Margin="0,0,0,8">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*" />
                     <ColumnDefinition Width="*" />
@@ -146,6 +146,91 @@
                             </StackPanel>
                         </Border>
                     </StackPanel>
+                </controls:VellumCard>
+            </Grid>
+
+            <!-- Row 4: Button Groups (Bootstrap Style) -->
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <!-- Horizontal Groups & Sizing -->
+                <controls:VellumCard Grid.Column="0" Header="BUTTON GROUPS (HORIZONTAL &amp; SIZES)" Subtitle="Bootstrap-style composite button groups" Margin="0,0,4,0">
+                    <StackPanel>
+                        <TextBlock Text="Standard Surface Group:" Style="{StaticResource Vellum.Style.TextBlock.Caption}" Margin="0,0,0,3" />
+                        <controls:VellumButtonGroup Margin="0,0,0,8">
+                            <Button Content="Left" Style="{StaticResource Vellum.Style.Button.Surface}" />
+                            <Button Content="Middle" Style="{StaticResource Vellum.Style.Button.Surface}" />
+                            <Button Content="Right" Style="{StaticResource Vellum.Style.Button.Surface}" />
+                        </controls:VellumButtonGroup>
+
+                        <TextBlock Text="Mixed Primary &amp; Outline Variants:" Style="{StaticResource Vellum.Style.TextBlock.Caption}" Margin="0,0,0,3" />
+                        <controls:VellumButtonGroup Margin="0,0,0,8">
+                            <Button Content="Previous" Style="{StaticResource Vellum.Style.Button.Outline}" />
+                            <Button Content="1" Style="{StaticResource Vellum.Style.Button.Primary}" />
+                            <Button Content="2" Style="{StaticResource Vellum.Style.Button.Outline}" />
+                            <Button Content="3" Style="{StaticResource Vellum.Style.Button.Outline}" />
+                            <Button Content="Next" Style="{StaticResource Vellum.Style.Button.Outline}" />
+                        </controls:VellumButtonGroup>
+
+                        <TextBlock Text="Sizing Variants (Small, Default, Large):" Style="{StaticResource Vellum.Style.TextBlock.Caption}" Margin="0,0,0,3" />
+                        <WrapPanel>
+                            <controls:VellumButtonGroup Size="Small" Margin="0,0,8,6">
+                                <Button Content="Small 1" Style="{StaticResource Vellum.Style.Button.Surface}" />
+                                <Button Content="Small 2" Style="{StaticResource Vellum.Style.Button.Surface}" />
+                            </controls:VellumButtonGroup>
+                            <controls:VellumButtonGroup Size="Default" Margin="0,0,8,6">
+                                <Button Content="Default 1" Style="{StaticResource Vellum.Style.Button.Surface}" />
+                                <Button Content="Default 2" Style="{StaticResource Vellum.Style.Button.Surface}" />
+                            </controls:VellumButtonGroup>
+                            <controls:VellumButtonGroup Size="Large" Margin="0,0,0,6">
+                                <Button Content="Large 1" Style="{StaticResource Vellum.Style.Button.Surface}" />
+                                <Button Content="Large 2" Style="{StaticResource Vellum.Style.Button.Surface}" />
+                            </controls:VellumButtonGroup>
+                        </WrapPanel>
+                    </StackPanel>
+                </controls:VellumCard>
+
+                <!-- Vertical Groups & Toggle / Radio Buttons -->
+                <controls:VellumCard Grid.Column="1" Header="VERTICAL, TOGGLE &amp; RADIO GROUPS" Subtitle="Vertical stacks and selectable states" Margin="4,0,0,0">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+
+                        <!-- Vertical Button Group -->
+                        <StackPanel Grid.Column="0" Margin="0,0,16,0">
+                            <TextBlock Text="Vertical Group:" Style="{StaticResource Vellum.Style.TextBlock.Caption}" Margin="0,0,0,3" />
+                            <controls:VellumButtonGroup Orientation="Vertical">
+                                <Button Content="Top Action" Style="{StaticResource Vellum.Style.Button.Surface}" />
+                                <Button Content="Center Action" Style="{StaticResource Vellum.Style.Button.Surface}" />
+                                <Button Content="Bottom Action" Style="{StaticResource Vellum.Style.Button.Surface}" />
+                            </controls:VellumButtonGroup>
+                        </StackPanel>
+
+                        <!-- Toggle & Radio Groups -->
+                        <StackPanel Grid.Column="1">
+                            <!-- Toggle Button Group (Checkboxes) -->
+                            <TextBlock Text="Toggle Group (Multi-select / Checkbox):" Style="{StaticResource Vellum.Style.TextBlock.Caption}" Margin="0,0,0,3" />
+                            <controls:VellumButtonGroup Margin="0,0,0,8">
+                                <ToggleButton Content="Bold" IsChecked="True" Style="{StaticResource Vellum.Style.ToggleButton.Button}" />
+                                <ToggleButton Content="Italic" IsChecked="False" Style="{StaticResource Vellum.Style.ToggleButton.Button}" />
+                                <ToggleButton Content="Underline" IsChecked="True" Style="{StaticResource Vellum.Style.ToggleButton.Button}" />
+                            </controls:VellumButtonGroup>
+
+                            <!-- Radio Button Group (Single-select) -->
+                            <TextBlock Text="Radio Group (Single-select):" Style="{StaticResource Vellum.Style.TextBlock.Caption}" Margin="0,0,0,3" />
+                            <controls:VellumButtonGroup Margin="0,0,0,4">
+                                <RadioButton GroupName="DateRangeView" Content="Day" IsChecked="False" Style="{StaticResource Vellum.Style.RadioButton.Button}" />
+                                <RadioButton GroupName="DateRangeView" Content="Week" IsChecked="True" Style="{StaticResource Vellum.Style.RadioButton.Button}" />
+                                <RadioButton GroupName="DateRangeView" Content="Month" IsChecked="False" Style="{StaticResource Vellum.Style.RadioButton.Button}" />
+                                <RadioButton GroupName="DateRangeView" Content="Year" IsChecked="False" Style="{StaticResource Vellum.Style.RadioButton.Button}" />
+                            </controls:VellumButtonGroup>
+                        </StackPanel>
+                    </Grid>
                 </controls:VellumCard>
             </Grid>
         </StackPanel>

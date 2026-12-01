@@ -863,6 +863,20 @@ namespace VellumUi.Tests
                 tabCtrl.UpdateLayout();
                 Assert.Equal(new CornerRadius(2), tabCtrl.CornerRadius);
                 Assert.Equal(new CornerRadius(2), tabPage.CornerRadius);
+
+                // VellumButtonGroup
+                var btnGroup = new VellumButtonGroup();
+                var btn1 = new Button { Content = "Btn 1" };
+                var btn2 = new Button { Content = "Btn 2" };
+                btnGroup.Items.Add(btn1);
+                btnGroup.Items.Add(btn2);
+                btnGroup.Resources.MergedDictionaries.Add(themeDict);
+                btnGroup.Style = (Style)themeDict[typeof(VellumButtonGroup)];
+                btnGroup.ApplyTemplate();
+                btnGroup.Measure(new Size(200, 40));
+                btnGroup.Arrange(new Rect(0, 0, 200, 40));
+                btnGroup.UpdateLayout();
+                Assert.Equal(new CornerRadius(2), btnGroup.CornerRadius);
             });
         }
 
@@ -1203,6 +1217,266 @@ namespace VellumUi.Tests
                 }
                 CollectCards(view);
                 Assert.NotEmpty(cards);
+            });
+        }
+
+        [Fact]
+        public void Test_VellumButtonGroup_Defaults_And_CustomProperties()
+        {
+            RunInSta(() =>
+            {
+                var group = new VellumButtonGroup();
+                Assert.Equal(Orientation.Horizontal, group.Orientation);
+                Assert.Equal(new CornerRadius(2), group.CornerRadius);
+                Assert.Equal(VellumButtonGroupSize.Default, group.Size);
+
+                group.Orientation = Orientation.Vertical;
+                group.CornerRadius = new CornerRadius(4);
+                group.Size = VellumButtonGroupSize.Large;
+
+                Assert.Equal(Orientation.Vertical, group.Orientation);
+                Assert.Equal(new CornerRadius(4), group.CornerRadius);
+                Assert.Equal(VellumButtonGroupSize.Large, group.Size);
+
+                var dummyButton = new Button();
+                VellumButtonGroup.SetCornerRadius(dummyButton, new CornerRadius(3));
+                VellumButtonGroup.SetPosition(dummyButton, VellumButtonGroupPosition.First);
+                VellumButtonGroup.SetSize(dummyButton, VellumButtonGroupSize.Small);
+
+                Assert.Equal(new CornerRadius(3), VellumButtonGroup.GetCornerRadius(dummyButton));
+                Assert.Equal(VellumButtonGroupPosition.First, VellumButtonGroup.GetPosition(dummyButton));
+                Assert.Equal(VellumButtonGroupSize.Small, VellumButtonGroup.GetSize(dummyButton));
+            });
+        }
+
+        [Fact]
+        public void Test_VellumButtonGroup_Horizontal_PositionAndCornerRadiusAndMargins()
+        {
+            RunInSta(() =>
+            {
+                var themeDict = new ResourceDictionary
+                {
+                    Source = new Uri("pack://application:,,,/VellumUI;component/Themes/VellumTheme.xaml", UriKind.Absolute)
+                };
+
+                var group = new VellumButtonGroup
+                {
+                    Orientation = Orientation.Horizontal,
+                    CornerRadius = new CornerRadius(4)
+                };
+                group.Resources.MergedDictionaries.Add(themeDict);
+                group.Style = (Style)themeDict[typeof(VellumButtonGroup)];
+
+                var btn1 = new Button { Content = "First" };
+                var btn2 = new Button { Content = "Middle" };
+                var btn3 = new Button { Content = "Last" };
+
+                group.Items.Add(btn1);
+                group.Items.Add(btn2);
+                group.Items.Add(btn3);
+
+                group.ApplyTemplate();
+                group.Measure(new Size(500, 100));
+                group.Arrange(new Rect(0, 0, 500, 100));
+                group.UpdateLayout();
+
+                // Button 1 (First)
+                Assert.Equal(VellumButtonGroupPosition.First, VellumButtonGroup.GetPosition(btn1));
+                Assert.Equal(new CornerRadius(4, 0, 0, 4), VellumButtonGroup.GetCornerRadius(btn1));
+                Assert.Equal(new Thickness(0), btn1.Margin);
+
+                // Button 2 (Middle)
+                Assert.Equal(VellumButtonGroupPosition.Middle, VellumButtonGroup.GetPosition(btn2));
+                Assert.Equal(new CornerRadius(0), VellumButtonGroup.GetCornerRadius(btn2));
+                Assert.Equal(new Thickness(-1, 0, 0, 0), btn2.Margin);
+
+                // Button 3 (Last)
+                Assert.Equal(VellumButtonGroupPosition.Last, VellumButtonGroup.GetPosition(btn3));
+                Assert.Equal(new CornerRadius(0, 4, 4, 0), VellumButtonGroup.GetCornerRadius(btn3));
+                Assert.Equal(new Thickness(-1, 0, 0, 0), btn3.Margin);
+            });
+        }
+
+        [Fact]
+        public void Test_VellumButtonGroup_Vertical_PositionAndCornerRadiusAndMargins()
+        {
+            RunInSta(() =>
+            {
+                var themeDict = new ResourceDictionary
+                {
+                    Source = new Uri("pack://application:,,,/VellumUI;component/Themes/VellumTheme.xaml", UriKind.Absolute)
+                };
+
+                var group = new VellumButtonGroup
+                {
+                    Orientation = Orientation.Vertical,
+                    CornerRadius = new CornerRadius(4)
+                };
+                group.Resources.MergedDictionaries.Add(themeDict);
+                group.Style = (Style)themeDict[typeof(VellumButtonGroup)];
+
+                var btn1 = new Button { Content = "Top" };
+                var btn2 = new Button { Content = "Center" };
+                var btn3 = new Button { Content = "Bottom" };
+
+                group.Items.Add(btn1);
+                group.Items.Add(btn2);
+                group.Items.Add(btn3);
+
+                group.ApplyTemplate();
+                group.Measure(new Size(200, 300));
+                group.Arrange(new Rect(0, 0, 200, 300));
+                group.UpdateLayout();
+
+                // Button 1 (First/Top)
+                Assert.Equal(VellumButtonGroupPosition.First, VellumButtonGroup.GetPosition(btn1));
+                Assert.Equal(new CornerRadius(4, 4, 0, 0), VellumButtonGroup.GetCornerRadius(btn1));
+                Assert.Equal(new Thickness(0), btn1.Margin);
+
+                // Button 2 (Middle/Center)
+                Assert.Equal(VellumButtonGroupPosition.Middle, VellumButtonGroup.GetPosition(btn2));
+                Assert.Equal(new CornerRadius(0), VellumButtonGroup.GetCornerRadius(btn2));
+                Assert.Equal(new Thickness(0, -1, 0, 0), btn2.Margin);
+
+                // Button 3 (Last/Bottom)
+                Assert.Equal(VellumButtonGroupPosition.Last, VellumButtonGroup.GetPosition(btn3));
+                Assert.Equal(new CornerRadius(0, 0, 4, 4), VellumButtonGroup.GetCornerRadius(btn3));
+                Assert.Equal(new Thickness(0, -1, 0, 0), btn3.Margin);
+            });
+        }
+
+        [Fact]
+        public void Test_VellumButtonGroup_Single_Item()
+        {
+            RunInSta(() =>
+            {
+                var themeDict = new ResourceDictionary
+                {
+                    Source = new Uri("pack://application:,,,/VellumUI;component/Themes/VellumTheme.xaml", UriKind.Absolute)
+                };
+
+                var group = new VellumButtonGroup
+                {
+                    CornerRadius = new CornerRadius(3)
+                };
+                group.Resources.MergedDictionaries.Add(themeDict);
+                group.Style = (Style)themeDict[typeof(VellumButtonGroup)];
+
+                var btn = new Button { Content = "Solo" };
+                group.Items.Add(btn);
+
+                group.ApplyTemplate();
+                group.Measure(new Size(200, 50));
+                group.Arrange(new Rect(0, 0, 200, 50));
+                group.UpdateLayout();
+
+                Assert.Equal(VellumButtonGroupPosition.Single, VellumButtonGroup.GetPosition(btn));
+                Assert.Equal(new CornerRadius(3, 3, 3, 3), VellumButtonGroup.GetCornerRadius(btn));
+                Assert.Equal(new Thickness(0), btn.Margin);
+            });
+        }
+
+        [Fact]
+        public void Test_VellumButtonGroup_Sizing_Variants()
+        {
+            RunInSta(() =>
+            {
+                var themeDict = new ResourceDictionary
+                {
+                    Source = new Uri("pack://application:,,,/VellumUI;component/Themes/VellumTheme.xaml", UriKind.Absolute)
+                };
+
+                // Small
+                var groupSmall = new VellumButtonGroup { Size = VellumButtonGroupSize.Small };
+                groupSmall.Resources.MergedDictionaries.Add(themeDict);
+                groupSmall.Style = (Style)themeDict[typeof(VellumButtonGroup)];
+                var btnSmall = new Button { Content = "Small" };
+                groupSmall.Items.Add(btnSmall);
+                groupSmall.ApplyTemplate();
+                groupSmall.Measure(new Size(200, 50));
+                groupSmall.Arrange(new Rect(0, 0, 200, 50));
+                groupSmall.UpdateLayout();
+                Assert.Equal(24.0, btnSmall.Height);
+
+                // Large
+                var groupLarge = new VellumButtonGroup { Size = VellumButtonGroupSize.Large };
+                groupLarge.Resources.MergedDictionaries.Add(themeDict);
+                groupLarge.Style = (Style)themeDict[typeof(VellumButtonGroup)];
+                var btnLarge = new Button { Content = "Large" };
+                groupLarge.Items.Add(btnLarge);
+                groupLarge.ApplyTemplate();
+                groupLarge.Measure(new Size(200, 50));
+                groupLarge.Arrange(new Rect(0, 0, 200, 50));
+                groupLarge.UpdateLayout();
+                Assert.Equal(36.0, btnLarge.Height);
+            });
+        }
+
+        [Fact]
+        public void Test_VellumButtonGroup_ToggleAndRadioButtonStyles()
+        {
+            RunInSta(() =>
+            {
+                var themeDict = new ResourceDictionary
+                {
+                    Source = new Uri("pack://application:,,,/VellumUI;component/Themes/VellumTheme.xaml", UriKind.Absolute)
+                };
+
+                var group = new VellumButtonGroup();
+                group.Resources.MergedDictionaries.Add(themeDict);
+                group.Style = (Style)themeDict[typeof(VellumButtonGroup)];
+
+                var toggle = new ToggleButton
+                {
+                    Content = "Bold",
+                    IsChecked = true,
+                    Style = (Style)themeDict["Vellum.Style.ToggleButton.Button"]
+                };
+                var radio = new RadioButton
+                {
+                    Content = "Option 1",
+                    IsChecked = false,
+                    Style = (Style)themeDict["Vellum.Style.RadioButton.Button"]
+                };
+
+                group.Items.Add(toggle);
+                group.Items.Add(radio);
+
+                group.ApplyTemplate();
+                group.Measure(new Size(300, 50));
+                group.Arrange(new Rect(0, 0, 300, 50));
+                group.UpdateLayout();
+
+                Assert.Equal(VellumButtonGroupPosition.First, VellumButtonGroup.GetPosition(toggle));
+                Assert.Equal(VellumButtonGroupPosition.Last, VellumButtonGroup.GetPosition(radio));
+                Assert.True(toggle.IsChecked);
+                Assert.False(radio.IsChecked);
+            });
+        }
+
+        [Fact]
+        public void Test_VellumButtonGroup_ItemsSource_Support()
+        {
+            RunInSta(() =>
+            {
+                var themeDict = new ResourceDictionary
+                {
+                    Source = new Uri("pack://application:,,,/VellumUI;component/Themes/VellumTheme.xaml", UriKind.Absolute)
+                };
+
+                var group = new VellumButtonGroup
+                {
+                    ItemsSource = new[] { "Action 1", "Action 2", "Action 3" }
+                };
+                group.Resources.MergedDictionaries.Add(themeDict);
+                group.Style = (Style)themeDict[typeof(VellumButtonGroup)];
+
+                group.ApplyTemplate();
+                group.Measure(new Size(400, 50));
+                group.Arrange(new Rect(0, 0, 400, 50));
+                group.UpdateLayout();
+
+                Assert.Equal(3, group.Items.Count);
             });
         }
 

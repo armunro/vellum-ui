@@ -35,7 +35,7 @@
                             Background="{TemplateBinding Background}"
                             BorderBrush="{TemplateBinding BorderBrush}"
                             BorderThickness="{TemplateBinding BorderThickness}"
-                            CornerRadius="{StaticResource Vellum.CornerRadius.Default}"
+                            CornerRadius="{Binding Path=(controls:VellumButtonGroup.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}"
                             Padding="{TemplateBinding Padding}"
                             SnapsToDevicePixels="True">
                         <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
@@ -85,7 +85,7 @@
                             Background="{TemplateBinding Background}"
                             BorderBrush="{TemplateBinding BorderBrush}"
                             BorderThickness="{TemplateBinding BorderThickness}"
-                            CornerRadius="{StaticResource Vellum.CornerRadius.Default}"
+                            CornerRadius="{Binding Path=(controls:VellumButtonGroup.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}"
                             Padding="{TemplateBinding Padding}"
                             SnapsToDevicePixels="True">
                         <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
@@ -134,7 +134,7 @@
                             Background="{TemplateBinding Background}"
                             BorderBrush="{TemplateBinding BorderBrush}"
                             BorderThickness="{TemplateBinding BorderThickness}"
-                            CornerRadius="{StaticResource Vellum.CornerRadius.Default}"
+                            CornerRadius="{Binding Path=(controls:VellumButtonGroup.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}"
                             Padding="{TemplateBinding Padding}"
                             SnapsToDevicePixels="True">
                         <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
@@ -184,7 +184,7 @@
                             Background="{TemplateBinding Background}"
                             BorderBrush="{TemplateBinding BorderBrush}"
                             BorderThickness="{TemplateBinding BorderThickness}"
-                            CornerRadius="{StaticResource Vellum.CornerRadius.Default}"
+                            CornerRadius="{Binding Path=(controls:VellumButtonGroup.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}"
                             Padding="{TemplateBinding Padding}"
                             SnapsToDevicePixels="True">
                         <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
@@ -233,7 +233,7 @@
                             Background="{TemplateBinding Background}"
                             BorderBrush="{TemplateBinding BorderBrush}"
                             BorderThickness="{TemplateBinding BorderThickness}"
-                            CornerRadius="{StaticResource Vellum.CornerRadius.Default}"
+                            CornerRadius="{Binding Path=(controls:VellumButtonGroup.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}"
                             Padding="{TemplateBinding Padding}"
                             SnapsToDevicePixels="True">
                         <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
@@ -281,7 +281,7 @@
                             Background="{TemplateBinding Background}"
                             BorderBrush="{TemplateBinding BorderBrush}"
                             BorderThickness="{TemplateBinding BorderThickness}"
-                            CornerRadius="{StaticResource Vellum.CornerRadius.Default}"
+                            CornerRadius="{Binding Path=(controls:VellumButtonGroup.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}"
                             Padding="{TemplateBinding Padding}"
                             SnapsToDevicePixels="True">
                         <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
@@ -325,7 +325,7 @@
                             Background="{TemplateBinding Background}"
                             BorderBrush="{TemplateBinding BorderBrush}"
                             BorderThickness="{TemplateBinding BorderThickness}"
-                            CornerRadius="{StaticResource Vellum.CornerRadius.Default}"
+                            CornerRadius="{Binding Path=(controls:VellumButtonGroup.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}"
                             Padding="{TemplateBinding Padding}"
                             SnapsToDevicePixels="True">
                         <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
@@ -367,7 +367,7 @@
                             Background="{TemplateBinding Background}"
                             BorderBrush="{TemplateBinding BorderBrush}"
                             BorderThickness="{TemplateBinding BorderThickness}"
-                            CornerRadius="{StaticResource Vellum.CornerRadius.Default}"
+                            CornerRadius="{Binding Path=(controls:VellumButtonGroup.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}"
                             Padding="{TemplateBinding Padding}"
                             SnapsToDevicePixels="True">
                         <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"

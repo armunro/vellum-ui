@@ -6,6 +6,7 @@
         <ResourceDictionary Source="pack://application:,,,/VellumUI;component/Themes/Typography.xaml" />
         <ResourceDictionary Source="pack://application:,,,/VellumUI;component/Themes/Icons.xaml" />
         <ResourceDictionary Source="pack://application:,,,/VellumUI;component/Themes/Styles/Button.xaml" />
+        <ResourceDictionary Source="pack://application:,,,/VellumUI;component/Themes/Styles/ButtonGroup.xaml" />
         <ResourceDictionary Source="pack://application:,,,/VellumUI;component/Themes/Styles/TextBox.xaml" />
         <ResourceDictionary Source="pack://application:,,,/VellumUI;component/Themes/Styles/CheckBox.xaml" />
         <ResourceDictionary Source="pack://application:,,,/VellumUI;component/Themes/Styles/ToggleSwitch.xaml" />
