@@ -1525,6 +1525,148 @@ namespace VellumUi.Tests
             });
         }
 
+        [Fact]
+        public void Test_VellumButtonGroup_With_TextBoxes_Horizontal_PositionCornerRadiusAndMargins()
+        {
+            RunInSta(() =>
+            {
+                var themeDict = new ResourceDictionary
+                {
+                    Source = new Uri("pack://application:,,,/VellumUI;component/Themes/VellumTheme.xaml", UriKind.Absolute)
+                };
+
+                var group = new VellumButtonGroup
+                {
+                    Orientation = Orientation.Horizontal,
+                    CornerRadius = new CornerRadius(4)
+                };
+                group.Resources.MergedDictionaries.Add(themeDict);
+                group.Style = (Style)themeDict[typeof(VellumButtonGroup)];
+
+                var btnPrepend = new Button { Content = "-" };
+                btnPrepend.Style = (Style)themeDict[typeof(Button)];
+                var txtInput = new TextBox { Text = "100", Width = 80 };
+                txtInput.Style = (Style)themeDict[typeof(TextBox)];
+                var btnAppend = new Button { Content = "+" };
+                btnAppend.Style = (Style)themeDict[typeof(Button)];
+
+                group.Items.Add(btnPrepend);
+                group.Items.Add(txtInput);
+                group.Items.Add(btnAppend);
+
+                group.ApplyTemplate();
+                group.Measure(new Size(500, 100));
+                group.Arrange(new Rect(0, 0, 500, 100));
+                group.UpdateLayout();
+
+                // Button Prepend (First)
+                Assert.Equal(VellumButtonGroupPosition.First, VellumButtonGroup.GetPosition(btnPrepend));
+                Assert.Equal(new CornerRadius(4, 0, 0, 4), VellumButtonGroup.GetCornerRadius(btnPrepend));
+                Assert.Equal(new Thickness(0), btnPrepend.Margin);
+
+                // TextBox (Middle)
+                Assert.Equal(VellumButtonGroupPosition.Middle, VellumButtonGroup.GetPosition(txtInput));
+                Assert.Equal(new CornerRadius(0), VellumButtonGroup.GetCornerRadius(txtInput));
+                Assert.Equal(new Thickness(-1, 0, 0, 0), txtInput.Margin);
+
+                // Button Append (Last)
+                Assert.Equal(VellumButtonGroupPosition.Last, VellumButtonGroup.GetPosition(btnAppend));
+                Assert.Equal(new CornerRadius(0, 4, 4, 0), VellumButtonGroup.GetCornerRadius(btnAppend));
+                Assert.Equal(new Thickness(-1, 0, 0, 0), btnAppend.Margin);
+
+                // Check internal Border CornerRadius of TextBox template
+                txtInput.ApplyTemplate();
+                var border = FindVisualChild<Border>(txtInput);
+                Assert.NotNull(border);
+                Assert.Equal(new CornerRadius(0), border.CornerRadius);
+            });
+        }
+
+        [Fact]
+        public void Test_VellumButtonGroup_With_TextBoxes_SizingVariants()
+        {
+            RunInSta(() =>
+            {
+                var themeDict = new ResourceDictionary
+                {
+                    Source = new Uri("pack://application:,,,/VellumUI;component/Themes/VellumTheme.xaml", UriKind.Absolute)
+                };
+
+                // Small
+                var groupSmall = new VellumButtonGroup { Size = VellumButtonGroupSize.Small };
+                groupSmall.Resources.MergedDictionaries.Add(themeDict);
+                groupSmall.Style = (Style)themeDict[typeof(VellumButtonGroup)];
+                var txtSmall = new TextBox { Text = "Small" };
+                txtSmall.Style = (Style)themeDict[typeof(TextBox)];
+                groupSmall.Items.Add(txtSmall);
+                groupSmall.ApplyTemplate();
+                groupSmall.Measure(new Size(200, 50));
+                groupSmall.Arrange(new Rect(0, 0, 200, 50));
+                groupSmall.UpdateLayout();
+
+                Assert.Equal(24.0, txtSmall.Height);
+                Assert.Equal(new Thickness(5, 1, 5, 1), txtSmall.Padding);
+
+                // Large
+                var groupLarge = new VellumButtonGroup { Size = VellumButtonGroupSize.Large };
+                groupLarge.Resources.MergedDictionaries.Add(themeDict);
+                groupLarge.Style = (Style)themeDict[typeof(VellumButtonGroup)];
+                var txtLarge = new TextBox { Text = "Large" };
+                txtLarge.Style = (Style)themeDict[typeof(TextBox)];
+                groupLarge.Items.Add(txtLarge);
+                groupLarge.ApplyTemplate();
+                groupLarge.Measure(new Size(200, 50));
+                groupLarge.Arrange(new Rect(0, 0, 200, 50));
+                groupLarge.UpdateLayout();
+
+                Assert.Equal(36.0, txtLarge.Height);
+                Assert.Equal(new Thickness(8, 5, 8, 5), txtLarge.Padding);
+            });
+        }
+
+        [Fact]
+        public void Test_VellumButtonGroup_With_SearchBox_And_PasswordBox()
+        {
+            RunInSta(() =>
+            {
+                var themeDict = new ResourceDictionary
+                {
+                    Source = new Uri("pack://application:,,,/VellumUI;component/Themes/VellumTheme.xaml", UriKind.Absolute)
+                };
+
+                var group = new VellumButtonGroup
+                {
+                    CornerRadius = new CornerRadius(3)
+                };
+                group.Resources.MergedDictionaries.Add(themeDict);
+                group.Style = (Style)themeDict[typeof(VellumButtonGroup)];
+
+                var searchBox = new VellumSearchBox { Placeholder = "Search..." };
+                searchBox.Style = (Style)themeDict[typeof(VellumSearchBox)];
+                var btn = new Button { Content = "Go" };
+                btn.Style = (Style)themeDict[typeof(Button)];
+
+                group.Items.Add(searchBox);
+                group.Items.Add(btn);
+
+                group.ApplyTemplate();
+                group.Measure(new Size(400, 50));
+                group.Arrange(new Rect(0, 0, 400, 50));
+                group.UpdateLayout();
+
+                Assert.Equal(VellumButtonGroupPosition.First, VellumButtonGroup.GetPosition(searchBox));
+                Assert.Equal(new CornerRadius(3, 0, 0, 3), VellumButtonGroup.GetCornerRadius(searchBox));
+
+                searchBox.ApplyTemplate();
+                var searchBorder = FindVisualChild<Border>(searchBox);
+                Assert.NotNull(searchBorder);
+                Assert.Equal(new CornerRadius(3, 0, 0, 3), searchBorder.CornerRadius);
+
+                Assert.Equal(VellumButtonGroupPosition.Last, VellumButtonGroup.GetPosition(btn));
+                Assert.Equal(new CornerRadius(0, 3, 3, 0), VellumButtonGroup.GetCornerRadius(btn));
+            });
+        }
+
         private class RelayCommandTest : System.Windows.Input.ICommand
         {
             private readonly Action<object?> _execute;

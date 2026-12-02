@@ -247,15 +247,22 @@ namespace VellumUI.Controls
 
         private static void ApplySize(FrameworkElement fe, VellumButtonGroupSize size)
         {
+            bool isTextInput = fe is TextBoxBase || fe is PasswordBox;
+
             if (size == VellumButtonGroupSize.Small)
             {
                 if (double.IsNaN(fe.Height) || fe.Height == 28.0 || fe.Height == 36.0)
                 {
                     fe.Height = 24.0;
                 }
-                if (fe is Control ctrl && (ctrl.ReadLocalValue(Control.PaddingProperty) == DependencyProperty.UnsetValue || ctrl.Padding == new Thickness(8, 3, 8, 3) || ctrl.Padding == new Thickness(12, 4, 12, 4)))
+                if (fe is Control ctrl && (ctrl.ReadLocalValue(Control.PaddingProperty) == DependencyProperty.UnsetValue ||
+                                           ctrl.Padding == new Thickness(8, 3, 8, 3) ||
+                                           ctrl.Padding == new Thickness(6, 3, 6, 3) ||
+                                           ctrl.Padding == new Thickness(4, 3, 4, 3) ||
+                                           ctrl.Padding == new Thickness(12, 4, 12, 4) ||
+                                           ctrl.Padding == new Thickness(8, 5, 8, 5)))
                 {
-                    ctrl.Padding = new Thickness(6, 2, 6, 2);
+                    ctrl.Padding = isTextInput ? new Thickness(5, 1, 5, 1) : new Thickness(6, 2, 6, 2);
                 }
             }
             else if (size == VellumButtonGroupSize.Large)
@@ -264,9 +271,14 @@ namespace VellumUI.Controls
                 {
                     fe.Height = 36.0;
                 }
-                if (fe is Control ctrl && (ctrl.ReadLocalValue(Control.PaddingProperty) == DependencyProperty.UnsetValue || ctrl.Padding == new Thickness(8, 3, 8, 3) || ctrl.Padding == new Thickness(6, 2, 6, 2)))
+                if (fe is Control ctrl && (ctrl.ReadLocalValue(Control.PaddingProperty) == DependencyProperty.UnsetValue ||
+                                           ctrl.Padding == new Thickness(8, 3, 8, 3) ||
+                                           ctrl.Padding == new Thickness(6, 3, 6, 3) ||
+                                           ctrl.Padding == new Thickness(4, 3, 4, 3) ||
+                                           ctrl.Padding == new Thickness(6, 2, 6, 2) ||
+                                           ctrl.Padding == new Thickness(5, 1, 5, 1)))
                 {
-                    ctrl.Padding = new Thickness(12, 4, 12, 4);
+                    ctrl.Padding = isTextInput ? new Thickness(8, 5, 8, 5) : new Thickness(12, 4, 12, 4);
                 }
             }
             else
@@ -274,6 +286,13 @@ namespace VellumUI.Controls
                 if (fe.Height == 24.0 || fe.Height == 36.0)
                 {
                     fe.Height = 28.0;
+                }
+                if (fe is Control ctrl && (ctrl.Padding == new Thickness(6, 2, 6, 2) ||
+                                           ctrl.Padding == new Thickness(5, 1, 5, 1) ||
+                                           ctrl.Padding == new Thickness(12, 4, 12, 4) ||
+                                           ctrl.Padding == new Thickness(8, 5, 8, 5)))
+                {
+                    ctrl.Padding = isTextInput ? new Thickness(6, 3, 6, 3) : new Thickness(8, 3, 8, 3);
                 }
             }
         }
@@ -296,6 +315,9 @@ namespace VellumUI.Controls
             fe.MouseLeave += OnChildStateChanged;
             fe.GotKeyboardFocus += OnChildStateChanged;
             fe.LostKeyboardFocus += OnChildStateChanged;
+            fe.GotFocus += OnChildStateChanged;
+            fe.LostFocus += OnChildStateChanged;
+            fe.IsKeyboardFocusWithinChanged += OnChildFocusWithinChanged;
             if (fe is ToggleButton tb)
             {
                 tb.Checked += OnChildStateChanged;
@@ -309,6 +331,9 @@ namespace VellumUI.Controls
             fe.MouseLeave -= OnChildStateChanged;
             fe.GotKeyboardFocus -= OnChildStateChanged;
             fe.LostKeyboardFocus -= OnChildStateChanged;
+            fe.GotFocus -= OnChildStateChanged;
+            fe.LostFocus -= OnChildStateChanged;
+            fe.IsKeyboardFocusWithinChanged -= OnChildFocusWithinChanged;
             if (fe is ToggleButton tb)
             {
                 tb.Checked -= OnChildStateChanged;
@@ -316,13 +341,26 @@ namespace VellumUI.Controls
             }
         }
 
+        private void OnChildFocusWithinChanged(object sender, DependencyPropertyChangedEventArgs e)
+        {
+            if (sender is FrameworkElement fe)
+            {
+                UpdateChildZIndex(fe);
+            }
+        }
+
         private void OnChildStateChanged(object sender, RoutedEventArgs e)
         {
             if (sender is FrameworkElement fe)
             {
-                bool isElevated = fe.IsMouseOver || fe.IsKeyboardFocusWithin || (fe is ToggleButton tb && tb.IsChecked == true);
-                SetZIndex(fe, isElevated ? 2 : 0);
+                UpdateChildZIndex(fe);
             }
+        }
+
+        private void UpdateChildZIndex(FrameworkElement fe)
+        {
+            bool isElevated = fe.IsMouseOver || fe.IsKeyboardFocusWithin || fe.IsFocused || (fe is ToggleButton tb && tb.IsChecked == true);
+            SetZIndex(fe, isElevated ? 2 : 0);
         }
     }
 }

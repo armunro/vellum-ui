@@ -1,4 +1,4 @@
-﻿# Vellum UI — High-Density Dark Slate WPF UI Framework
+﻿# Vellum UI
 
 Vellum UI (VellumUI) is a modern, high-density WPF UI framework designed for technical applications, developer tools, telemetry dashboards, and data-intensive interfaces.
 
@@ -107,6 +107,22 @@ Or reference `VellumUI.csproj` directly in your project.
 | **Toggles & Selection** | `CheckBox`, `RadioButton`, `VellumToggleSwitch`, `VellumSegmentedControl`, `Slider` |
 | **Data & Tables** | `DataGrid`, `DataGridColumnHeader`, `DataGridCell`, `DataGridRow`, `ListView`, `ListBox`, `TreeView`, `VellumProgressBar` |
 | **Indicators & Badges** | `VellumBadge` (Primary, Secondary, Success, Warning, Danger, Info, Muted, Outline), `VellumTag`, `VellumStatusIndicator`, `ToolTip`, `ContextMenu`, `Expander` |
+
+---
+
+## AI Agents & Assistant Guidelines
+
+To make building and designing interfaces with Vellum UI fast and token-efficient when using AI coding assistants, pre-configured guideline templates are available in the [`samples/agents/`](samples/agents/) folder.
+
+Copy the appropriate file to your consuming application repository:
+
+| AI Assistant / Tool | Template File | Target Location in Your App |
+| :--- | :--- | :--- |
+| **JetBrains Junie** | [`samples/agents/junie/guidelines.md`](samples/agents/junie/guidelines.md) | `.junie/guidelines.md` |
+| **GitHub Copilot** | [`samples/agents/copilot/copilot-instructions.md`](samples/agents/copilot/copilot-instructions.md) | `.github/copilot-instructions.md` |
+| **Cursor** | [`samples/agents/cursor/.cursorrules`](samples/agents/cursor/.cursorrules) or [`samples/agents/cursor/vellum-ui.mdc`](samples/agents/cursor/vellum-ui.mdc) | `.cursorrules` or `.cursor/rules/vellum-ui.mdc` |
+| **Claude Code** | [`samples/agents/claude/CLAUDE.md`](samples/agents/claude/CLAUDE.md) | `CLAUDE.md` (root directory) |
+| **Generic / Aider / Codex** | [`samples/agents/generic/AGENTS.md`](samples/agents/generic/AGENTS.md) | `AGENTS.md` (root directory) |
 
 ---
 

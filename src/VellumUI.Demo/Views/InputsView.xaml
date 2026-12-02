@@ -200,6 +200,56 @@
                     </StackPanel>
                 </controls:VellumCard>
             </Grid>
+
+            <!-- Row 4: Input Groups (TextBox in ButtonGroup) -->
+            <Grid Margin="0,8,0,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <!-- Input Groups with Action Buttons -->
+                <controls:VellumCard Grid.Column="0" Header="INPUT GROUPS &amp; STEPPERS" Subtitle="Seamless textbox and button combinations" Margin="0,0,4,0">
+                    <StackPanel>
+                        <!-- Prepend / Append URL Input -->
+                        <TextBlock Text="Prepend / Append URL Input:" Style="{StaticResource Vellum.Style.TextBlock.Caption}" Margin="0,0,0,2" />
+                        <controls:VellumButtonGroup Margin="0,0,0,8">
+                            <TextBox Text="https://github.com/ARmunro/vellum-ui" Width="200" />
+                            <Button Content="Clone" Style="{StaticResource Vellum.Style.Button.Primary}" />
+                        </controls:VellumButtonGroup>
+
+                        <!-- Numeric Stepper -->
+                        <TextBlock Text="Numeric Stepper Input Group:" Style="{StaticResource Vellum.Style.TextBlock.Caption}" Margin="0,0,0,2" />
+                        <controls:VellumButtonGroup Margin="0,0,0,4">
+                            <Button Content="-" Style="{StaticResource Vellum.Style.Button.Surface}" Width="28" />
+                            <TextBox Text="100" TextAlignment="Center" Width="60" />
+                            <Button Content="+" Style="{StaticResource Vellum.Style.Button.Surface}" Width="28" />
+                        </controls:VellumButtonGroup>
+                    </StackPanel>
+                </controls:VellumCard>
+
+                <!-- Sized Input Groups and Search -->
+                <controls:VellumCard Grid.Column="1" Header="SIZED INPUT GROUPS &amp; SEARCH" Subtitle="Small, default, and large composite fields" Margin="4,0,0,0">
+                    <StackPanel>
+                        <!-- Small Input Group -->
+                        <TextBlock Text="Small Search Group (Size=Small):" Style="{StaticResource Vellum.Style.TextBlock.Caption}" Margin="0,0,0,2" />
+                        <controls:VellumButtonGroup Size="Small" Margin="0,0,0,8">
+                            <Button Style="{StaticResource Vellum.Style.Button.Surface}" Padding="6,2">
+                                <Path Data="{StaticResource Vellum.Icon.Geometry.Search}" Width="10" Height="10" Fill="{StaticResource Vellum.Brush.Foreground.Secondary}" Stretch="Uniform" />
+                            </Button>
+                            <TextBox Text="query:term" Width="140" />
+                            <Button Content="Find" Style="{StaticResource Vellum.Style.Button.Outline}" />
+                        </controls:VellumButtonGroup>
+
+                        <!-- Large Input Group with VellumSearchBox -->
+                        <TextBlock Text="Large SearchBox Group (Size=Large):" Style="{StaticResource Vellum.Style.TextBlock.Caption}" Margin="0,0,0,2" />
+                        <controls:VellumButtonGroup Size="Large">
+                            <controls:VellumSearchBox Placeholder="Search components or symbols..." Width="220" />
+                            <Button Content="Search" Style="{StaticResource Vellum.Style.Button.Primary}" />
+                        </controls:VellumButtonGroup>
+                    </StackPanel>
+                </controls:VellumCard>
+            </Grid>
         </StackPanel>
     </ScrollViewer>
 </UserControl>
