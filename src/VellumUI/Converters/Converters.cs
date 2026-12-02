@@ -120,4 +120,45 @@ namespace VellumUI.Converters
             return Colors.Black;
         }
     }
+    public class LogLevelToBrushConverter : IValueConverter
+    {
+        public object Convert(object? value, Type targetType, object? parameter, CultureInfo culture)
+        {
+            if (value is Controls.VellumLogLevel level)
+            {
+                var app = Application.Current;
+                if (app != null)
+                {
+                    string key = level switch
+                    {
+                        Controls.VellumLogLevel.Trace => "Vellum.Brush.Foreground.Muted",
+                        Controls.VellumLogLevel.Debug => "Vellum.Brush.Foreground.Emerald",
+                        Controls.VellumLogLevel.Info => "Vellum.Brush.Foreground.VibrantCyan",
+                        Controls.VellumLogLevel.Warning => "Vellum.Brush.Foreground.Amber",
+                        Controls.VellumLogLevel.Error => "Vellum.Brush.Foreground.Rose",
+                        Controls.VellumLogLevel.Fatal => "Vellum.Brush.Foreground.Purple",
+                        _ => "Vellum.Brush.Foreground.Primary"
+                    };
+                    if (app.TryFindResource(key) is Brush brush) return brush;
+                }
+
+                return level switch
+                {
+                    Controls.VellumLogLevel.Trace => new SolidColorBrush(Color.FromRgb(100, 116, 139)),
+                    Controls.VellumLogLevel.Debug => new SolidColorBrush(Color.FromRgb(74, 222, 128)),
+                    Controls.VellumLogLevel.Info => new SolidColorBrush(Color.FromRgb(56, 189, 248)),
+                    Controls.VellumLogLevel.Warning => new SolidColorBrush(Color.FromRgb(253, 224, 71)),
+                    Controls.VellumLogLevel.Error => new SolidColorBrush(Color.FromRgb(251, 113, 133)),
+                    Controls.VellumLogLevel.Fatal => new SolidColorBrush(Color.FromRgb(192, 132, 252)),
+                    _ => Brushes.White
+                };
+            }
+            return Brushes.White;
+        }
+
+        public object ConvertBack(object? value, Type targetType, object? parameter, CultureInfo culture)
+        {
+            throw new NotSupportedException();
+        }
+    }
 }

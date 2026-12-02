@@ -101,11 +101,12 @@ Or reference `VellumUI.csproj` directly in your project.
 | Category | Elements |
 |---|---|
 | **Window & Layout** | `VellumWindow`, `VellumCard`, `VellumStatCard`, `VellumCallout`, `GroupBox`, `Border` |
-| **Navigation** | `VellumTopMenu`, `VellumTopMenuItem`, `VellumLeftNav`, `VellumNavItem`, `VellumNavSection`, `Menu`, `MenuItem`, `TabControl`, `TabItem` |
-| **Buttons** | `Vellum.Style.Button.Primary`, `Vellum.Style.Button.Secondary`, `Vellum.Style.Button.Surface`, `Vellum.Style.Button.Outline`, `Vellum.Style.Button.Ghost`, `Vellum.Style.Button.Success`, `Vellum.Style.Button.Danger`, `Vellum.Style.Button.Icon` |
-| **Form Inputs** | `TextBox`, `PasswordBox`, `VellumSearchBox`, `VellumDatePicker`, `VellumColorPicker`, `ComboBox`, `ComboBoxItem` |
+| **Navigation & Workspace** | `VellumTopMenu`, `VellumTopMenuItem`, `VellumLeftNav`, `VellumNavItem`, `VellumNavSection`, `VellumCommandPalette`, `Menu`, `MenuItem`, `TabControl`, `TabItem` |
+| **Buttons** | `Vellum.Style.Button.Primary`, `Vellum.Style.Button.Secondary`, `Vellum.Style.Button.Surface`, `Vellum.Style.Button.Outline`, `Vellum.Style.Button.Ghost`, `Vellum.Style.Button.Success`, `Vellum.Style.Button.Danger`, `Vellum.Style.Button.Icon`, `VellumButtonGroup` |
+| **Form Inputs** | `TextBox`, `PasswordBox`, `VellumSearchBox`, `VellumNumericUpDown`, `VellumDatePicker`, `VellumColorPicker`, `ComboBox`, `ComboBoxItem` |
 | **Toggles & Selection** | `CheckBox`, `RadioButton`, `VellumToggleSwitch`, `VellumSegmentedControl`, `Slider` |
-| **Data & Tables** | `DataGrid`, `DataGridColumnHeader`, `DataGridCell`, `DataGridRow`, `ListView`, `ListBox`, `TreeView`, `VellumProgressBar` |
+| **Data & Tables** | `DataGrid`, `DataGridColumnHeader`, `DataGridCell`, `DataGridRow`, `ListView`, `ListBox`, `TreeView`, `VellumProgressBar`, `VellumSparkline` |
+| **Developer & Telemetry** | `VellumLogViewer`, `VellumLogEntry`, `VellumLogLevel` |
 | **Indicators & Badges** | `VellumBadge` (Primary, Secondary, Success, Warning, Danger, Info, Muted, Outline), `VellumTag`, `VellumStatusIndicator`, `ToolTip`, `ContextMenu`, `Expander` |
 
 ---

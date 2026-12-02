@@ -23,10 +23,14 @@ This repository uses **Vellum UI** (`ARmunro.VellumUI`), a high-density dark sla
 | `vellum:VellumStatCard` | KPI / Stat Card | `Header="TOTAL"`, `Value="1,000"`, `SubText="+5%"`, `Trend="Up"`, `Icon="{StaticResource ...}"` |
 | `vellum:VellumCallout` | Alert / Message Banner | `Title="Alert"`, `Message="..."`, `AccentBrush="{StaticResource Vellum.Brush.Warning}"` |
 | `vellum:VellumButtonGroup` | Connected Button Strip | `<vellum:VellumButtonGroup> <Button ... /> <Button ... /> </vellum:VellumButtonGroup>` |
-| `vellum:VellumSearchBox` | High-density search | `SearchText="{Binding SearchQuery}"`, `Placeholder="Search..."` |
+| `vellum:VellumSearchBox` | High-density search | `Text="{Binding SearchQuery}"`, `Placeholder="Search..."` |
+| `vellum:VellumNumericUpDown` | Stepper numeric input | `Value="{Binding Val}"`, `Minimum="0"`, `Maximum="100"`, `Unit="px"` |
 | `vellum:VellumToggleSwitch`| On/Off Switch | `IsChecked="{Binding IsEnabled}"`, `OnText="ON"`, `OffText="OFF"` |
 | `vellum:VellumColorPicker` | Compact color picker | `SelectedColor="{Binding Color}"` |
 | `vellum:VellumDatePicker`  | High-density date picker| `SelectedDate="{Binding Date}"` |
+| `vellum:VellumSparkline`   | Mini vector sparkline | `Values="{Binding Data}"`, `Type="Line\|Area\|Bar"` |
+| `vellum:VellumLogViewer`   | Realtime console/log | `ItemsSource="{Binding Logs}"`, `AutoScroll="True"` |
+| `vellum:VellumCommandPalette`| Modal command launcher | `IsOpen="{Binding IsOpen, Mode=TwoWay}"` |
 | `vellum:VellumBadge` | Status / Label Badge | `Text="Running"`, `BadgeType="Primary\|Secondary\|Success\|Warning\|Danger\|Info\|Muted\|Outline"` |
 | `vellum:VellumStatusIndicator` | Connection/Presence Dot | `Status="Online\|Offline\|Busy\|Away\|Warning"` |
 

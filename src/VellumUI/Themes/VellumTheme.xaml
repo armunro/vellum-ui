@@ -29,5 +29,9 @@
         <ResourceDictionary Source="pack://application:,,,/VellumUI;component/Themes/Styles/Window.xaml" />
         <ResourceDictionary Source="pack://application:,,,/VellumUI;component/Themes/Styles/DatePicker.xaml" />
         <ResourceDictionary Source="pack://application:,,,/VellumUI;component/Themes/Styles/ColorPicker.xaml" />
+        <ResourceDictionary Source="pack://application:,,,/VellumUI;component/Themes/Styles/NumericUpDown.xaml" />
+        <ResourceDictionary Source="pack://application:,,,/VellumUI;component/Themes/Styles/LogViewer.xaml" />
+        <ResourceDictionary Source="pack://application:,,,/VellumUI;component/Themes/Styles/Sparkline.xaml" />
+        <ResourceDictionary Source="pack://application:,,,/VellumUI;component/Themes/Styles/CommandPalette.xaml" />
     </ResourceDictionary.MergedDictionaries>
 </ResourceDictionary>

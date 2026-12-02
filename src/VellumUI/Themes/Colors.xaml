@@ -96,6 +96,8 @@
     <SolidColorBrush x:Key="Vellum.Brush.Background.SurfaceAlt" Color="{StaticResource Vellum.Color.Background.SurfaceAlt}" />
     <SolidColorBrush x:Key="Vellum.Brush.Background.SurfaceHover" Color="{StaticResource Vellum.Color.Background.SurfaceHover}" />
     <SolidColorBrush x:Key="Vellum.Brush.Background.SurfacePressed" Color="{StaticResource Vellum.Color.Background.SurfacePressed}" />
+    <SolidColorBrush x:Key="Vellum.Brush.Background.Elevated" Color="{StaticResource Vellum.Color.Background.SurfaceAlt}" />
+    <SolidColorBrush x:Key="Vellum.Brush.Background.ElevatedHover" Color="{StaticResource Vellum.Color.Background.SurfaceHover}" />
     <SolidColorBrush x:Key="Vellum.Brush.Background.Input" Color="{StaticResource Vellum.Color.Background.Input}" />
     <SolidColorBrush x:Key="Vellum.Brush.Background.InputHover" Color="{StaticResource Vellum.Color.Background.InputHover}" />
     <SolidColorBrush x:Key="Vellum.Brush.Background.InputFocus" Color="{StaticResource Vellum.Color.Background.InputFocus}" />

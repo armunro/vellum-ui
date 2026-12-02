@@ -39,11 +39,15 @@ You are an expert WPF UI developer specializing in high-density, modern technica
 
 ### 3. Inputs & Specialized Controls
 - Button groups: `<vellum:VellumButtonGroup> ... </vellum:VellumButtonGroup>`
-- Search box: `<vellum:VellumSearchBox SearchText="{Binding Query}" Placeholder="Filter..." />`
+- Search box: `<vellum:VellumSearchBox Text="{Binding Query}" Placeholder="Filter..." />`
+- Numeric up/down: `<vellum:VellumNumericUpDown Value="{Binding Val}" Minimum="0" Maximum="100" Unit="ms" />`
 - Toggle switch: `<vellum:VellumToggleSwitch IsChecked="{Binding IsEnabled}" OnText="ON" OffText="OFF" />`
 - Color picker: `<vellum:VellumColorPicker SelectedColor="{Binding Color}" />`
 - Date picker: `<vellum:VellumDatePicker SelectedDate="{Binding Date}" />`
 - Segmented control: `<vellum:VellumSegmentedControl ItemsSource="{Binding Tabs}" SelectedItem="{Binding ActiveTab}" />`
+- Sparkline: `<vellum:VellumSparkline Values="{Binding History}" Type="Line|Area|Bar" />`
+- Log viewer: `<vellum:VellumLogViewer ItemsSource="{Binding Logs}" Height="200" />`
+- Command palette: `<vellum:VellumCommandPalette IsOpen="{Binding IsOpen, Mode=TwoWay}" />`
 - Badges: `<vellum:VellumBadge Text="Status" BadgeType="Primary|Secondary|Success|Warning|Danger|Info|Muted|Outline" />`
 - Status indicator: `<vellum:VellumStatusIndicator Status="Online|Offline|Busy|Away|Warning" />`
 

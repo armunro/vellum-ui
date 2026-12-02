@@ -201,30 +201,27 @@
                 </controls:VellumCard>
             </Grid>
 
-            <!-- Row 4: Input Groups (TextBox in ButtonGroup) -->
+            <!-- Row 4: Numeric Up/Down Steppers -->
             <Grid Margin="0,8,0,0">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*" />
                     <ColumnDefinition Width="*" />
                 </Grid.ColumnDefinitions>
 
-                <!-- Input Groups with Action Buttons -->
-                <controls:VellumCard Grid.Column="0" Header="INPUT GROUPS &amp; STEPPERS" Subtitle="Seamless textbox and button combinations" Margin="0,0,4,0">
+                <!-- Dedicated NumericUpDown Controls -->
+                <controls:VellumCard Grid.Column="0" Header="NUMERIC UP/DOWN STEPPERS" Subtitle="Clamped inputs with units and step buttons" Margin="0,0,4,0">
                     <StackPanel>
-                        <!-- Prepend / Append URL Input -->
-                        <TextBlock Text="Prepend / Append URL Input:" Style="{StaticResource Vellum.Style.TextBlock.Caption}" Margin="0,0,0,2" />
-                        <controls:VellumButtonGroup Margin="0,0,0,8">
-                            <TextBox Text="https://github.com/ARmunro/vellum-ui" Width="200" />
-                            <Button Content="Clone" Style="{StaticResource Vellum.Style.Button.Primary}" />
-                        </controls:VellumButtonGroup>
+                        <!-- Pixel Offset Integer Stepper -->
+                        <TextBlock Text="Pixel Offset (Integer, Step=4):" Style="{StaticResource Vellum.Style.TextBlock.Caption}" Margin="0,0,0,2" />
+                        <controls:VellumNumericUpDown Value="128" Minimum="0" Maximum="1024" SmallChange="4" Unit="px" Margin="0,0,0,8" />
 
-                        <!-- Numeric Stepper -->
-                        <TextBlock Text="Numeric Stepper Input Group:" Style="{StaticResource Vellum.Style.TextBlock.Caption}" Margin="0,0,0,2" />
-                        <controls:VellumButtonGroup Margin="0,0,0,4">
-                            <Button Content="-" Style="{StaticResource Vellum.Style.Button.Surface}" Width="28" />
-                            <TextBox Text="100" TextAlignment="Center" Width="60" />
-                            <Button Content="+" Style="{StaticResource Vellum.Style.Button.Surface}" Width="28" />
-                        </controls:VellumButtonGroup>
+                        <!-- Decimal Latency Stepper -->
+                        <TextBlock Text="Threshold Timeout (Decimal, Step=0.25):" Style="{StaticResource Vellum.Style.TextBlock.Caption}" Margin="0,0,0,2" />
+                        <controls:VellumNumericUpDown Value="12.5" Minimum="0.5" Maximum="60.0" SmallChange="0.25" DecimalPlaces="2" Unit="ms" Margin="0,0,0,8" />
+
+                        <!-- Percentage Clamped -->
+                        <TextBlock Text="Allocation Limit (0 - 100%):" Style="{StaticResource Vellum.Style.TextBlock.Caption}" Margin="0,0,0,2" />
+                        <controls:VellumNumericUpDown Value="75" Minimum="0" Maximum="100" SmallChange="5" Unit="%" />
                     </StackPanel>
                 </controls:VellumCard>
 

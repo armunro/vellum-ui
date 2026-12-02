@@ -66,7 +66,9 @@
                                       Icon="{StaticResource Vellum.Icon.Geometry.Dashboard}"
                                       AccentBrush="{StaticResource Vellum.Brush.Primary}"
                                       ShowTopAccent="True"
-                                      Margin="0,0,4,0" />
+                                      Margin="0,0,4,0">
+                    <controls:VellumSparkline Values="{Binding CpuHistory}" Type="Area" Height="18" Stroke="{StaticResource Vellum.Brush.Primary}" Margin="0,2,0,0" />
+                </controls:VellumStatCard>
 
                 <!-- StatCard 2: CPU Load -->
                 <controls:VellumStatCard Title="CPU UTILIZATION"
@@ -79,7 +81,7 @@
                                       AccentBrush="{StaticResource Vellum.Brush.Secondary}"
                                       ShowTopAccent="True"
                                       Margin="4,0,4,0">
-                    <ProgressBar Value="38.4" Maximum="100" Height="4" Foreground="{StaticResource Vellum.Brush.Secondary}" />
+                    <controls:VellumSparkline Values="{Binding CpuHistory}" Type="Line" Height="18" Stroke="{StaticResource Vellum.Brush.Secondary}" ShowDots="True" Margin="0,2,0,0" />
                 </controls:VellumStatCard>
 
                 <!-- StatCard 3: Memory Allocation -->
@@ -106,7 +108,9 @@
                                       Icon="{StaticResource Vellum.Icon.Geometry.Sparkles}"
                                       AccentBrush="{StaticResource Vellum.Brush.Warning}"
                                       ShowTopAccent="True"
-                                      Margin="4,0,0,0" />
+                                      Margin="4,0,0,0">
+                    <controls:VellumSparkline Values="{Binding ThroughputHistory}" Type="Bar" Height="18" Stroke="{StaticResource Vellum.Brush.Warning}" Margin="0,2,0,0" />
+                </controls:VellumStatCard>
             </UniformGrid>
 
             <!-- Main Content Grid: Servers Table & Logs -->
@@ -176,20 +180,7 @@
 
                     <!-- Realtime Telemetry Logs -->
                     <controls:VellumCard Header="TELEMETRY LOGS" Subtitle="Real-time events">
-                        <ListBox ItemsSource="{Binding Logs}" MaxHeight="120">
-                            <ListBox.ItemTemplate>
-                                <DataTemplate>
-                                    <StackPanel Margin="0,1">
-                                        <StackPanel Orientation="Horizontal">
-                                            <TextBlock Text="{Binding Timestamp}" Style="{StaticResource Vellum.Style.TextBlock.Code}" Margin="0,0,6,0" />
-                                            <controls:VellumBadge Content="{Binding Level}" Variant="{Binding LevelVariant}" />
-                                            <TextBlock Text="{Binding Source}" Style="{StaticResource Vellum.Style.TextBlock.Muted}" Margin="6,0,0,0" />
-                                        </StackPanel>
-                                        <TextBlock Text="{Binding Message}" Foreground="{StaticResource Vellum.Brush.Foreground.Secondary}" FontSize="{StaticResource Vellum.Font.Size.Caption}" Margin="0,1,0,0" />
-                                    </StackPanel>
-                                </DataTemplate>
-                            </ListBox.ItemTemplate>
-                        </ListBox>
+                        <controls:VellumLogViewer ItemsSource="{Binding TelemetryLogs}" Height="180" />
                     </controls:VellumCard>
                 </StackPanel>
             </Grid>

@@ -128,14 +128,52 @@ namespace VellumUI.Demo.ViewModels
         public ObservableCollection<ServerMetric> Servers { get; } = new();
         public ObservableCollection<ProjectTask> Tasks { get; } = new();
         public ObservableCollection<LogMessage> Logs { get; } = new();
+        public ObservableCollection<VellumLogEntry> TelemetryLogs { get; } = new();
         public ObservableCollection<string> Tags { get; } = new();
+        public ObservableCollection<double> ThroughputHistory { get; } = new();
+        public ObservableCollection<double> CpuHistory { get; } = new();
+        public ObservableCollection<double> MemoryHistory { get; } = new();
+
+        private double _numericSampleValue = 42.0;
+        public double NumericSampleValue
+        {
+            get => _numericSampleValue;
+            set
+            {
+                if (Math.Abs(_numericSampleValue - value) > 0.001)
+                {
+                    _numericSampleValue = value;
+                    OnPropertyChanged();
+                }
+            }
+        }
+
+        private bool _isCommandPaletteOpen;
+        public bool IsCommandPaletteOpen
+        {
+            get => _isCommandPaletteOpen;
+            set
+            {
+                if (_isCommandPaletteOpen != value)
+                {
+                    _isCommandPaletteOpen = value;
+                    OnPropertyChanged();
+                }
+            }
+        }
 
         public ICommand NavigateCommand { get; }
         public ICommand ToggleSidebarCommand { get; }
         public ICommand RefreshDataCommand { get; }
+        public ICommand OpenCommandPaletteCommand { get; }
+        public ICommand AddSampleLogCommand { get; }
 
         public MainViewModel()
         {
+            OpenCommandPaletteCommand = new RelayCommand(_ =>
+            {
+                IsCommandPaletteOpen = true;
+            });
             NavigateCommand = new RelayCommand(param =>
             {
                 if (param is string section)
@@ -152,6 +190,14 @@ namespace VellumUI.Demo.ViewModels
             RefreshDataCommand = new RelayCommand(_ =>
             {
                 StatusMessage = $"Data refreshed at {DateTime.Now:HH:mm:ss}";
+            });
+
+            AddSampleLogCommand = new RelayCommand(_ =>
+            {
+                var levels = new[] { VellumLogLevel.Info, VellumLogLevel.Warning, VellumLogLevel.Error, VellumLogLevel.Debug, VellumLogLevel.Trace };
+                var r = new Random();
+                var lvl = levels[r.Next(levels.Length)];
+                TelemetryLogs.Add(new VellumLogEntry($"Sample telemetry event at {DateTime.Now:HH:mm:ss.fff} (code: 0x{r.Next(0x1000, 0xFFFF):X4})", lvl, "DevConsole"));
             });
 
             LoadSampleData();
@@ -175,6 +221,40 @@ namespace VellumUI.Demo.ViewModels
             Logs.Add(new LogMessage { Timestamp = "12:00:04", Level = "SUCCESS", LevelVariant = VellumBadgeVariant.Success, Message = "Primary & Secondary palettes registered (Cyan/Violet).", Source = "VellumTheme" });
             Logs.Add(new LogMessage { Timestamp = "12:00:09", Level = "WARN", LevelVariant = VellumBadgeVariant.Warning, Message = "GPU acceleration fallback checked.", Source = "RenderEngine" });
             Logs.Add(new LogMessage { Timestamp = "12:00:15", Level = "INFO", LevelVariant = VellumBadgeVariant.Info, Message = "High density layout metrics initialized.", Source = "LayoutSystem" });
+
+            TelemetryLogs.Add(new VellumLogEntry("VellumUI system runtime initialized in 14ms.", VellumLogLevel.Info, "VellumUI.Core"));
+            TelemetryLogs.Add(new VellumLogEntry("WPF Direct3D 11 rendering pipeline verified.", VellumLogLevel.Debug, "RenderEngine"));
+            TelemetryLogs.Add(new VellumLogEntry("Connected to US-East primary cluster node (SRV-US-01).", VellumLogLevel.Info, "Network"));
+            TelemetryLogs.Add(new VellumLogEntry("Cluster memory pool utilization reached 50%.", VellumLogLevel.Warning, "ClusterMonitor"));
+            TelemetryLogs.Add(new VellumLogEntry("Automatic garbage collection cycle completed: freed 42 MB.", VellumLogLevel.Trace, "GC"));
+            TelemetryLogs.Add(new VellumLogEntry("Node SRV-US-02 cpu spike (82.0%) exceeded threshold.", VellumLogLevel.Warning, "Telemetry"));
+
+            ThroughputHistory.Add(820);
+            ThroughputHistory.Add(940);
+            ThroughputHistory.Add(1100);
+            ThroughputHistory.Add(1050);
+            ThroughputHistory.Add(1250);
+            ThroughputHistory.Add(1380);
+            ThroughputHistory.Add(1290);
+            ThroughputHistory.Add(1420);
+
+            CpuHistory.Add(22);
+            CpuHistory.Add(35);
+            CpuHistory.Add(28);
+            CpuHistory.Add(45);
+            CpuHistory.Add(38);
+            CpuHistory.Add(52);
+            CpuHistory.Add(41);
+            CpuHistory.Add(38.4);
+
+            MemoryHistory.Add(58);
+            MemoryHistory.Add(60);
+            MemoryHistory.Add(61);
+            MemoryHistory.Add(62);
+            MemoryHistory.Add(63);
+            MemoryHistory.Add(62.5);
+            MemoryHistory.Add(64);
+            MemoryHistory.Add(64.2);
 
             Tags.Add("WPF");
             Tags.Add("Dark Gray");

@@ -16,11 +16,15 @@ You are assisting with a C# WPF application utilizing ARmunro.VellumUI.
 - Content Card -> vellum:VellumCard (Header, ShowTopAccent, HighlightBrush)
 - KPI Metric -> vellum:VellumStatCard (Header, Value, SubText, Trend, Icon, HighlightBrush)
 - Notice / Alert -> vellum:VellumCallout (Title, Message, AccentBrush)
-- Search Input -> vellum:VellumSearchBox (SearchText, Placeholder)
+- Search Input -> vellum:VellumSearchBox (Text, Placeholder)
+- Numeric Input -> vellum:VellumNumericUpDown (Value, Minimum, Maximum, SmallChange, Unit, DecimalPlaces)
 - Toggle -> vellum:VellumToggleSwitch (IsChecked, OnText, OffText)
 - Color Picker -> vellum:VellumColorPicker (SelectedColor)
 - Date Picker -> vellum:VellumDatePicker (SelectedDate)
 - Multi Button -> vellum:VellumButtonGroup
+- Sparkline -> vellum:VellumSparkline (Values, Type="Line|Area|Bar", Stroke, Fill)
+- Log Viewer -> vellum:VellumLogViewer (ItemsSource, AutoScroll, MinLevel, FilterText)
+- Command Palette -> vellum:VellumCommandPalette (IsOpen, Commands, SearchText, SelectedItem)
 - Status Badge -> vellum:VellumBadge (Text, BadgeType="Primary|Secondary|Success|Warning|Danger|Info|Muted|Outline")
 - Presence Indicator -> vellum:VellumStatusIndicator (Status="Online|Offline|Busy|Away|Warning")
 

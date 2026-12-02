@@ -57,6 +57,9 @@
                     <MenuItem Header="High Density Mode" IsCheckable="True" IsChecked="True" />
                 </MenuItem>
                 <MenuItem Header="Tools">
+                    <MenuItem Header="Command Palette..." Command="{Binding OpenCommandPaletteCommand}" InputGestureText="Ctrl+P" />
+                    <MenuItem Header="Developer Tools &amp; Telemetry" Command="{Binding NavigateCommand}" CommandParameter="DeveloperTools" />
+                    <Separator />
                     <MenuItem Header="Email Client Sample" Command="{Binding NavigateCommand}" CommandParameter="EmailClient" />
                     <MenuItem Header="Color Palette Inspector" Command="{Binding NavigateCommand}" CommandParameter="DesignSystem" />
                     <MenuItem Header="Component Gallery" Command="{Binding NavigateCommand}" CommandParameter="Buttons" />
@@ -144,11 +147,16 @@
                                  Badge="Live" BadgeVariant="Success" />
 
             <controls:VellumNavSection Header="CONTROLS &amp; INPUTS" />
+            <controls:VellumNavItem Header="Developer Tools"
+                                 Icon="{StaticResource Vellum.Icon.Geometry.Terminal}"
+                                 Command="{Binding NavigateCommand}"
+                                 CommandParameter="DeveloperTools"
+                                 Badge="4 New" BadgeVariant="Primary" />
             <controls:VellumNavItem Header="Buttons &amp; Actions"
                                  Icon="{StaticResource Vellum.Icon.Geometry.Sparkles}"
                                  Command="{Binding NavigateCommand}"
                                  CommandParameter="Buttons"
-                                 Badge="8" BadgeVariant="Primary" />
+                                 Badge="8" BadgeVariant="Secondary" />
             <controls:VellumNavItem Header="Form Inputs"
                                  Icon="{StaticResource Vellum.Icon.Geometry.Controls}"
                                  Command="{Binding NavigateCommand}"
@@ -239,6 +247,20 @@
                         </Style>
                     </views:DashboardView.Style>
                 </views:DashboardView>
+
+                <!-- Developer Tools & Telemetry View (Showcasing 4 New Controls) -->
+                <views:DeveloperToolsView>
+                    <views:DeveloperToolsView.Style>
+                        <Style TargetType="{x:Type views:DeveloperToolsView}">
+                            <Setter Property="Visibility" Value="Collapsed" />
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding SelectedSection}" Value="DeveloperTools">
+                                    <Setter Property="Visibility" Value="Visible" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </views:DeveloperToolsView.Style>
+                </views:DeveloperToolsView>
 
                 <!-- Buttons View -->
                 <views:ButtonsView>
@@ -379,5 +401,11 @@
                 </StackPanel>
             </Grid>
         </Border>
+
+        <!-- Command Palette Overlay -->
+        <controls:VellumCommandPalette x:Name="MainCommandPalette"
+                                      Grid.Row="0" Grid.Column="0"
+                                      Grid.RowSpan="2" Grid.ColumnSpan="2"
+                                      IsOpen="{Binding IsCommandPaletteOpen, Mode=TwoWay}" />
     </Grid>
 </controls:VellumWindow>

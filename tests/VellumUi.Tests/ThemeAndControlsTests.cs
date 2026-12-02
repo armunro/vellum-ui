@@ -515,6 +515,7 @@ namespace VellumUi.Tests
                     ("Cards", () => new CardsContainersView()),
                     ("DesignSystem", () => new DesignSystemView()),
                     ("EmailClient", () => new EmailClientView()),
+                    ("DeveloperTools", () => new DeveloperToolsView()),
                     ("MainWindow", () => new VellumUI.Demo.MainWindow())
                 };
 
@@ -1664,6 +1665,175 @@ namespace VellumUi.Tests
 
                 Assert.Equal(VellumButtonGroupPosition.Last, VellumButtonGroup.GetPosition(btn));
                 Assert.Equal(new CornerRadius(0, 3, 3, 0), VellumButtonGroup.GetCornerRadius(btn));
+            });
+        }
+
+        [Fact]
+        public void Test_VellumNumericUpDown_Properties_And_Commands()
+        {
+            RunInSta(() =>
+            {
+                var num = new VellumNumericUpDown
+                {
+                    Minimum = 0,
+                    Maximum = 100,
+                    SmallChange = 5,
+                    DecimalPlaces = 2,
+                    Unit = "px",
+                    Value = 50
+                };
+
+                num.ApplyTemplate();
+                num.Measure(new Size(120, 30));
+                num.Arrange(new Rect(0, 0, 120, 30));
+                num.UpdateLayout();
+
+                Assert.Equal(50.0, num.Value);
+                Assert.Equal(0.0, num.Minimum);
+                Assert.Equal(100.0, num.Maximum);
+                Assert.Equal("px", num.Unit);
+                Assert.Equal(2, num.DecimalPlaces);
+
+                // Step up
+                Assert.True(num.CanStepUp());
+                num.StepUp();
+                Assert.Equal(55.0, num.Value);
+
+                // Step down
+                Assert.True(num.CanStepDown());
+                num.StepDown();
+                Assert.Equal(50.0, num.Value);
+
+                // Minimum and Maximum clamping
+                num.Value = 150;
+                Assert.Equal(100.0, num.Value);
+                Assert.False(num.CanStepUp());
+
+                num.Value = -20;
+                Assert.Equal(0.0, num.Value);
+                Assert.False(num.CanStepDown());
+
+                // Value changed event
+                double eventNewVal = 0;
+                num.ValueChanged += (s, e) => { eventNewVal = e.NewValue; };
+                num.Value = 25;
+                Assert.Equal(25.0, eventNewVal);
+
+                // Commands
+                Assert.NotNull(num.UpCommand);
+                Assert.NotNull(num.DownCommand);
+                Assert.True(num.UpCommand.CanExecute(null));
+                num.UpCommand.Execute(null);
+                Assert.Equal(30.0, num.Value);
+            });
+        }
+
+        [Fact]
+        public void Test_VellumLogViewer_Functionality_And_Filtering()
+        {
+            RunInSta(() =>
+            {
+                var viewer = new VellumLogViewer();
+                viewer.ApplyTemplate();
+
+                // Add logs
+                viewer.AddLog("System initialized", VellumLogLevel.Info, "Core");
+                viewer.AddLog("Connecting to database...", VellumLogLevel.Debug, "Database");
+                viewer.AddLog("Disk space low", VellumLogLevel.Warning, "Storage");
+                viewer.AddLog("Failed to fetch node", VellumLogLevel.Error, "Network", "Connection timed out");
+
+                Assert.NotNull(viewer.FilteredItemsSource);
+                var items = viewer.FilteredItemsSource.Cast<VellumLogEntry>().ToList();
+                Assert.Equal(4, items.Count);
+
+                // Test min level filter
+                viewer.MinLevel = VellumLogLevel.Warning;
+                items = viewer.FilteredItemsSource.Cast<VellumLogEntry>().ToList();
+                Assert.Equal(2, items.Count);
+
+                // Test text filter
+                viewer.MinLevel = VellumLogLevel.Trace;
+                viewer.FilterText = "Database";
+                items = viewer.FilteredItemsSource.Cast<VellumLogEntry>().ToList();
+                Assert.Single(items);
+                Assert.Equal("Connecting to database...", items[0].Message);
+
+                // Test clear
+                viewer.FilterText = string.Empty;
+                viewer.Clear();
+                items = viewer.FilteredItemsSource.Cast<VellumLogEntry>().ToList();
+                Assert.Empty(items);
+            });
+        }
+
+        [Fact]
+        public void Test_VellumSparkline_Rendering_And_Properties()
+        {
+            RunInSta(() =>
+            {
+                var data = new List<double> { 10, 25, 18, 40, 32, 55, 48, 70 };
+                var sparkline = new VellumSparkline
+                {
+                    Values = data,
+                    Type = SparklineType.Line,
+                    StrokeThickness = 2.0,
+                    ShowDots = true,
+                    HighlightLastPoint = true
+                };
+
+                sparkline.Measure(new Size(100, 30));
+                sparkline.Arrange(new Rect(0, 0, 100, 30));
+                sparkline.UpdateLayout();
+
+                Assert.Equal(SparklineType.Line, sparkline.Type);
+                Assert.Equal(8, sparkline.Values.Count());
+
+                // Area sparkline
+                sparkline.Type = SparklineType.Area;
+                sparkline.Measure(new Size(100, 30));
+                sparkline.Arrange(new Rect(0, 0, 100, 30));
+                sparkline.UpdateLayout();
+                Assert.Equal(SparklineType.Area, sparkline.Type);
+
+                // Bar sparkline
+                sparkline.Type = SparklineType.Bar;
+                sparkline.Measure(new Size(100, 30));
+                sparkline.Arrange(new Rect(0, 0, 100, 30));
+                sparkline.UpdateLayout();
+                Assert.Equal(SparklineType.Bar, sparkline.Type);
+            });
+        }
+
+        [Fact]
+        public void Test_VellumCommandPalette_Filtering_And_Execution()
+        {
+            RunInSta(() =>
+            {
+                var palette = new VellumCommandPalette();
+                palette.ApplyTemplate();
+
+                bool executedAction = false;
+                palette.AddCommand("Open Dashboard", () => { executedAction = true; }, "Navigation", "Ctrl+D");
+                palette.AddCommand("Run Diagnostics", () => { }, "Tools", "F5");
+                palette.AddCommand("Export Metrics", () => { }, "File", "Ctrl+E");
+
+                Assert.NotNull(palette.FilteredItems);
+                var items = palette.FilteredItems.Cast<VellumCommandItem>().ToList();
+                Assert.Equal(3, items.Count);
+
+                // Filter by title / shortcut
+                palette.SearchText = "Dashboard";
+                items = palette.FilteredItems.Cast<VellumCommandItem>().ToList();
+                Assert.Single(items);
+                Assert.Equal("Open Dashboard", items[0].Title);
+
+                // Open palette and execute item
+                palette.Show();
+                Assert.True(palette.IsOpen);
+
+                palette.ExecuteItem(items[0]);
+                Assert.True(executedAction);
+                Assert.False(palette.IsOpen); // Closed on execute
             });
         }
 

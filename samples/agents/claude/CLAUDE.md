@@ -99,10 +99,14 @@ xmlns:vellum="clr-namespace:VellumUI.Controls;assembly=VellumUI"
 
 ### 4. Interactive Components
 - **Button Group**: `<vellum:VellumButtonGroup> <Button .../> <Button .../> </vellum:VellumButtonGroup>`
-- **Search Box**: `<vellum:VellumSearchBox SearchText="{Binding FilterText}" Placeholder="Search items..." />`
+- **Search Box**: `<vellum:VellumSearchBox Text="{Binding FilterText}" Placeholder="Search items..." />`
+- **Numeric Up/Down**: `<vellum:VellumNumericUpDown Value="{Binding Value}" Minimum="0" Maximum="100" SmallChange="1" Unit="px" />`
 - **Toggle Switch**: `<vellum:VellumToggleSwitch IsChecked="{Binding Enabled}" OnText="ON" OffText="OFF" />`
 - **Date Picker**: `<vellum:VellumDatePicker SelectedDate="{Binding SelectedDate}" />`
 - **Color Picker**: `<vellum:VellumColorPicker SelectedColor="{Binding SelectedColor}" />`
+- **Sparkline**: `<vellum:VellumSparkline Values="{Binding Metrics}" Type="Line|Area|Bar" />`
+- **Log Viewer**: `<vellum:VellumLogViewer ItemsSource="{Binding Logs}" AutoScroll="True" />`
+- **Command Palette**: `<vellum:VellumCommandPalette IsOpen="{Binding IsPaletteOpen, Mode=TwoWay}" />`
 - **Badge**: `<vellum:VellumBadge Text="Online" BadgeType="Success" />` (Primary, Secondary, Success, Warning, Danger, Info, Muted, Outline)
 - **Status Indicator**: `<vellum:VellumStatusIndicator Status="Online" />` (Online, Offline, Busy, Away, Warning)
 

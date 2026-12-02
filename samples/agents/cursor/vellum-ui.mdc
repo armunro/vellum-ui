@@ -17,7 +17,8 @@ In `App.xaml`, ensure theme is loaded:
 - **Windows**: Use `VellumWindow` with `TitleBarContent` hosting `VellumTopMenu`.
 - **Navigation**: Use `VellumLeftNav` with `VellumNavSection` and `VellumNavItem`.
 - **Containers**: Use `VellumCard` (set `Header`, `ShowTopAccent`, `HighlightBrush`) and `VellumStatCard` for metrics.
-- **Inputs**: Use `VellumSearchBox`, `VellumToggleSwitch`, `VellumDatePicker`, `VellumColorPicker`, and `VellumButtonGroup`.
+- **Inputs**: Use `VellumSearchBox`, `VellumNumericUpDown`, `VellumToggleSwitch`, `VellumDatePicker`, `VellumColorPicker`, and `VellumButtonGroup`.
+- **Telemetry & Tools**: Use `VellumLogViewer`, `VellumSparkline`, and `VellumCommandPalette`.
 - **Status/Badges**: Use `VellumBadge` (`BadgeType`) and `VellumStatusIndicator` (`Status`).
 
 ## Resource Keys Reference

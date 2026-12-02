@@ -122,11 +122,15 @@ Prefer `VellumWindow` instead of the standard WPF `Window` for dark title bar an
       <Button Content="Month" Style="{StaticResource Vellum.Style.Button.Outline}" />
   </vellum:VellumButtonGroup>
   ```
-- **Search Box**: `<vellum:VellumSearchBox SearchText="{Binding Query, UpdateSourceTrigger=PropertyChanged}" Placeholder="Search..." />`
+- **Search Box**: `<vellum:VellumSearchBox Text="{Binding Query, UpdateSourceTrigger=PropertyChanged}" Placeholder="Search..." />`
+- **Numeric Up/Down**: `<vellum:VellumNumericUpDown Value="{Binding Offset}" Minimum="0" Maximum="1000" SmallChange="5" Unit="px" />`
 - **Toggle Switch**: `<vellum:VellumToggleSwitch IsChecked="{Binding IsActive}" OnText="Enabled" OffText="Disabled" />`
 - **Color Picker**: `<vellum:VellumColorPicker SelectedColor="{Binding AccentColor, Mode=TwoWay}" />`
 - **Date Picker**: `<vellum:VellumDatePicker SelectedDate="{Binding TargetDate, Mode=TwoWay}" />`
 - **Segmented Control**: `<vellum:VellumSegmentedControl ItemsSource="{Binding Modes}" SelectedItem="{Binding SelectedMode}" />`
+- **Sparkline**: `<vellum:VellumSparkline Values="{Binding History}" Type="Line" Stroke="{StaticResource Vellum.Brush.Primary}" ShowDots="True" />` (Type: Line, Area, Bar)
+- **Log Viewer**: `<vellum:VellumLogViewer ItemsSource="{Binding TelemetryLogs}" Height="200" AutoScroll="True" />`
+- **Command Palette**: `<vellum:VellumCommandPalette IsOpen="{Binding IsPaletteOpen, Mode=TwoWay}" />`
 - **Badges**:
   - `<vellum:VellumBadge Text="Active" BadgeType="Success" />` (Primary, Secondary, Success, Warning, Danger, Info, Muted, Outline)
 - **Status Indicator**:
